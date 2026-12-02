@@ -1,6 +1,6 @@
 # EA-STORAGE — Ankush ke saare Forex / Gold EA ek jagah
 
-Ankush New Vision · Version **v1.0.0** · Banaya: 2 Dec 2026
+Ankush New Vision · Version **v1.1.0** · Banaya: 2 Dec 2026
 
 - **23 apne EA** jinka code mila  ·  **17 apne EA** jo sirf Claude chat me hain  ·  **8 tools / bridge EA**  ·  **4 bahar ke EA** (file ke saath)
 - Kul **228 code files** (.mq5 / .mq4 / .ex5) — har EA ke **saare versions**, sab repos ki branches aur purani history se nikale
@@ -16,6 +16,7 @@ Ankush New Vision · Version **v1.0.0** · Banaya: 2 Dec 2026
 | `4-SIRF-CHAT-ME/` | Mere EA jinka code GitHub par nahi mila — sirf jaankari + chat link |
 | `5-IDEAS/` | Adhure / soche hue EA |
 | `6-BACKTEST-LAB/` | SAMU Backtest Lab ki strategy JSON + rules ki copy |
+| `7-IDEA-BANK/` | Naye / behtar EA ke ideas (apne EA + researchers), score ke saath — plan pakka ho tab message |
 
 Status: 🟢 chal raha · 🟡 test / demo / merge baaki · ⚪ ruka hua / purana · 🔴 fail / band · 🔒 lock
 

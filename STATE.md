@@ -1,12 +1,13 @@
 # STATE — EA-STORAGE
 
 ## Abhi ka version
-**v1.0.0** (2 Dec 2026) — pehli baar saare EA ek jagah.
+**v1.1.0** (2 Dec 2026) — 7-IDEA-BANK joda.
 
 ## Kya hai
 Ankush ke saare forex / gold EA ka record + backup. Trade ya deploy yahan se nahi hota (deploy pehle jaisa `Samusignal/vps-ea` → VPS Helper).
 
 ## Version history
+- **v1.1.0 (2 Dec 2026)** — `7-IDEA-BANK/`: Ankush: "abhi banana nahi, ideas collect karte jaana, plan pakka ho to message". 14 ideas (5 apne EA se, 8 researchers se: Taranto grid thesis, Bulkowski, López de Prado, Kevin Davey/Pardo, MQL5 gold devs), score 1–5, PLAN-STATUS (Plan 1 = GOLD KILLER v1.14 Shield). Har hafte ek scheduled task naye ideas jodega.
 - **v1.0.0 (2 Dec 2026)** — Shuruaat.
   - 228 code files (.mq5 / .mq4 / .ex5) — Samusignal, SAMU-GOLD-KILLER-COMMAND, SAMU-BACKTEST-LAB, INVESTOR-ID, GRID-STARTAGY-2, MEXA-SCALP, FX-TRADER-SKILL-, signalBridge, forexdiagnosis-pro repos ki **saari branches + purani history** se. Har file ka sabse naya copy.
   - 23 apne EA (code ke saath), 17 apne EA sirf chat me (code nahi mila), 8 tools/bridge, 4 bahar ke EA files ke saath + 11 bahar ke EA ki jaankari, 9 ideas.
@@ -19,6 +20,7 @@ Ankush ke saare forex / gold EA ka record + backup. Trade ya deploy yahan se nah
 - Purane / hataye gaye versions bhi rakhe (jaise PERSONAL FX v9.1–v9.3) — record ke liye.
 
 ## Pending
+- 7-IDEA-BANK: Lab me GOLD KILLER v1.13 baseline + har idea ka test (score ⭐⭐⭐ tak le jaana).
 - `4-SIRF-CHAT-ME` ke 17 EA ka .mq5 code dhoondh kar `code/` me daalna (VPS ke MQL5\Experts ya phone se, ya chat se).
 - Branch par atke builds main me merge karne hain ya nahi, tay karna: AMC Last Candle v1.00, GOLD 1 HOUR v1.00, UT Bot Dual v1.00, ARADHAYA SCALPER v2.05, EMA20 M5 SCALPING v1.02, MEXA SCALP Trade EA v1.02.
 - Har naye EA build ke saath yahan bhi copy + INFO.md update.
