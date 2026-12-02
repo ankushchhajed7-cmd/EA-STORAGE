@@ -1,6 +1,21 @@
 # PLAN STATUS
 
-## Plan 1 — SAMU GOLD KILLER v1.14 "Shield"
+## Plan 2 — SAMUSIGNAL AI "Sahi Signal" (pehli priority, Ankush 2 Dec 2026)
+**Maqsad:** Signal AI ki Analysis / Scan ka result behtar → manual trade (LIMIT) galat jaane ka chance kam.
+**Haalat:** 🟡 ideas jama ho rahe hain — banana abhi nahi.
+
+| Idea | Signal AI me kaise | Score |
+|---|---|---|
+| C3 Trend Score (B11) | har Analysis / Scan par 0–100 score; trend ke ulta signal par chetavni | ⭐ |
+| B4 Structure + B5 W/M | signal ke saath structure / pattern confirm hai ya nahi | ⭐ |
+| B9 ER · B12 VR · B13 CHOP | range hai ya trend — LIMIT (wapas aane wala) trade sirf range me | ⭐–⭐⭐ |
+| B6 PDH/PDL sweep | sweep ke baad wapas andar = achha LIMIT zone | ⭐ |
+| B7 Meta-labeling | paper record se seekhe "ye signal lo / chhodo" | ⭐ |
+
+**Test kaise:** Signal AI ka paper record (AI sahmat + Smart Order) — har idea ka filter purane signals par lagao → galat gaye % , avg loss / avg profit, net: filter ke saath vs bina. Walk-forward: pehle aadhe record par niyam, baaki aadhe par jaanch.
+
+
+## Plan 1 — SAMU GOLD KILLER v1.14 "Shield" (auto EA)
 **Haalat:** 🟡 ideas jama ho rahe hain — BANANA ABHI NAHI (Ankush, 2 Dec 2026: "abhi kuch banate nahi, ideas collect karte jaana")
 
 | Idea | Score | Test |
@@ -30,4 +45,5 @@
 ## Message log
 | Date | Message |
 |---|---|
+| 2 Dec 2026 23:25 IST | Ankush: pehli priority SAMUSIGNAL AI ki analysis behtar karna (manual trade), auto EA bhi saath → Plan 2 joda |
 | 2 Dec 2026 23:13 IST | Din ka saar: 22 ideas, 3 naye (B12–B14), Lab test nahi (Lab repo scheduled task ko nahi mila), Plan 1 me Lab-saabit ⭐⭐⭐ = 0 |
