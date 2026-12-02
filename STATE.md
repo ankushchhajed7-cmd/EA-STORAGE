@@ -1,12 +1,13 @@
 # STATE — EA-STORAGE
 
 ## Abhi ka version
-**v1.1.1** (2 Dec 2026) — trend filter ideas (B9–B11).
+**v1.1.2** (2 Dec 2026) — C3: Trend Score SAMUSIGNAL AI me.
 
 ## Kya hai
 Ankush ke saare forex / gold EA ka record + backup. Trade ya deploy yahan se nahi hota (deploy pehle jaisa `Samusignal/vps-ea` → VPS Helper).
 
 ## Version history
+- **v1.1.2 (2 Dec 2026)** — IDEAS C3: Trend Score SAMUSIGNAL AI (manual LIMIT trade) me bhi.
 - **v1.1.1 (2 Dec 2026)** — GOLD KILLER trend filter ki baat: IDEAS me B9 Efficiency Ratio, B10 regression slope + R², B11 Trend Score (0–100, 3 jagah lagega).
 - **v1.1.0 (2 Dec 2026)** — `7-IDEA-BANK/`: Ankush: "abhi banana nahi, ideas collect karte jaana, plan pakka ho to message". 14 ideas (5 apne EA se, 8 researchers se: Taranto grid thesis, Bulkowski, López de Prado, Kevin Davey/Pardo, MQL5 gold devs), score 1–5, PLAN-STATUS (Plan 1 = GOLD KILLER v1.14 Shield). Har hafte ek scheduled task naye ideas jodega.
 - **v1.0.0 (2 Dec 2026)** — Shuruaat.

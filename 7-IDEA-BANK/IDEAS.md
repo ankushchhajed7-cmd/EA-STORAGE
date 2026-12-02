@@ -103,3 +103,4 @@ Pehla target: **SAMU GOLD KILLER** ko aur behtar banana (abhi sabse safal EA). U
 ## C. Ankush ke apne ideas (baaki)
 - C1 · GOLD KILLER "Strategy 2" — ~$1,000 DD ke baad recovery mode (25 Nov, final nahi).
 - C2 · RSI / ADX se alag naye indicators (2 Dec): high-low pattern, M / W → B4, B5.
+- C3 · Trend Score (B11) SAMUSIGNAL AI me bhi (2 Dec): manual LIMIT trade (PERSONAL FX) ke liye. App me pehle se: decide.html ka 🏔 Structure + 🧭 Alignment agent (Gemini), deciderules `structure()` / `alignment()` / `effRatio`. Naya: bina AI ka pakka 0–100 score har Analysis / Scan par; pehle sirf dikhana + paper record me 'trend ke saath / ulta' likhna; 100 trade ke baad tulna. Ek hi niyam JS (app) + MQL5 (GOLD KILLER) dono me.
