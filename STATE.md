@@ -1,12 +1,13 @@
 # STATE — EA-STORAGE
 
 ## Abhi ka version
-**v1.1.4** (2 Dec 2026) — Idea Bank priority: SAMUSIGNAL AI analysis (Plan 2) + auto EA (Plan 1).
+**v1.1.5** (3 Dec 2026) — Idea Bank run 05:13 IST: B15 Hurst, B16 NR7, B17 Carver vol lot.
 
 ## Kya hai
 Ankush ke saare forex / gold EA ka record + backup. Trade ya deploy yahan se nahi hota (deploy pehle jaisa `Samusignal/vps-ea` → VPS Helper).
 
 ## Version history
+- **v1.1.5 (3 Dec 2026, 05:13 IST run)** — IDEAS B15 Hurst exponent term structure (Ernest Chan), B16 NR7 / inside bar sikudan (Toby Crabel), B17 volatility se lot + negative skew target aadha (Robert Carver); RESEARCH-NOTES §9–11 + run log; PLAN-STATUS Plan 1 me 3 row, Plan 2 me 2 row.
 - **v1.1.4 (2 Dec 2026)** — Ankush: zyada trade SAMUSIGNAL AI se (manual), ideas aise ho ki uski analysis behtar ho aur galat trade kam; auto EA bhi banana hai. README me "Pehli priority", PLAN-STATUS me Plan 2 "Sahi Signal".
 - **v1.1.3 (2 Dec 2026, 23:13 IST run)** — IDEAS B12 Variance Ratio (Lo-MacKinlay), B13 Choppiness Index (Dreiss), B14 Grossman-Zhou drawdown floor sizing; RESEARCH-NOTES §6–8 + run log; PLAN-STATUS me 3 row + pehla message log. Rukawat: SAMU-BACKTEST-LAB repo task ko nahi mila.
 - **v1.1.2 (2 Dec 2026)** — IDEAS C3: Trend Score SAMUSIGNAL AI (manual LIMIT trade) me bhi.
