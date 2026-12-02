@@ -2,6 +2,12 @@
 
 **Maqsad:** abhi kuch banana nahi. Har jagah se (apne EA, duniya ke researchers / developers, YouTube) achhe ideas yahan jama karna. Jab koi idea ya ideas ka set **pakka** lage, Ankush ko message karke batana: "ab ye bana sakte hain".
 
+## ⭐ Pehli priority (Ankush, 2 Dec 2026)
+1. **SAMUSIGNAL AI ki analysis behtar karna** — trade zyada kar ke SAMUSIGNAL AI se hi (manual, jaise abhi). Har idea me sochna: "isse Signal AI ka result kaise sudhrega, taaki manual trade galat jaane ka chance kam ho?"
+2. **Auto EA bhi banana hai** (GOLD KILLER v1.14 / naya EA) — ye bhi saath chalta rahe.
+3. Har naye idea me dono likhna: **Signal AI me kaise** + **EA me kaise**.
+4. Signal AI ka naap: paper record me galat gaye trade ka % **aur** औसत loss vs औसत profit, net — sirf win % nahi.
+
 ## Files
 | File | Kya hai |
 |---|---|
