@@ -35,3 +35,26 @@ Sources: https://www.mql5.com/en/blogs/post/781474 · https://www.mql5.com/en/bl
 - Volatility ratio (chhota ATR ÷ lamba ATR) 1.5x se upar → risk aadha.
 - Gold grid jo FOMC me bacha: gap ATR se badhta, aage ke level aur door, step aur kul lot ki hard limit.
 - Forum ki aam raay: martingale / grid ka backtest sundar dikhta hai, trend badalte hi toot-ta hai — isliye regime filter + hard limit zaroori.
+
+## 6. Lo & MacKinlay — Variance Ratio test (1988) + 2025–26 lekh
+Sources: Lo & MacKinlay (1988), "Stock Market Prices Do Not Follow Random Walks" · MQL5 article https://www.mql5.com/en/articles/24572 (K. M. Oyetunde, 4 Nov 2026) · https://firoozye.github.io/2025/07/14/mean_rev_1.html (N. Firoozye, 2025)
+- VR(k) = Var(k-candle log return) ÷ (k × Var(1-candle return)). 1 = random walk, < 1 = mean reversion, > 1 = trend.
+- MQL5 article: window 200 return, lag 2 / 5 / 10 / 20, n ≥ 4k chahiye; robust Z* (heteroskedasticity ke liye). EA filter: VR(k) < 1 aur Z* < −1.96. Kai lag ek saath dekho to Bonferroni ke baad had ~±2.50.
+- Article me backtest nahi — sirf jaanch tool. EURUSD H1 par koi lag significant nahi.
+- Chhote timeframe (M1/M5) par VR < 1 aksar bid-ask bounce hai, asli reversal nahi.
+- Firoozye: sab test "sirf guide", backtest zaroori; mean reversion samay ke saath toot-ta hai, lagatar naapte raho; ADF / KPSS ki power kam.
+
+## 7. Grossman & Zhou — drawdown control (1993) + Hsieh (2026)
+Sources: https://ideas.repec.org/a/bla/mathfi/v3y1993i3p241-276.html (Mathematical Finance 3(3), 241–276) · https://arxiv.org/pdf/2609.23272 (C.-H. Hsieh, "On Control of Drawdown: Robust Invariance and Optimality", Sep 2026)
+- Shart: equity ≥ α × running max equity (α 0 aur 1 ke beech — jaise 0.9 = max 10% DD).
+- Best risk = cushion (equity − α × max) ke anupaat me. CPPI jaisa, par floor peak ke saath upar chalta hai.
+- Hsieh: Klass & Nowicki (2005) ke mutabik discrete time me ye niyam optimal nahi rehta; unka apna discrete-time version (floor = (1 − d_max) × V_max).
+- Related: Chekhlov, Uryasev, Zabarankin (2003) — CDaR (sabse bure x% drawdown ka average) se portfolio optimisation (https://www.cis.upenn.edu/~mkearns/finread/drawdown.pdf).
+
+## 8. E. W. Dreiss — Choppiness Index
+Source: https://www.tradingview.com/support/solutions/43000501980-choppiness-index-chop/
+- CHOP = 100 × log10(ΣATR(1), n ÷ (MaxHigh(n) − MinLow(n))) ÷ log10(n), default n = 14, 0–100.
+- 61.8 upar = choppy / sideways, 38.2 neeche = trend (Fibonacci level, pakke niyam nahi). Disha nahi batata, bhavishya nahi batata.
+
+## Run log
+- 2 Dec 2026 23:13 IST — disha (e) risk / sizing + (d) naya indicator + (a) paper: B12 Variance Ratio, B13 CHOP, B14 Grossman-Zhou floor sizing. Lab repo (SAMU-BACKTEST-LAB) is scheduled task ko nahi mila — test nahi ho sakta jab tak repo add na ho.

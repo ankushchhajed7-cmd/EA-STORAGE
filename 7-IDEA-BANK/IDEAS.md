@@ -100,6 +100,29 @@ Pehla target: **SAMU GOLD KILLER** ko aur behtar banana (abhi sabse safal EA). U
 - GOLD KILLER me 3 jagah: (1) START se pehle — score 70+ ho to RED / START mana; (2) chalti basket — trend ke ulti side me naye level band (freeze), trend wali side chalti rahe; (3) SAFE EXIT ka "15 min $12 ek disha" niyam iski jagah.
 - Score: ⭐ · Status: Plan 1 ka mukhya hissa — Lab test baaki
 
+**B12 · Variance Ratio (range hai ya trend — ganit se)**
+- Kahan se: Lo & MacKinlay (1988) Variance Ratio test; MQL5 article 24572 (K. M. Oyetunde, Nov 2026) me poora MQL5 code; N. Firoozye blog (2025). Details: RESEARCH-NOTES §6.
+- Kya: VR(k) = k candle ke return ka variance ÷ (k × 1 candle ka variance). VR ≈ 1 = random; **VR < 1 = price wapas aati hai (range — grid ke liye achha)**; **VR > 1 = ek disha chalti hai (trend — grid ke liye khatra)**. Z* (robust) se pata chalta hai farak asli hai ya sirf shor.
+- GOLD KILLER me: M15 close, 200 candle, k = 5. START se pehle: VR > 1 aur Z* > +1.96 → START mana / RED. Chalti basket me VR tezi se 1 ke upar jaaye → ulti side freeze (A3 / B11 ke saath).
+- Dhyan: M1 / M5 par VR < 1 aksar sirf bid-ask ka shor hota hai — M15 / H1 lo. Article me koi backtest nahi; EURUSD H1 par koi lag significant nahi nikla.
+- Test: Lab me har purane START par VR nikaalo → jo cycle L10+ gaye unme VR zyada tha ya nahi? Phir gate ON vs OFF (max DD, net, max level).
+- Score: ⭐ · Status: test baaki
+
+**B13 · Choppiness Index (CHOP — range / trend, high-low se)**
+- Kahan se: E. W. Dreiss (Australian commodity trader); TradingView CHOP docs. RSI / ADX se alag — sirf High, Low aur ATR se.
+- Kya: CHOP = 100 × log10( 14 candle ka ATR(1) jod ÷ (14 ka sabse High − sabse Low) ) ÷ log10(14). 0–100. **61.8 se upar = choppy / range**, **38.2 se neeche = trend**. Disha nahi batata.
+- GOLD KILLER me: M15 CHOP(14). START sirf CHOP > 50 par (range); CHOP < 38.2 → START mana. Disha ke liye B4 structure saath (B11 Trend Score ka ek aur hissa ban sakta hai, ER ki jagah ya saath).
+- Test: Lab me CHOP gate ON vs OFF; 38.2 / 45 / 50 teen threshold.
+- Score: ⭐ · Status: test baaki
+
+**B14 · Drawdown floor sizing (Grossman & Zhou, 1993)**
+- Kahan se: S. Grossman & Z. Zhou, "Optimal Investment Strategies for Controlling Drawdowns", Mathematical Finance 1993; C.-H. Hsieh, arXiv 2609.23272 (Sep 2026). Details: RESEARCH-NOTES §7.
+- Kya: niyam — equity kabhi "α × ab tak ki sabse oonchi equity" se neeche na jaaye. Risk (lot) us **gaddi (cushion) = equity − α × peak** ke anupaat me. Peak ke paas = poora lot; floor ke paas = lot apne aap chhota, floor par zero.
+- GOLD KILLER me: α = 0.90 (max ~10% DD). Agla level kholne se pehle: (cushion ÷ shuru ka cushion) se us level ka lot guna; cushion ek had se kam → naya level nahi (sirf khuli trade chalu). A3 (fixed $ par freeze) se farak: yahan dheere-dheere kam hota hai, ek jhatke me nahi. 18 Nov (DD ~14%) jaisa din 10% par ruk jaata.
+- Dhyan: (1) Klass & Nowicki (2005): discrete time (asli trading) me ye niyam "optimal" nahi rehta — sirf guide. (2) Grid ko recovery ke liye gehre level chahiye; lot chhota karne se recovery dheemi / kuch cycle loss me band ho sakte hain — isliye net profit bhi dekhna.
+- Test: Lab me α = 0.85 / 0.90 / 0.93 vs v1.13 — max DD, net, max level, kitne cycle loss me band.
+- Score: ⭐⭐ (ganit me saabit, gold par test nahi) · Status: test baaki
+
 ## C. Ankush ke apne ideas (baaki)
 - C1 · GOLD KILLER "Strategy 2" — ~$1,000 DD ke baad recovery mode (25 Nov, final nahi).
 - C2 · RSI / ADX se alag naye indicators (2 Dec): high-low pattern, M / W → B4, B5.

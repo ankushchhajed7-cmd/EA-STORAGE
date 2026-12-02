@@ -16,7 +16,12 @@
 | B9 Efficiency Ratio | ⭐⭐ | baaki |
 | B10 Regression slope + R² | ⭐ | baaki |
 | B11 Trend Score (mukhya) | ⭐ | baaki |
-| A5 Close verify / orphan / magic DD | ⭐⭐⭐ | v1.13 me jaanch |
+| A5 Close verify / orphan / magic DD | ⭐⭐⭐ | v1.13 me jaanch (⭐⭐⭐ live se, Lab se nahi) |
+| B12 Variance Ratio gate (M15) | ⭐ | baaki |
+| B13 CHOP gate (M15) | ⭐ | baaki |
+| B14 Drawdown floor sizing (α = 0.90) | ⭐⭐ | baaki |
+
+**⚠ Rukawat (2 Dec):** SAMU-BACKTEST-LAB repo is scheduled task ke session me add nahi hai → 17:13 wala test nahi chal sakta. Ankush claude.ai chat me dono repo (EA-STORAGE + SAMU-BACKTEST-LAB) add karke task dobara banwaye.
 
 **Agla kadam:** Lab me v1.13 ka baseline (101 din) → har idea alag ON karke tulna → table yahan.
 
@@ -25,4 +30,4 @@
 ## Message log
 | Date | Message |
 |---|---|
-| — | abhi koi nahi |
+| 2 Dec 2026 23:13 IST | Din ka saar: 22 ideas, 3 naye (B12–B14), Lab test nahi (Lab repo scheduled task ko nahi mila), Plan 1 me Lab-saabit ⭐⭐⭐ = 0 |
