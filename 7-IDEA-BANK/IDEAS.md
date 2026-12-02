@@ -123,6 +123,35 @@ Pehla target: **SAMU GOLD KILLER** ko aur behtar banana (abhi sabse safal EA). U
 - Test: Lab me α = 0.85 / 0.90 / 0.93 vs v1.13 — max DD, net, max level, kitne cycle loss me band.
 - Score: ⭐⭐ (ganit me saabit, gold par test nahi) · Status: test baaki
 
+**B15 · Hurst exponent "term structure" (Ernest Chan)**
+- Kahan se: Ernest Chan blog, "Mean reversion, momentum, and volatility term structure" (Apr 2016). Details: RESEARCH-NOTES §9.
+- Kya: alag-alag lag (τ) par return ka variance nikaalo; log(variance) vs log(τ) ki line ka dhalaan ÷ 2 = Hurst H. H = 0.5 random, **H < 0.5 = wapas aane wala (range — grid ke liye achha)**, **H > 0.5 = trend**. Chan ne dikhaya ki ek hi market alag samay-paimane par alag bartav karta hai — GLD (gold ETF) intraday H ≈ 0.505 (lagbhag random), daily H ≈ 0.469 (thoda range), aur badlaav ~16–32 din par.
+- B12 (Variance Ratio) se farak: VR ek lag par haan/na deta hai; yahan **poori line** dekhte hain → pata chalta hai gold **kis timeframe / kitne samay tak** range jaisa chalta hai. Wahi samay cycle ki umar ki seema (B1) ban sakta hai — Chan ke blog ke comments me bhi "transition time = holding period ki had" ki baat hai.
+- GOLD KILLER me: (1) Lab me XAUUSD M1→H4 ka H term structure ek baar nikaalo → jis paimane par H sabse kam, wahi grid ka timeframe / cycle umar. (2) Rolling H (M15, 200 candle) > 0.55 → START mana / RED; chalti basket me ulti side freeze.
+- Signal AI me: Analysis par "H (M15/H1)" dikhana; LIMIT (wapas aane wala) trade sirf H < 0.5 par "achha", H > 0.55 par chetavni.
+- Dhyan: H ka andaaza shor wala hota hai (chhoti window = galat); bid-ask bounce chhote timeframe par nakli mean reversion dikhata hai (B12 jaisa) — mid-price / M15+ lo. Chan ke number SPY/GLD 2013–16 ke hain, humare XAUUSD par dobara naapna.
+- Test: Lab — (a) term structure ek baar; (b) purane START par H vs cycle kitna gehra gaya; (c) gate ON vs OFF: max DD, net, max level.
+- Score: ⭐ · Status: test baaki
+
+**B16 · NR7 / Inside bar — "sikudan ke baad phailaav" (Toby Crabel)**
+- Kahan se: Toby Crabel, *Day Trading with Short Term Price Patterns and Opening Range Breakout* (1990); LuxAlgo NR4/NR7 concept page. Details: RESEARCH-NOTES §10. Sirf High / Low se — RSI / ADX se bilkul alag (Ankush ki C2 maang).
+- Kya: NR7 = pichhle 7 candle me sabse chhota range (High − Low). NR4 = 4 me sabse chhota. Inside bar = High pichhli candle ke High se neeche aur Low pichhli ke Low se upar. ID/NR4 = dono ek saath. Niyam: market **sikudta – phailta** baari-baari; chhoti candle ke baad aksar badi (tez) candle aati hai — par **disha nahi batata**, aur "hamesha" nahi.
+- GOLD KILLER me (ulta istemaal — grid ke liye khatre ki ghanti): H1 / H4 par abhi-abhi NR7 ya ID/NR4 bana ho → tez ek-taraf chaal aane ka chance → **START ruko** jab tak price NR candle ke High ya Low ke bahar nikal kar disha na bata de; nikal jaaye to sirf us disha ki side normal, ulti side ke gehre level band (B11 / A3 ke saath). Chalti basket ke dauraan H1 NR7 dikhe → naye level ka gap thoda bada (A2).
+- Signal AI me: H1 NR7 / inside bar par LIMIT (wapas aane wala) trade par chetavni "breakout aa sakta hai"; breakout ke baad hi entry. App me ek chhota tag: "🔸 Sikudan (NR7)".
+- Dhyan: page par koi pakke aankde nahi; Crabel ki tables purane futures market ki thi ("theek-thaak, chhota edge"). Bahut shaant / band market (Asia raat) me NR candle ka koi matlab nahi — ATR ki ek minimum had lagao.
+- Test: Lab — purane cycle me: START se pehle H1 NR7 tha to max level / SAFE EXIT kitni baar, bina NR7 ke kitni baar. Phir "NR7 par START ruko" ON vs OFF: max DD, net, START ki ginti.
+- Score: ⭐ · Status: test baaki
+
+**B17 · Volatility se lot (Robert Carver) + "negative skew → target aadha"**
+- Kahan se: Robert Carver, *Systematic Trading* (2015) — the7circles.uk ka saar (2020). Details: RESEARCH-NOTES §11.
+- Kya: pehle tay karo roz kitna $ upar-neeche (1 standard deviation) sweekar hai = daily cash target (saal ka target ÷ 16). Phir lot = daily cash target ÷ (1 lot ka roz ka $ volatility). Volatility = 25 din ka standard deviation ya EMA-36. Roz dobara nikaalo; naya lot purane se 10% se kam alag ho to mat badlo. **Negative skew strategy (chhote-chhote profit, kabhi-kabhi bada loss — grid bilkul aisi hai) ka target aadha karo.**
+- B14 se farak: B14 drawdown dekh ke lot ghatata hai (nuksaan ke baad); B17 market ki volatility dekh ke **pehle se** lot chhota karta hai (tez din se pehle). Dono saath ho sakte hain: lot = base × B17 vol scalar × B14 cushion.
+- GOLD KILLER me: L1 ka 0.01 aur 1.3x seedhi same, par **poori seedhi ka base** = (aaj ka target ÷ ATR(D1) ya 25 din ka σ) — gold ka din ka range dugna ho to base lot aadha. Cent account par 0.01 se neeche nahi ja sakte → us din START hi mana (lot ki jagah "ON/OFF").
+- Signal AI me: har Analysis ke saath "sujhaya lot" = (Ankush ka roz ka risk $ ÷ aaj ka ATR × $/point) — manual trade me bade din par apne aap chhota lot.
+- Dhyan: Carver futures / multi-market trend system ke liye likhte hain; ek market + grid par seedha nahi lagta, sirf soch. Unki chetavni: backtest Sharpe 2+ ho to bharosa mat karo, ¼–⅓ ghata ke maano.
+- Test: Lab — base lot = k ÷ ATR(D1) (k aisa ki average lot v1.13 jaisa) vs fixed: max DD, net, sabse bura din; aur "ATR(D1) > X par START mana" wala version.
+- Score: ⭐⭐ (badi research / book me saabit, gold grid par test nahi) · Status: test baaki
+
 ## C. Ankush ke apne ideas (baaki)
 - C1 · GOLD KILLER "Strategy 2" — ~$1,000 DD ke baad recovery mode (25 Nov, final nahi).
 - C2 · RSI / ADX se alag naye indicators (2 Dec): high-low pattern, M / W → B4, B5.

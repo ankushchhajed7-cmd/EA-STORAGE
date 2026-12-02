@@ -56,5 +56,27 @@ Source: https://www.tradingview.com/support/solutions/43000501980-choppiness-ind
 - CHOP = 100 × log10(ΣATR(1), n ÷ (MaxHigh(n) − MinLow(n))) ÷ log10(n), default n = 14, 0–100.
 - 61.8 upar = choppy / sideways, 38.2 neeche = trend (Fibonacci level, pakke niyam nahi). Disha nahi batata, bhavishya nahi batata.
 
+## 9. Ernest Chan — Hurst exponent ka term structure
+Source: https://epchan.blogspot.com/2016/04/mean-reversion-momentum-and-volatility.html (7 Apr 2016)
+- Var(τ) ∝ τ^(2H): har lag τ par variance → log-log line ka dhalaan ÷ 2 = H. 0.5 random, < 0.5 mean reversion, > 0.5 momentum. Example AUDCAD H = 0.43.
+- 2013–16 data: SPY intraday 0.494 / daily 0.469; USO intraday 0.515 / daily 0.56 (har jagah momentum); **GLD intraday 0.505 / daily 0.469, badlaav ~16–32 din par** — wahan se momentum ki jagah mean reversion.
+- Ek trading din ≈ 10 ghante jaisa fit hua (6.5 ya 24 nahi) — raat ka gap alag tarah ginna padta hai.
+- Transition time half-life nahi hai; half-life ke liye Ornstein-Uhlenbeck. Comments (poore nahi padhe): transition time ko holding period ki had maanna; consolidated close se nakli mean reversion — mid-price lo.
+
+## 10. Toby Crabel — NR4 / NR7 / inside bar
+Sources: Crabel, *Day Trading with Short Term Price Patterns and Opening Range Breakout* (1990, baad me lekhak ne wapas le li) · https://www.luxalgo.com/library/concept/nr4-nr7-narrow-range-bars/
+- NR4 / NR7 = pichhle 4 / 7 me sabse chhota High−Low range; inside bar = pura range pichhli candle ke andar; ID/NR4 = dono.
+- Mool baat: sikudan aur phailaav baari-baari aate hain — chhoti candle ke baad aksar badi, par disha nahi batata, aur hamesha nahi.
+- Aam niyam: NR candle ke High ke upar buy-stop, Low ke neeche sell-stop; ATR ki minimum had (marey hue market ko chhodo); bade timeframe ka trend side chune.
+- Page par koi aankde nahi; Crabel ke purane tables "chhota par asli edge" (us zamane ke futures).
+
+## 11. Robert Carver — volatility targeting (Systematic Trading)
+Source: https://the7circles.uk/systematic-trading-4-volatility-targeting-and-position-sizing/ (M. Rawson ka saar, 2020)
+- Saal ka cash target ÷ 16 = roz ka target. Lot = roz ka target ÷ (1 unit ka roz ka $ volatility).
+- σ: 25 din ka lookback ya EMA-36. Roz update; 10% se kam farak ho to trade mat karo (inertia).
+- Target ≈ system ka Sharpe (0.25 → 25%); half-Kelly se upar kabhi nahi; **negative-skew strategy ka target aadha**; backtest SR 2+ par bharosa nahi — ¼ se ⅓ ghatao.
+- Bahut kam volatility wale instrument se bacho (bahut zyada unit lene padte hain).
+
 ## Run log
 - 2 Dec 2026 23:13 IST — disha (e) risk / sizing + (d) naya indicator + (a) paper: B12 Variance Ratio, B13 CHOP, B14 Grossman-Zhou floor sizing. Lab repo (SAMU-BACKTEST-LAB) is scheduled task ko nahi mila — test nahi ho sakta jab tak repo add na ho.
+- 3 Dec 2026 05:13 IST — disha (b) jaane-maane developers / books + (d) price-action pattern: B15 Hurst term structure (Ernest Chan), B16 NR7 / inside bar sikudan (Toby Crabel), B17 volatility se lot + negative skew target aadha (Robert Carver). Test run nahi (sirf 17:13 me).

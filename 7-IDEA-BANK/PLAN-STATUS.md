@@ -10,6 +10,8 @@
 | B4 Structure + B5 W/M | signal ke saath structure / pattern confirm hai ya nahi | ⭐ |
 | B9 ER · B12 VR · B13 CHOP | range hai ya trend — LIMIT (wapas aane wala) trade sirf range me | ⭐–⭐⭐ |
 | B6 PDH/PDL sweep | sweep ke baad wapas andar = achha LIMIT zone | ⭐ |
+| B15 Hurst H · B16 NR7 | H > 0.55 ya H1 NR7 → LIMIT par chetavni (trend / breakout aa sakta hai) | ⭐ |
+| B17 Vol lot | har Analysis ke saath "sujhaya lot" (roz ka risk ÷ ATR) | ⭐⭐ |
 | B7 Meta-labeling | paper record se seekhe "ye signal lo / chhodo" | ⭐ |
 
 **Test kaise:** Signal AI ka paper record (AI sahmat + Smart Order) — har idea ka filter purane signals par lagao → galat gaye % , avg loss / avg profit, net: filter ke saath vs bina. Walk-forward: pehle aadhe record par niyam, baaki aadhe par jaanch.
@@ -35,6 +37,9 @@
 | B12 Variance Ratio gate (M15) | ⭐ | baaki |
 | B13 CHOP gate (M15) | ⭐ | baaki |
 | B14 Drawdown floor sizing (α = 0.90) | ⭐⭐ | baaki |
+| B15 Hurst term structure (cycle umar + gate) | ⭐ | baaki |
+| B16 NR7 / inside bar → START ruko | ⭐ | baaki |
+| B17 Volatility se base lot (Carver) | ⭐⭐ | baaki |
 
 **⚠ Rukawat (2 Dec):** SAMU-BACKTEST-LAB repo is scheduled task ke session me add nahi hai → 17:13 wala test nahi chal sakta. Ankush claude.ai chat me dono repo (EA-STORAGE + SAMU-BACKTEST-LAB) add karke task dobara banwaye.
 
