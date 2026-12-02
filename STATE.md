@@ -1,12 +1,13 @@
 # STATE — EA-STORAGE
 
 ## Abhi ka version
-**v1.1.2** (2 Dec 2026) — C3: Trend Score SAMUSIGNAL AI me.
+**v1.1.3** (2 Dec 2026) — Idea Bank research run: B12 Variance Ratio, B13 CHOP, B14 Drawdown floor sizing.
 
 ## Kya hai
 Ankush ke saare forex / gold EA ka record + backup. Trade ya deploy yahan se nahi hota (deploy pehle jaisa `Samusignal/vps-ea` → VPS Helper).
 
 ## Version history
+- **v1.1.3 (2 Dec 2026, 23:13 IST run)** — IDEAS B12 Variance Ratio (Lo-MacKinlay), B13 Choppiness Index (Dreiss), B14 Grossman-Zhou drawdown floor sizing; RESEARCH-NOTES §6–8 + run log; PLAN-STATUS me 3 row + pehla message log. Rukawat: SAMU-BACKTEST-LAB repo task ko nahi mila.
 - **v1.1.2 (2 Dec 2026)** — IDEAS C3: Trend Score SAMUSIGNAL AI (manual LIMIT trade) me bhi.
 - **v1.1.1 (2 Dec 2026)** — GOLD KILLER trend filter ki baat: IDEAS me B9 Efficiency Ratio, B10 regression slope + R², B11 Trend Score (0–100, 3 jagah lagega).
 - **v1.1.0 (2 Dec 2026)** — `7-IDEA-BANK/`: Ankush: "abhi banana nahi, ideas collect karte jaana, plan pakka ho to message". 14 ideas (5 apne EA se, 8 researchers se: Taranto grid thesis, Bulkowski, López de Prado, Kevin Davey/Pardo, MQL5 gold devs), score 1–5, PLAN-STATUS (Plan 1 = GOLD KILLER v1.14 Shield). Har hafte ek scheduled task naye ideas jodega.
@@ -22,6 +23,7 @@ Ankush ke saare forex / gold EA ka record + backup. Trade ya deploy yahan se nah
 - Purane / hataye gaye versions bhi rakhe (jaise PERSONAL FX v9.1–v9.3) — record ke liye.
 
 ## Pending
+- Scheduled task me SAMU-BACKTEST-LAB repo add nahi — bina iske 17:13 ka Lab test nahi hoga.
 - 7-IDEA-BANK: Lab me GOLD KILLER v1.13 baseline + har idea ka test (score ⭐⭐⭐ tak le jaana).
 - `4-SIRF-CHAT-ME` ke 17 EA ka .mq5 code dhoondh kar `code/` me daalna (VPS ke MQL5\Experts ya phone se, ya chat se).
 - Branch par atke builds main me merge karne hain ya nahi, tay karna: AMC Last Candle v1.00, GOLD 1 HOUR v1.00, UT Bot Dual v1.00, ARADHAYA SCALPER v2.05, EMA20 M5 SCALPING v1.02, MEXA SCALP Trade EA v1.02.
