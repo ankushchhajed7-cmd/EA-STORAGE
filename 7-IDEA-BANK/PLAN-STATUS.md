@@ -13,6 +13,9 @@
 | A4 Breakeven TP (L6+) | ⭐⭐ | baaki |
 | B4 Structure (HH-HL / LH-LL) | ⭐ | niyam likhna |
 | B5 W / M pattern | ⭐ | niyam likhna |
+| B9 Efficiency Ratio | ⭐⭐ | baaki |
+| B10 Regression slope + R² | ⭐ | baaki |
+| B11 Trend Score (mukhya) | ⭐ | baaki |
 | A5 Close verify / orphan / magic DD | ⭐⭐⭐ | v1.13 me jaanch |
 
 **Agla kadam:** Lab me v1.13 ka baseline (101 din) → har idea alag ON karke tulna → table yahan.

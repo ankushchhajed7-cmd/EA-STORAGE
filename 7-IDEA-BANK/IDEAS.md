@@ -84,6 +84,22 @@ Pehla target: **SAMU GOLD KILLER** ko aur behtar banana (abhi sabse safal EA). U
 - Hum: Lab me har idea ka test isi tarah — tabhi ⭐⭐⭐⭐.
 - Score: process (idea nahi) · Status: Lab me walk-forward jodna
 
+**B9 · Efficiency Ratio (seedhapan)**
+- Kahan se: Perry Kaufman (KAMA / Efficiency Ratio, "Trading Systems and Methods"). GK Command app me `L.trend` (net ÷ raasta) pehle se isi tarah.
+- Kya: ER = (N candle me net move) ÷ (har candle ke move ka jod). 1 ke paas = seedha trend, 0 ke paas = range.
+- GOLD KILLER me: M5, N=12 (1 ghanta). ER > 0.5 aur net neeche → BUY side ke naye level band; ER < 0.3 → dono side normal.
+- Score: ⭐⭐ · Status: test baaki (2 Dec: trend filter discussion)
+
+**B10 · Linear regression slope + R²**
+- Kahan se: aam statistical trend naap (regression line ka dhalaan + kitni seedhi).
+- GOLD KILLER me: M15, 20 candle; slope tez + R² > 0.7 = pakka trend → ulti side freeze.
+- Score: ⭐ · Status: test baaki
+
+**B11 · Trend Score (B4 + B9 + B10 milake, 0–100)**
+- Kya: structure (HH-HL / LH-LL) disha bataye, ER aur R² taakat. Score 0–100 app aur EA dono me.
+- GOLD KILLER me 3 jagah: (1) START se pehle — score 70+ ho to RED / START mana; (2) chalti basket — trend ke ulti side me naye level band (freeze), trend wali side chalti rahe; (3) SAFE EXIT ka "15 min $12 ek disha" niyam iski jagah.
+- Score: ⭐ · Status: Plan 1 ka mukhya hissa — Lab test baaki
+
 ## C. Ankush ke apne ideas (baaki)
 - C1 · GOLD KILLER "Strategy 2" — ~$1,000 DD ke baad recovery mode (25 Nov, final nahi).
 - C2 · RSI / ADX se alag naye indicators (2 Dec): high-low pattern, M / W → B4, B5.
