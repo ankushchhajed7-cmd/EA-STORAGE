@@ -102,7 +102,33 @@ Source: https://www.mql5.com/en/blogs/post/780470 (14 Nov 2026)
 - Asia range London breakout — S. Pinjori, https://www.mql5.com/en/blogs/post/777540 (13 Oct 2026): XAUUSD Jan 2023 – Sep 2026, 1% risk: PF 1.38, DD 17.3%, 715 trade, ~49% jeet; 0.5% risk: PF 1.32, DD 11.2%. Chhota edge, DD bada — GOLD KILLER (grid) ke liye seedha kaam ka nahi; sirf ye seekh ki **London khulne ke baad tez ek-taraf chaal aam hai** (B18 ke saath).
 - Structural break tests (SADF / Chow / CUSUM, López de Prado ch. 17) — MQL5 article 23158 (P. M. Njoroge, Jul 2026): sirf Python code, synthetic data, koi backtest nahi; MQL5 port agle part me. Aage dekhna.
 
+## 16. Glattfelder / Dupuis / Olsen — Directional Change aur overshoot ke niyam
+Sources: https://arxiv.org/pdf/0809.1040 (Quantitative Finance 11(4), 2011) · https://arxiv.org/pdf/2406.07354 (Glattfelder & Olsen, "The Theory of Intrinsic Time: A Primer", Jun 2024)
+- Data: 13 FX pair, tick data Dec 2002 – Dec 2007 (EURUSD ~1.3 crore tick); random walk se tulna.
+- DC = aakhri extreme se δ ki chaal; overshoot = DC ke baad aage ki chaal. Average overshoot ≈ δ, kul chaal ≈ 2δ; overshoot ~2× samay aur ~2× tick.
+- DC ki ginti δ ke saath power-law me ghatti hai (EURUSD exponent −1.908, currencies ka average −2.03).
+- Primer: "average" hi — zyada overshoot chhote, kuch bahut bade. Trading / risk par koi number nahi, sirf Alpha Engine ka hawala. Gold / commodities par kuch nahi.
+
+## 17. Alpha Engine (Golub, Glattfelder, Olsen 2017) + MQL5 article 23814
+Sources: SSRN abstract 2951348 (paper khud nahi padha) · https://www.mql5.com/en/articles/23814 (M. M. Qamar, 1 Oct 2026) · https://quantpedia.com/an-example-of-trading-model-design-by-richard-olsen-founder-of-oanda/ (19 May 2017, sirf saar)
+- Counter-trend: overshoot ke ulta position, har δ par cascade (jodo), wapas aane par de-cascade (ghatao).
+- Inventory had: 15 unit se upar ulti (jodne wali) had 2×, 30 se upar 4×; jodne ka unit ½, phir ¼.
+- Liquidity L = 1 − Φ(√K × (surprise − H1) ÷ √H2), K = 50; L 1 = normal, L → 0 = ek-taraf market → unit chhota.
+- Article ka EA (EURUSD, real tick, 10,000, LotPerUnit 0.02, MaxUnits 30, δ 0.25 / 0.5 / 1 / 1.5%): 6 mahine +10.68%, PF 2.21, DD 10.10%, 318 trade; swap −620.38; aakhir me 24 khuli position band −823.55. Random walk (200 seed): realised profit 200/200 positive, khuli milake 123/200.
+- Article ke mutabik paper: 8 saal, 23 pair, 21.34%, DD 0.71% (article ka quote, humne verify nahi kiya).
+- Lekhak ki chetavni: ek pair / ek samay = edge saabit nahi; poori position ka exit nahi = sabse bada khatra; lambi cascade me swap kha jaata hai.
+- Article me gold (XAUUSD) ka koi test nahi.
+
+## 18. Range-based volatility (OHLC se σ)
+Sources: https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/mit18_642_f24_lec17_2.pdf (P. Kempthorne, MIT, 2024) · https://arxiv.org/pdf/2603.02898 (B. Andrée, World Bank, Jan 2026)
+- Parkinson: sirf ln(H/L); drift zero maanta hai — tez trend me bias.
+- Garman-Klass: H/L + O/C; MIT: close-to-close se 7.4× efficient; drift zero aur gap nahi maanta.
+- Rogers-Satchell: drift (trend) ke saath bhi theek, gap nahi sambhalta.
+- Yang-Zhang: raat / open gap + RS ka mel (k = (α−1)/(α + (n+1)/(n−1)), α = 1.34) — drift aur gap dono se azaad.
+- Andrée: YZ volatility khaane ke daam (mahine ka data) me stress RSI se pehle pakadta dikha (5 case study, event timeline se milaan, out-of-sample nahi).
+
 ## Run log
 - 2 Dec 2026 23:13 IST — disha (e) risk / sizing + (d) naya indicator + (a) paper: B12 Variance Ratio, B13 CHOP, B14 Grossman-Zhou floor sizing. Lab repo (SAMU-BACKTEST-LAB) is scheduled task ko nahi mila — test nahi ho sakta jab tak repo add na ho.
 - 3 Dec 2026 05:13 IST — disha (b) jaane-maane developers / books + (d) price-action pattern: B15 Hurst term structure (Ernest Chan), B16 NR7 / inside bar sikudan (Toby Crabel), B17 volatility se lot + negative skew target aadha (Robert Carver). Test run nahi (sirf 17:13 me).
 - 3 Dec 2026 11:13 IST — disha (c) MQL5 articles / gold developers + (a) research (HMM / structural break): B18 ADR gauge (Nakayama), B19 Hidden Semi-Markov regime (Gbadebo / Chen), B20 mom250 regime + hysteresis (Polikarpov). Kaam ka nahi: ICT Judas swing (18 saal gold par 50/50), Asia-range London breakout (chhota edge, DD 17%). Test nahi (sirf 17:13 me).
+- 3 Dec 2026 17:13 IST — disha (a) research papers + (e) risk / sizing: B21 Directional Change + overshoot niyam (Glattfelder / Olsen), B22 Alpha Engine inventory-skew (gehri basket me gap 2×/4×, lot ½/¼ + Liquidity L), B23 OHLC volatility (Yang-Zhang / Garman-Klass). **Lab test NAHI hua** — SAMU-BACKTEST-LAB repo phir se is scheduled task ko nahi mila (GitHub: "access not enabled for this session").
