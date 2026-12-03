@@ -102,6 +102,7 @@ Source: https://www.mql5.com/en/blogs/post/780470 (14 Nov 2026)
 - Asia range London breakout — S. Pinjori, https://www.mql5.com/en/blogs/post/777540 (13 Oct 2026): XAUUSD Jan 2023 – Sep 2026, 1% risk: PF 1.38, DD 17.3%, 715 trade, ~49% jeet; 0.5% risk: PF 1.32, DD 11.2%. Chhota edge, DD bada — GOLD KILLER (grid) ke liye seedha kaam ka nahi; sirf ye seekh ki **London khulne ke baad tez ek-taraf chaal aam hai** (B18 ke saath).
 - Structural break tests (SADF / Chow / CUSUM, López de Prado ch. 17) — MQL5 article 23158 (P. M. Njoroge, Jul 2026): sirf Python code, synthetic data, koi backtest nahi; MQL5 port agle part me. Aage dekhna.
 - Turtle Soup / Turtle Soup Plus One — Raschke & Connors, *Street Smarts* (1995); https://oxfordstrat.com/?p=5614 · https://oxfordstrat.com/?p=5513 · https://technical.traders.com/tradersonline/display.asp?art=2414: 20-din ka naya low/high toot kar wapas (false breakout), purana extreme 3–4 din pehle. Oxford (42 futures, 1980–2011) ne isse **D rating** di, number sirf chart image me; Traders.com: "mechanical system nahi", jeet kam, DD bada (bina aankde). B6 (PDH/PDL sweep) me ye baat pehle se — alag idea nahi banaya.
+- FVG "gap bharega" par LIMIT entry — Forex Tester 264,541-gap study (§23): jeet 24.6–30.9% vs break-even 33.3%, control level gap se zyada chhua gaya → **entry signal ke roop me edge nahi**. (Sirf bada gap = displacement wali baat B28 me li.) FXNX broker blog "FVG fill rate" (https://fxnx.com/en/blog/fair-value-gap-fill-rate-measured-across-thousands-gaps, 23 Aug 2026): promo, number aapas me mel nahi khate, method nahi — **bharose layak nahi**.
 
 ## 16. Glattfelder / Dupuis / Olsen — Directional Change aur overshoot ke niyam
 Sources: https://arxiv.org/pdf/0809.1040 (Quantitative Finance 11(4), 2011) · https://arxiv.org/pdf/2406.07354 (Glattfelder & Olsen, "The Theory of Intrinsic Time: A Primer", Jun 2024)
@@ -148,9 +149,32 @@ Sources: https://en.wikipedia.org/wiki/Ulcer_index · https://chartschool.stockc
 - Martin ratio / Ulcer Performance Index = (return − risk-free) ÷ UI. Sirf neeche ki chaal ko risk maanta hai (Sharpe upar ki chaal ko bhi risk ginta hai).
 - Gehraai (square) aur lambai (har bindu) dono ginta hai — max DD sirf ek pal.
 
+## 22. John Ehlers — Trend mode vs Cycle mode (Hilbert transform)
+Sources: https://www.traders.com/Documentation/FEEDbk_docs/2000/05/Abstracts_new/Ehlers/Ehlers.html ("Adaptive Trends and Oscillators", S&C May 2000, sirf excerpt) · https://community.tradestation.com/discussions/data/20039160112_measure.htm ("Cycle Measurements", MESA paper, tareekh nahi) · https://ta-lib.org/functions/ht_trendmode (TA-Lib, *Rocket Science for Traders* ka hawala)
+- Dominant cycle Hilbert transform se; instantaneous trendline = ek lehar ka average, lag = aadhi lehar.
+- Trend niyam (2000 lekh): price trendline ke ek taraf lehar ki aadhi se zyada candle tak rahe = trend.
+- Phase test: cycle mode me phase ki raftaar = lehar ki lambai; trend me phase lagbhag ruk jaata hai → jaldi sanket, par disha nahi.
+- Sine / LeadSine (phase + 45°) ke cross = lehar ke mod; trend me shayad hi cross.
+- Ehlers: tradable lehar ~15% samay. Pages me koi backtest number nahi, aur poore thresholds nahi — TA-Lib source `ta_HT_TRENDMODE.c` me milenge (abhi nahi padha).
+
+## 23. Fair Value Gap (FVG) — bada imaandar study
+Sources: https://forextester.com/blog/fair-value-gap-backtest/ (Andy Beren, Forex Tester, 24 Nov 2026) · https://vn.tradingview.com/script/KDRll5dY/ (MAlphaCore indicator, sirf tool)
+- Study 1: EURUSD 1H, 3,703 gap, minute data: 94.9% mahine bhar me bhar gaye; par gap 81.9% vs same doori ka control level 86.4% → gap koi khaas jagah nahi. Edge se palatna 60.7%.
+- Study 2: 260,838 gap — EURUSD, GBPUSD, USDJPY, gold, US tech index; 3 saal; 5M / 1H / 4H. Edge par LIMIT: jeet 24.6–30.9% vs 1:2 break-even 33.3%. Confluence se har timeframe par jeet kam. Sirf 4H counter-trend 42.4% (192 trade) — lekhak khud "shayad sanyog".
+- Size: < 2 pip gap 65.3% ek chaal me paar; > 10 pip sirf 12.7% → bada gap = momentum / displacement.
+- Pre-registered, control group; spread ke bina (gross); vendor page. Gold ka alag number nahi.
+
+## 24. Extreme Value Theory — gold ki moti poonch
+Sources: https://uvic.ca/socialsciences/economics/_assets/docs/econometrics/EWP1704.pdf (Chen & Giles, Univ. of Victoria EWP1704, 2017) · https://core.ac.uk/download/268107946.pdf (Chinhamu, Huang, Huang, Chikobvu, IBER 14(1), 2015) · https://econpapers.repec.org/RePEc:gam:jcommo:v:4:y:2025:i:4:p:24-:d:1772353 (Bloss, Ernst, Geisinger, Commodities 4(4), 2025 — sirf abstract)
+- Chen & Giles: LBMA gold roz ka fix, 1 Apr 1968 – 8 Jan 2014 (11,495 return), POT / GPD, upar-neeche alag. ξ upar 0.1848 (u = 3.0%), neeche 0.1689 (u = 2.2%). 1% VaR / ES: upar 4.72% / 6.61%, neeche −4.68% / −6.45%; normal ~3.0% / 4.5% aur −2.95% / −4.41%. Threshold: mean-excess plot bekaar, stability plot + AIC. Backtest nahi.
+- Chinhamu et al.: mahine ka data 1969 – Oct 2012 (514 return), threshold ±2.5% (mean-excess plot). ξ upar 0.22, neeche 0.43. 99% VaR / ES GPD: upar 7.94% / 11.43%, neeche 5.94% / 10.25% (normal 6.16% / 8.76%, 5.50% / 8.36%). Kupiec + Christoffersen: GPD pass, normal / Student-t kuch me fail. GARCH se tulna nahi.
+- Bloss et al. (abstract): 1975–2025 roz ka data, block maxima + POT; normal model badi chaal kam aankta hai. Poora text nahi padha.
+- Teeno me intraday nahi — GK ke liye khud Lab me 6 / 24 ghante ki max ulti chaal par fit karna padega.
+
 ## Run log
 - 2 Dec 2026 23:13 IST — disha (e) risk / sizing + (d) naya indicator + (a) paper: B12 Variance Ratio, B13 CHOP, B14 Grossman-Zhou floor sizing. Lab repo (SAMU-BACKTEST-LAB) is scheduled task ko nahi mila — test nahi ho sakta jab tak repo add na ho.
 - 3 Dec 2026 05:13 IST — disha (b) jaane-maane developers / books + (d) price-action pattern: B15 Hurst term structure (Ernest Chan), B16 NR7 / inside bar sikudan (Toby Crabel), B17 volatility se lot + negative skew target aadha (Robert Carver). Test run nahi (sirf 17:13 me).
 - 3 Dec 2026 11:13 IST — disha (c) MQL5 articles / gold developers + (a) research (HMM / structural break): B18 ADR gauge (Nakayama), B19 Hidden Semi-Markov regime (Gbadebo / Chen), B20 mom250 regime + hysteresis (Polikarpov). Kaam ka nahi: ICT Judas swing (18 saal gold par 50/50), Asia-range London breakout (chhota edge, DD 17%). Test nahi (sirf 17:13 me).
 - 3 Dec 2026 17:13 IST — disha (a) research papers + (e) risk / sizing: B21 Directional Change + overshoot niyam (Glattfelder / Olsen), B22 Alpha Engine inventory-skew (gehri basket me gap 2×/4×, lot ½/¼ + Liquidity L), B23 OHLC volatility (Yang-Zhang / Garman-Klass). **Lab test NAHI hua** — SAMU-BACKTEST-LAB repo phir se is scheduled task ko nahi mila (GitHub: "access not enabled for this session").
 - 3 Dec 2026 23:13 IST — disha (b) jaane-maane developers / books + (e) risk / naap: B24 MAE se basket ki had (John Sweeney), B25 TD Sequential thakaan ginti (Tom DeMark), B26 Ulcer Index + Martin ratio (Peter Martin) Lab scorecard. Kaam ka nahi: Turtle Soup (Raschke / Connors) — Oxford D rating, B6 me pehle se (§15). Test nahi (sirf 17:13 me). **Achhi khabar:** is run me SAMU-BACKTEST-LAB repo clone + pull ho gaya (padhne ka access theek; GK simulator `research/gold-killer/sim.mjs` dikha) — kal 17:13 ka test chal sakta hai.
+- 4 Dec 2026 05:13 IST — disha (d) naye indicator / price-action + (a) research papers: B27 Ehlers Trend / Cycle mode (Hilbert phase), B28 bada FVG = displacement ghanti (Forex Tester 264k-gap study — fill par edge nahi), B29 EVT gold ki moti poonch (Chen-Giles, Chinhamu) se max level ka ganit. Kaam ka nahi: FVG fill LIMIT entry, FXNX fill-rate blog (§15). Test nahi (sirf 17:13 me).
