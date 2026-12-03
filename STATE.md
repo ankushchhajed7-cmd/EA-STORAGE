@@ -1,12 +1,13 @@
 # STATE — EA-STORAGE
 
 ## Abhi ka version
-**v1.1.8** (3 Dec 2026) — Idea Bank run 23:13 IST: B24 MAE basket had (Sweeney), B25 TD Sequential (DeMark), B26 Ulcer Index / Martin ratio. Lab repo ab is task me padh sakte hain.
+**v1.1.9** (4 Dec 2026) — Idea Bank run 05:13 IST: B27 Ehlers Trend / Cycle mode, B28 bada FVG = displacement ghanti, B29 EVT gold tail se max level.
 
 ## Kya hai
 Ankush ke saare forex / gold EA ka record + backup. Trade ya deploy yahan se nahi hota (deploy pehle jaisa `Samusignal/vps-ea` → VPS Helper).
 
 ## Version history
+- **v1.1.9 (4 Dec 2026, 05:13 IST run)** — IDEAS B27 Ehlers Trend / Cycle mode (Hilbert phase — START sirf cycle mode me), B28 bada FVG / displacement = ek-taraf chaal ki ghanti (Forex Tester 264k-gap study: FVG fill par edge nahi), B29 EVT / GPD se gold ki moti poonch → max level / L16 ka asli chance (Chen-Giles, Chinhamu); RESEARCH-NOTES §22–24, §15 me FVG fill entry + FXNX blog (kaam ka nahi) + run log; PLAN-STATUS Plan 1 me 3 row, Plan 2 me 1 row.
 - **v1.1.8 (3 Dec 2026, 23:13 IST run)** — IDEAS B24 MAE se basket ki had (John Sweeney: TP-wali baskets kitni gehri gayi → max level / stop data se), B25 TD Sequential Setup 9 / Countdown 13 (L8+ sirf thakaan ke baad), B26 Ulcer Index + Martin ratio (Lab scorecard: DD ki gehraai + lambai); RESEARCH-NOTES §19–21, §15 me Turtle Soup (kaam ka nahi) + run log; PLAN-STATUS 3+1 row, din ka saar message log. SAMU-BACKTEST-LAB repo is run me clone ho gaya.
 - **v1.1.7 (3 Dec 2026, 17:13 IST run)** — IDEAS B21 Directional Change + overshoot niyam (Glattfelder / Dupuis / Olsen), B22 Alpha Engine (gehri basket me gap 2× / 4×, lot ½ / ¼, Liquidity L — GK ke 1.3× ka ulta), B23 OHLC / Yang-Zhang volatility; RESEARCH-NOTES §16–18 + run log; PLAN-STATUS Plan 1 me 3 row, Plan 2 me 1 row, message log. 17:13 Lab test fail: SAMU-BACKTEST-LAB repo task ko nahi mila (dusri baar).
 - **v1.1.6 (3 Dec 2026, 11:13 IST run)** — IDEAS B18 ADR gauge (aaj ka range ÷ ADR20, Nakayama), B19 Hidden Semi-Markov 4-haalat regime gate (Gbadebo / Chen — seedha trade par loss, filter me milajula), B20 mom250 lamba regime + hysteresis (Polikarpov); RESEARCH-NOTES §12–15 (§15 = kaam ka nahi: ICT Judas 50/50, London breakout) + run log; PLAN-STATUS Plan 1 me 3 row, Plan 2 me 1 row.
