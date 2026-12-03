@@ -15,6 +15,7 @@
 | B18 ADR% · B19 HMM haalat · B20 Saal ka trend | ADR% 90%+ par LIMIT achha; HMM "Range" me hi LIMIT; mom250 ke ulta LIMIT par chetavni | ⭐–⭐⭐ |
 | B7 Meta-labeling | paper record se seekhe "ye signal lo / chhodo" | ⭐ |
 | B21 Overshoot · B22 Liquidity L · B23 YZ vol | overshoot ≥ 1δ hone par hi LIMIT; L kam (ek-taraf) par chetavni; YZ vol 1.5× par lot chhota | ⭐–⭐⭐ |
+| B24 MAE · B25 TD count · B26 UI | jeetne walon ke 95% MAE se SL; TD setup 3–8 par LIMIT chetavni, 9 par achha; paper record ka Ulcer / Martin ratio | ⭐–⭐⭐ |
 
 **Test kaise:** Signal AI ka paper record (AI sahmat + Smart Order) — har idea ka filter purane signals par lagao → galat gaye % , avg loss / avg profit, net: filter ke saath vs bina. Walk-forward: pehle aadhe record par niyam, baaki aadhe par jaanch.
 
@@ -48,6 +49,11 @@
 | B21 Directional Change + overshoot (max level ka andaaza) | ⭐ | baaki (XAUUSD par DC/OS table) |
 | B22 Alpha Engine: L7+ gap 2×, L11+ gap 4× + lot ½ | ⭐⭐ | **agla Lab test (pehla number)** |
 | B23 Yang-Zhang / OHLC volatility (ATR ki jagah) | ⭐ | baaki |
+| B24 MAE se basket ki had (TP-wali 95% baskets kahan tak gayi) | ⭐⭐ | baaki — naapna aasaan |
+| B25 TD Sequential: L8+ sirf Setup 9 ke baad | ⭐ | baaki |
+| B26 Ulcer Index + Martin ratio (Lab scorecard) | process | Lab tulna me jodna |
+
+**✅ Update (3 Dec 23:13):** is run me SAMU-BACKTEST-LAB repo clone + pull ho gaya (padhne ka access mila). Kal (4 Dec) 17:13 ko pehla Lab test: v1.13 baseline vs B22, saath me B24 MAE table + B26 UI.
 
 **⚠ Rukawat (3 Dec 17:13 bhi):** Lab repo phir nahi mila — aaj ka test nahi hua. Jab tak ye theek nahi, koi idea ⭐⭐⭐ par nahi pahunch sakta.
 
@@ -60,6 +66,7 @@
 ## Message log
 | Date | Message |
 |---|---|
+| 3 Dec 2026 23:13 IST | Din ka saar: 3 Dec ko 12 naye idea (B15–B26), kul 34; Lab test nahi hua (17:13 repo nahi mila), 23:13 par Lab repo mil gaya; Plan 1 me Lab-saabit ⭐⭐⭐ = 0 |
 | 3 Dec 2026 17:13 IST | Test fail: SAMU-BACKTEST-LAB repo scheduled task ko nahi mila (dobara). Ankush ko bataya + theek karne ka tareeka |
 | 2 Dec 2026 23:25 IST | Ankush: pehli priority SAMUSIGNAL AI ki analysis behtar karna (manual trade), auto EA bhi saath → Plan 2 joda |
 | 2 Dec 2026 23:13 IST | Din ka saar: 22 ideas, 3 naye (B12–B14), Lab test nahi (Lab repo scheduled task ko nahi mila), Plan 1 me Lab-saabit ⭐⭐⭐ = 0 |
