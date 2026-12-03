@@ -152,6 +152,33 @@ Pehla target: **SAMU GOLD KILLER** ko aur behtar banana (abhi sabse safal EA). U
 - Test: Lab — base lot = k ÷ ATR(D1) (k aisa ki average lot v1.13 jaisa) vs fixed: max DD, net, sabse bura din; aur "ATR(D1) > X par START mana" wala version.
 - Score: ⭐⭐ (badi research / book me saabit, gold grid par test nahi) · Status: test baaki
 
+**B18 · ADR gauge — "aaj ka din kitna kharch ho chuka" (today range ÷ ADR20)**
+- Kahan se: Yuki Nakayama, MQL5 blogs "The XAUUSD Trading Day…" (4 Jul 2026) aur "Gold's Day in Three Sessions…" (13 Oct 2026). Details: RESEARCH-NOTES §12. Sirf High / Low se — RSI / ADX se alag.
+- Kya: ADR20 = pichhle 20 din ke (High − Low) ka average. ADR% = aaj abhi tak ka range ÷ ADR20. Unke hisaab se: NY se pehle ~40% se kam = din ki chaal abhi baaki; ~90–130% = din lagbhag kharch; 130% se upar = sirf naye news par. 100% "chhat" ya reversal signal nahi — sirf "kitni jagah bachi".
+- GOLD KILLER me: START ke waqt ADR% dekho — London / NY khulne ke paas ADR% < 40% → aage badi ek-taraf chaal ki jagah bachi hai → START ruko ya pehle 5 level ka gap bada (A2 / B2). ADR% 90–130% aur koi bada news nahi → din thaka hua, range ka chance → START theek. ADR% > 130% → news wala din, START mana. Chalti basket: ADR% 150%+ → ulti side freeze (A3).
+- Signal AI me: har Analysis ke saath "ADR% aaj" + session (Tokyo / London / NY). LIMIT (wapas aane wala) trade ko 90%+ par "achha", 40% se kam (London / NY se pehle) par chetavni "abhi din ki chaal baaki".
+- Dhyan: blog me koi backtest / aankde nahi (kitni baar din ADR paar karta hai — wo bhi nahi). Lekhak apna panel bechta hai. Server time broker ke hisaab se badalta hai.
+- Test: Lab — purane har START par ADR% nikaalo → L10+ / SAFE EXIT wale cycle ADR% < 40% par zyada the ya nahi. Phir gate ON vs OFF: max DD, net, START ginti. Saath me ginti: XAUUSD me kitne % din range > 100% / 130% / 200% ADR20.
+- Score: ⭐ · Status: test baaki
+
+**B19 · Hidden (Semi-)Markov regime — 4 haalat: TrendUp / TrendDown / Range / HighVolChop**
+- Kahan se: A. B. Gbadebo, MQL5 article 24460 (Sep 2026, HSMM); Zhuo Kai Chen, MQL5 article 16830 (Jan 2025, HMM). Details: RESEARCH-NOTES §13.
+- Kya: market ki "chhupi haalat" ko model pehchaanta hai — 20 candle ke 3 naap (volatility ka badlaav, Kaufman ER, return skew) se 4 haalat. "Semi" = har haalat kitni der tikti hai uska bhi hisaab (M5 par max 60 candle), aur palatne se pehle 3 candle + 55% bharosa (hysteresis) → baar-baar flip nahi.
+- GOLD KILLER me (sirf GATE, entry nahi): Range haalat → START theek; TrendUp / TrendDown → START mana + ulti side ke naye level band; HighVolChop → lot / level kam. Haalat ki "bachi umar" → cycle umar ki seema (B1 / B15 ke saath). B11 Trend Score ka "ML wala bhai" — pehle B11 (simple) test, phir dekhna HMM kuch aur deta hai ya nahi.
+- Signal AI me: Analysis par haalat ka naam + bharosa %; LIMIT sirf Range haalat me.
+- Dhyan (saboot milajula): HSMM ko seedha trade signal banaya to XAUUSD M5 (Jan–Aug 2026) par **loss**: PF 0.99, DD 32.26%, 2,336 trade (lekhak ne khud bataya, duration gate ka alag test nahi kiya). HMM sirf filter ke roop me: XAUUSD H1 out-of-sample PF 1.48 → 1.73 (70% trade hate), par rolling test (2004 se) PF sirf 1.10. Chen khud kehte hain simple volatility filter bhi itna hi kar sakta hai; overfit ka khatra. Model Python me train, MQL5 me chalana — mehnat zyada.
+- Test: Lab — Python (hmmlearn) se 4-haalat model 1 saal par train, agle saal par: har START ki haalat vs cycle ka nateeja. Gate ON vs OFF vs B11 / B13 (simple filter) — agar simple jitna hi, to simple rakho.
+- Score: ⭐ · Status: test baaki (B11 ke baad)
+
+**B20 · Lambi momentum regime + hysteresis (mom250: 0.20 par ON, 0.15 par OFF)**
+- Kahan se: Pavel Polikarpov, MQL5 blog "Regime filter for gold EAs: why trend lanes should sleep in a flat year" (14 Nov 2026). Details: RESEARCH-NOTES §14.
+- Kya: mom250 = aaj ka close ÷ 250 din pehle ka close − 1 (din me ek baar). |mom250| ≥ 0.20 → "trend saal" ON; 0.15 se neeche aaye tabhi OFF (do alag had = hysteresis, roz flip nahi). Unke gold EA (XAUUSD H1, Jan 2024 – Nov 2026): gate ke saath net $4,724.76, PF 3.54, DD 9.31%, 331 trade; gate band: net $4,653.40, PF 2.97, DD 10.91%, 378 trade — DD thoda kam, profit lagbhag same. Par 2020–23 me usi EA ka DD 38.21% — gate bure saal ko nahi bacha paya.
+- GOLD KILLER me (ulta istemaal — grid ka khatra): jab |mom250| ≥ 0.20 (gold saal bhar me 20%+ upar/neeche), tab **trend ki ulti side** ki seedhi chhoti: max level kam (jaise 16 ki jagah 10) ya 1.3x ki jagah 1.2x; trend wali side normal. 18 Nov jaisa ek-taraf din aksar bade trend saal me hi aata hai. **Hysteresis ka niyam humare saare gate (B9 ER, B12 VR, B13 CHOP, B15 H) me bhi** — ON aur OFF ki alag had, taaki gate har candle par na palte.
+- Signal AI me: Analysis ke upar "📈 Saal ka trend: ON (mom250 +x%)" — trend ke ulta LIMIT par chetavni, trend ke saath wale ko pehli jagah.
+- Dhyan: vendor (apna EA bechta hai), alag tarah ka EA (trend lane, grid nahi), sirf ek broker. Farak chhota hai. Din ka gate hai — intraday 18 Nov jaisi chaal ko akela nahi pakdega, sirf "kis saal me zyada sambhal ke".
+- Test: Lab — v1.13 cycle ko mom250 ON / OFF din me baanto: L10+ aur SAFE EXIT kahan zyada? Phir "ON me ulti side max level 10" vs v1.13: max DD, net, sabse gehra level.
+- Score: ⭐⭐ (gold data par dusre EA me DD thoda kam, profit same; humare grid par test nahi) · Status: test baaki
+
 ## C. Ankush ke apne ideas (baaki)
 - C1 · GOLD KILLER "Strategy 2" — ~$1,000 DD ke baad recovery mode (25 Nov, final nahi).
 - C2 · RSI / ADX se alag naye indicators (2 Dec): high-low pattern, M / W → B4, B5.
