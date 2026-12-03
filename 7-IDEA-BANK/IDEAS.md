@@ -179,6 +179,34 @@ Pehla target: **SAMU GOLD KILLER** ko aur behtar banana (abhi sabse safal EA). U
 - Test: Lab — v1.13 cycle ko mom250 ON / OFF din me baanto: L10+ aur SAFE EXIT kahan zyada? Phir "ON me ulti side max level 10" vs v1.13: max DD, net, sabse gehra level.
 - Score: ⭐⭐ (gold data par dusre EA me DD thoda kam, profit same; humare grid par test nahi) · Status: test baaki
 
+**B21 · Directional Change (intrinsic time) + overshoot ka niyam — "trend kitna aage jaayega" ka andaaza**
+- Kahan se: Glattfelder, Dupuis, Olsen, "Patterns in high-frequency FX data: 12 empirical scaling laws" (Quantitative Finance 2011, arXiv 0809.1040); Glattfelder & Olsen, "The Theory of Intrinsic Time: A Primer" (arXiv 2406.07354, Jun 2024). Details: RESEARCH-NOTES §16. Sirf price ke high / low turning point se — RSI / ADX se bilkul alag; ZigZag jaisa par **% had (δ)** se, candle / timeframe se nahi.
+- Kya: δ (jaise 0.25%) tay karo. Price apne aakhri high se δ% gire = "Directional Change (DC) neeche"; aakhri low se δ% chadhe = "DC upar". DC ke baad jo aage chaal jaati hai = **overshoot (OS)**. Paper (13 FX pair, 5 saal tick data) ka niyam: **average overshoot ≈ δ** (kul chaal ≈ 2δ), aur overshoot ~2 guna samay / tick leta hai. Lekin ye sirf average hai — zyada overshoot chhote, kuch bahut bade (lamba tail).
+- GOLD KILLER me: (1) **Grid ka gap δ ke hisaab se** (samay / ATR nahi, chaal ke hisaab se). (2) Basket shuru hone ke baad trend δ se zyada chala = overshoot chal raha hai → average ke hisaab se ~1δ aur; **2–3δ ke baad** ki chaal "tail" hai — wahan se seedhi ka lot / level band (B22). (3) Lab me XAUUSD ke liye khud naapo: δ = 0.1% / 0.25% / 0.5% par OS ÷ δ ka average aur 95% / 99% — yahi batayega L16 jaisa 18 Nov kitna "durlabh" tha aur max level kitna rakhna chahiye.
+- Signal AI me: Analysis par "DC: upar / neeche, overshoot abhi x δ" — LIMIT (ulta) trade sirf jab overshoot ≥ 1δ ho chuka (average poora), 0.3δ par chetavni "abhi trend ka average hissa baaki".
+- Dhyan: paper FX (2002–07) ka hai, gold ka nahi. MQL5 article 23814 me EURUSD 2026 par count-law exponent −1.944 (paper −1.908, random walk −1.974) — yaani ye niyam **random walk me bhi lagbhag aate hain**; khud edge nahi, sirf naapne ka paimana.
+- Test: Lab — XAUUSD tick / M1 se DC / OS table (δ teen); phir purane GK cycle: START ke waqt overshoot kitna ho chuka tha vs cycle kitna gehra gaya.
+- Score: ⭐ (FX par research saabit, gold par naapa nahi) · Status: test baaki
+
+**B22 · Alpha Engine — basket badi ho to gap chauda + lot chhota (inventory ke saath asymmetric)**
+- Kahan se: Golub, Glattfelder, Olsen, "The Alpha Engine: Designing an Automated Trading Algorithm" (SSRN 2951348, 2017); M. M. Qamar, MQL5 article 23814 (1 Oct 2026) me EA. Details: RESEARCH-NOTES §17.
+- Kya: ye bhi **counter-trend, trend ke ulta position jodta hai** (bilkul grid jaisa) — har δ par ek unit jodo (cascade), wapas aaye to ghatao (de-cascade). Unka grid-wale khatre ka ilaaj: **inventory 15 unit se upar → ulti disha (aur jodne wali) ki had 2× chaudi; 30 se upar → 4×**; aur saath me jodne wala unit **½, phir ¼**. Plus "Liquidity L" (0–1): DC / OS ka "surprise" naapta hai — L 1 ke paas = normal market, **L 0 ki taraf = ek-taraf (one-sided) market** → unit aur chhota.
+- GOLD KILLER se farak: GK gehre level par lot **1.3× badhata** hai (martingale jaisa) — Alpha Engine ulta, gehri basket me **gap badhata + lot ghatata** hai. 18 Nov (L16) ka seedha jawab.
+- GOLD KILLER me: L1–L6 v1.13 jaisa; **L7–L10: gap 2×, lot ka badhna ruke (1.0×)**; **L11+: gap 4×, lot ½**. L < 0.2 → naye level band (A3 / B11 ke saath). A2 (gap badhe) se farak: yahan lot bhi chhota aur L indicator saath.
+- Signal AI me: L (liquidity) har Analysis par — L kam = ek-taraf market → LIMIT par chetavni.
+- Dhyan: (1) Paper ke number (8 saal, 23 pair, 21.34%, DD 0.71%) humne article ke zariye padhe, khud paper nahi; leverage ke bina. (2) Article ka EA (EURUSD, 6 mahine, real tick): +10.68%, PF 2.21, DD 10.10%, 318 trade — par swap −620 aur aakhir me khuli 24 position ka zabardasti band −823; lekhak khud kehta hai "ek pair, ek samay — edge saabit nahi", aur poori position ka exit nahi = sabse bada khatra. (3) Random walk par 200 me 200 baar "realised" profit, par khuli position milake sirf 123/200 positive — **matlab realised profit dhoka deta hai, floating loss gino** (GK ke liye bhi wahi seekh). (4) Lot chhota karne se recovery dheemi — net profit dekhna zaroori.
+- Test: Lab — v1.13 vs "L7+ gap 2× / L11+ gap 4× lot ½": max DD, net, sabse gehra level, kitne cycle SAFE EXIT; phir L gate alag.
+- Score: ⭐⭐ (research + ek MQL5 backtest, gold par nahi) · Status: test baaki — **Plan 1 ke liye sabse seedha idea, agla Lab test isi ka**
+
+**B23 · High-Low se volatility (Parkinson / Garman-Klass / Rogers-Satchell / Yang-Zhang)**
+- Kahan se: Parkinson (1980), Garman-Klass (1980), Rogers-Satchell (1991), Yang-Zhang (2000); MIT OCW 18.642 (P. Kempthorne, 2024) case study; B. Andrée (World Bank), arXiv 2603.02898 (2026). Details: RESEARCH-NOTES §18.
+- Kya: ATR / close-to-close σ ki jagah **candle ke Open-High-Low-Close** se volatility. Close-to-close se kahin zyada sateek (Garman-Klass ≈ 7.4× efficient, MIT ke hisaab se) → **kam candle me sahi σ** → volatility badalne ka pata jaldi. Rogers-Satchell aur Yang-Zhang trend (drift) me bhi theek; Parkinson trend me galat (bias). Yang-Zhang gap (week open) bhi sambhalta hai.
+- GOLD KILLER me: B1 ka σ/μ gate, B17 ka vol lot, B2 ka gap — sab me ATR ki jagah YZ(20, M15/H1). **Apna sawaal (source nahi, test karna):** trend me Parkinson zyada / RS kam dikhata hai → ratio Parkinson ÷ Rogers-Satchell ka badhna = ek-taraf drift ka sanket? Lab me dekhna.
+- Signal AI me: Analysis par "Vol (YZ) aaj vs 20 din average" — 1.5× se upar = bada din, sujhaya lot chhota (B17).
+- Dhyan: World Bank paper khaane ke daam (mahine ka data) par hai, trading par nahi; "jaldi pakadta hai" case study se, out-of-sample test nahi. Indicator khud disha nahi batata.
+- Test: Lab — ATR vs YZ: kaunsa 18 Nov jaise din se pehle jaldi uthta hai (kitne ghante pehle 1.5× paar); phir B17 vol lot dono σ se.
+- Score: ⭐ (ganit / statistics me saabit, gold grid par test nahi) · Status: test baaki
+
 ## C. Ankush ke apne ideas (baaki)
 - C1 · GOLD KILLER "Strategy 2" — ~$1,000 DD ke baad recovery mode (25 Nov, final nahi).
 - C2 · RSI / ADX se alag naye indicators (2 Dec): high-low pattern, M / W → B4, B5.

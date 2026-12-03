@@ -14,6 +14,7 @@
 | B17 Vol lot | har Analysis ke saath "sujhaya lot" (roz ka risk ÷ ATR) | ⭐⭐ |
 | B18 ADR% · B19 HMM haalat · B20 Saal ka trend | ADR% 90%+ par LIMIT achha; HMM "Range" me hi LIMIT; mom250 ke ulta LIMIT par chetavni | ⭐–⭐⭐ |
 | B7 Meta-labeling | paper record se seekhe "ye signal lo / chhodo" | ⭐ |
+| B21 Overshoot · B22 Liquidity L · B23 YZ vol | overshoot ≥ 1δ hone par hi LIMIT; L kam (ek-taraf) par chetavni; YZ vol 1.5× par lot chhota | ⭐–⭐⭐ |
 
 **Test kaise:** Signal AI ka paper record (AI sahmat + Smart Order) — har idea ka filter purane signals par lagao → galat gaye % , avg loss / avg profit, net: filter ke saath vs bina. Walk-forward: pehle aadhe record par niyam, baaki aadhe par jaanch.
 
@@ -44,6 +45,11 @@
 | B18 ADR gauge (ADR% < 40% par START ruko) | ⭐ | baaki |
 | B19 Hidden Semi-Markov regime gate | ⭐ | baaki (B11 ke baad) |
 | B20 mom250 regime + hysteresis (trend saal me ulti side chhoti) | ⭐⭐ | baaki |
+| B21 Directional Change + overshoot (max level ka andaaza) | ⭐ | baaki (XAUUSD par DC/OS table) |
+| B22 Alpha Engine: L7+ gap 2×, L11+ gap 4× + lot ½ | ⭐⭐ | **agla Lab test (pehla number)** |
+| B23 Yang-Zhang / OHLC volatility (ATR ki jagah) | ⭐ | baaki |
+
+**⚠ Rukawat (3 Dec 17:13 bhi):** Lab repo phir nahi mila — aaj ka test nahi hua. Jab tak ye theek nahi, koi idea ⭐⭐⭐ par nahi pahunch sakta.
 
 **⚠ Rukawat (2 Dec):** SAMU-BACKTEST-LAB repo is scheduled task ke session me add nahi hai → 17:13 wala test nahi chal sakta. Ankush claude.ai chat me dono repo (EA-STORAGE + SAMU-BACKTEST-LAB) add karke task dobara banwaye.
 
@@ -54,5 +60,6 @@
 ## Message log
 | Date | Message |
 |---|---|
+| 3 Dec 2026 17:13 IST | Test fail: SAMU-BACKTEST-LAB repo scheduled task ko nahi mila (dobara). Ankush ko bataya + theek karne ka tareeka |
 | 2 Dec 2026 23:25 IST | Ankush: pehli priority SAMUSIGNAL AI ki analysis behtar karna (manual trade), auto EA bhi saath → Plan 2 joda |
 | 2 Dec 2026 23:13 IST | Din ka saar: 22 ideas, 3 naye (B12–B14), Lab test nahi (Lab repo scheduled task ko nahi mila), Plan 1 me Lab-saabit ⭐⭐⭐ = 0 |
