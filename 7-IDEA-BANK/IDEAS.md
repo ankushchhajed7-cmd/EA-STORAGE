@@ -207,6 +207,33 @@ Pehla target: **SAMU GOLD KILLER** ko aur behtar banana (abhi sabse safal EA). U
 - Test: Lab — ATR vs YZ: kaunsa 18 Nov jaise din se pehle jaldi uthta hai (kitne ghante pehle 1.5× paar); phir B17 vol lot dono σ se.
 - Score: ⭐ (ganit / statistics me saabit, gold grid par test nahi) · Status: test baaki
 
+**B24 · MAE se basket ki had — "jeetne wali basket kabhi itni gehri nahi gayi" (John Sweeney)**
+- Kahan se: John Sweeney, *Maximum Adverse Excursion: Analyzing Price Fluctuations for Trading Management* (Wiley, 1997); pehla lekh Stocks & Commodities (Oct 1985). NexusFi wiki + LuxAlgo MAE/MFE page (community saar). Details: RESEARCH-NOTES §19.
+- Kya: har trade ke dauraan price **kitna ulta gaya (MAE)** aur kitna sahi disha me (MFE) — likh lo. Phir jeetne wali aur haarne wali trades ka MAE alag-alag histogram. Aksar jeetne wali trades zyada ulta nahi jaati, haarne wali jaati hain. Jis had ke paar **jeetne wali lagbhag koi nahi gayi** (jaise jeetne walon ka 95th percentile + thoda), wahi stop.
+- GOLD KILLER me (cycle = ek "trade"): Lab ke har purane basket ka MAE = sabse gehra level + sabse bura floating $ + kitne minute. TP par band hui baskets vs SAFE EXIT / loss wali — dono ka histogram. Agar TP wali 95% baskets L9 / −$X se pehle hi laut aayi, to **max level / basket stop wahi** (abhi 22 / 16 andaaze se). Saath me "samay MAE": jo basket N minute me TP nahi hui, uske TP hone ka chance kitna bacha (B1 cycle umar ka data-wala jawab).
+- Signal AI me: paper record ke har trade ka MAE (entry se kitna ulta gaya) — jeetne walon ka 95% MAE = sujhaya SL; LIMIT trade ka SL andaaze se nahi, data se.
+- Dhyan: (1) 200+ basket chahiye (30 par curve-fit); 101 din me baskets kaafi hain par sirf ek samay. (2) Volatility badle to MAE badalta hai — news / tez din alag naapo (B18 / B23 ke saath). (3) M1 candle ke andar raasta pata nahi → MAE thoda galat (tick data behtar). (4) 95% wali had bhi past se fit — walk-forward me jaancho.
+- Test: Lab — v1.13 ki baskets ka MAE table (TP vs SAFE EXIT); phir "MAE-had par basket band" vs v1.13: max DD, net, kitni TP-wali baskets galti se kati.
+- Score: ⭐⭐ (book / jaana-maana method, gold grid par naapa nahi) · Status: test baaki — **naapna aasaan (sim.mjs me basket ka level pehle se hai)**
+
+**B25 · TD Sequential "thakaan ginti" (Tom DeMark) — gehre level sirf jab trend thaka ho**
+- Kahan se: Tom DeMark, *The New Science of Technical Analysis* (1994); Jason Perl, *DeMark Indicators* (2008); Oxford Capital Strategy pages (rules + 42 futures backtest 1980–2013). Details: RESEARCH-NOTES §20. Sirf close / high / low ki ginti — RSI / ADX se bilkul alag (Ankush ki C2 maang).
+- Kya: **Setup 9** — lagatar 9 candle ka close, 4 candle pehle ke close se neeche (BUY setup = girte-girte thakaan) / upar (SELL setup). Beech me ek bhi candle toda to ginti phir se. **Countdown 13** — setup ke baad, close ≤ 2 candle pehle ka low (lagatar zaroori nahi), 13 tak ginti = gehri thakaan.
+- GOLD KILLER me (ulta 18 Nov ka ilaaj): M5 / M15 par jis side ki basket gehri ho rahi hai (BUY side, price gir raha) — **L8+ ke naye level sirf jab us disha ka Setup 9 poora ho chuka** (girne ki thakaan); setup chal raha (count 3–8) = trend jawaan hai → naya level ruko (A3 freeze jaisa, par ginti se khule). Countdown 13 = "deep bounce" (B5 W pattern ki jagah / saath) ka mauka. Hysteresis (B20) ki zaroorat nahi — ginti khud reset hoti hai.
+- Signal AI me: Analysis par "TD: BUY setup 7/9" jaisa tag — LIMIT (ulta) trade sirf 9 poora hone par "achha", 3–8 par chetavni "trend abhi jawaan".
+- Dhyan: Oxford pages par koi pakka number text me nahi (sirf chart image + CFTC hypothetical disclaimer); daily futures ka test, gold intraday nahi. Bahut lambe trend me 9 ke baad doosra 9 bhi aata hai (thakaan ≠ palat). Perfection / TDST jaise baaki niyam pages par nahi mile — pehle simple 9 / 13.
+- Test: Lab — har purani basket me L8 ke waqt TD count kya tha; L12+ gayi baskets me count 3–8 zyada tha ya nahi. Phir "L8+ sirf Setup 9 ke baad" vs v1.13: max DD, net, sabse gehra level.
+- Score: ⭐ · Status: test baaki
+
+**B26 · Ulcer Index + Martin ratio — DD ki gehraai AUR lambai ek number me (Lab ka scorecard)**
+- Kahan se: Peter Martin & Byron McCann (1987/1989); Wikipedia "Ulcer index", StockCharts ChartSchool. Details: RESEARCH-NOTES §21.
+- Kya: har din (ya ghanta) equity peak se kitne % neeche = R. **UI = √(R² ka average)**. Gehra DD zyada sazaa paata hai (square), aur lamba DD bhi (har din ginta hai). Max DD sirf ek sabse bura pal dekhta hai; UI poora "dard" dekhta hai. **Martin ratio (UPI) = (return − risk-free) ÷ UI** — Sharpe jaisa, par upar-neeche dono ki jagah sirf neeche ka dard.
+- GOLD KILLER me: (1) Lab ki har tulna me max DD + net ke saath **UI aur Martin ratio** bhi likho — do idea me max DD same ho to UI batayega kaunsa kam der tak neeche raha. Ankush ka niyam "win % akela safalta nahi" ka ganit wala roop. (2) EA dashboard: pichhle 20 din ka UI ek had se upar → naye cycle ka lot chhota (B14 / B17 ke saath).
+- Signal AI me: paper record ka UI + Martin ratio — "galat %" ke saath ek number jo bataye loss kitna gehra / lamba raha.
+- Dhyan: process / naap hai, khud edge nahi. Equity kitni baar naapi (din / ghanta) se number badalta hai — sab test me ek jaisa rakho. Risk-free hum 0 maan sakte hain.
+- Test: Lab ke `sim.mjs` result me UI + Martin jodna (baseline v1.13 ke saath) — tabhi baaki idea ke ⭐⭐⭐ ka faisla saaf.
+- Score: process (B8 jaisa) · Status: Lab scorecard me jodna
+
 ## C. Ankush ke apne ideas (baaki)
 - C1 · GOLD KILLER "Strategy 2" — ~$1,000 DD ke baad recovery mode (25 Nov, final nahi).
 - C2 · RSI / ADX se alag naye indicators (2 Dec): high-low pattern, M / W → B4, B5.

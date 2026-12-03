@@ -1,12 +1,13 @@
 # STATE — EA-STORAGE
 
 ## Abhi ka version
-**v1.1.7** (3 Dec 2026) — Idea Bank run 17:13 IST: B21 Directional Change / overshoot, B22 Alpha Engine inventory-skew, B23 Yang-Zhang volatility. Lab test nahi (repo access nahi).
+**v1.1.8** (3 Dec 2026) — Idea Bank run 23:13 IST: B24 MAE basket had (Sweeney), B25 TD Sequential (DeMark), B26 Ulcer Index / Martin ratio. Lab repo ab is task me padh sakte hain.
 
 ## Kya hai
 Ankush ke saare forex / gold EA ka record + backup. Trade ya deploy yahan se nahi hota (deploy pehle jaisa `Samusignal/vps-ea` → VPS Helper).
 
 ## Version history
+- **v1.1.8 (3 Dec 2026, 23:13 IST run)** — IDEAS B24 MAE se basket ki had (John Sweeney: TP-wali baskets kitni gehri gayi → max level / stop data se), B25 TD Sequential Setup 9 / Countdown 13 (L8+ sirf thakaan ke baad), B26 Ulcer Index + Martin ratio (Lab scorecard: DD ki gehraai + lambai); RESEARCH-NOTES §19–21, §15 me Turtle Soup (kaam ka nahi) + run log; PLAN-STATUS 3+1 row, din ka saar message log. SAMU-BACKTEST-LAB repo is run me clone ho gaya.
 - **v1.1.7 (3 Dec 2026, 17:13 IST run)** — IDEAS B21 Directional Change + overshoot niyam (Glattfelder / Dupuis / Olsen), B22 Alpha Engine (gehri basket me gap 2× / 4×, lot ½ / ¼, Liquidity L — GK ke 1.3× ka ulta), B23 OHLC / Yang-Zhang volatility; RESEARCH-NOTES §16–18 + run log; PLAN-STATUS Plan 1 me 3 row, Plan 2 me 1 row, message log. 17:13 Lab test fail: SAMU-BACKTEST-LAB repo task ko nahi mila (dusri baar).
 - **v1.1.6 (3 Dec 2026, 11:13 IST run)** — IDEAS B18 ADR gauge (aaj ka range ÷ ADR20, Nakayama), B19 Hidden Semi-Markov 4-haalat regime gate (Gbadebo / Chen — seedha trade par loss, filter me milajula), B20 mom250 lamba regime + hysteresis (Polikarpov); RESEARCH-NOTES §12–15 (§15 = kaam ka nahi: ICT Judas 50/50, London breakout) + run log; PLAN-STATUS Plan 1 me 3 row, Plan 2 me 1 row.
 - **v1.1.5 (3 Dec 2026, 05:13 IST run)** — IDEAS B15 Hurst exponent term structure (Ernest Chan), B16 NR7 / inside bar sikudan (Toby Crabel), B17 volatility se lot + negative skew target aadha (Robert Carver); RESEARCH-NOTES §9–11 + run log; PLAN-STATUS Plan 1 me 3 row, Plan 2 me 2 row.
@@ -27,7 +28,7 @@ Ankush ke saare forex / gold EA ka record + backup. Trade ya deploy yahan se nah
 - Purane / hataye gaye versions bhi rakhe (jaise PERSONAL FX v9.1–v9.3) — record ke liye.
 
 ## Pending
-- Scheduled task me SAMU-BACKTEST-LAB repo add nahi — bina iske 17:13 ka Lab test nahi hoga.
+- SAMU-BACKTEST-LAB repo 3 Dec 23:13 run me mil gaya (read) — 4 Dec 17:13 ko pehla Lab test (B22 + B24 MAE table + B26 UI).
 - 7-IDEA-BANK: Lab me GOLD KILLER v1.13 baseline + har idea ka test (score ⭐⭐⭐ tak le jaana).
 - `4-SIRF-CHAT-ME` ke 17 EA ka .mq5 code dhoondh kar `code/` me daalna (VPS ke MQL5\Experts ya phone se, ya chat se).
 - Branch par atke builds main me merge karne hain ya nahi, tay karna: AMC Last Candle v1.00, GOLD 1 HOUR v1.00, UT Bot Dual v1.00, ARADHAYA SCALPER v2.05, EMA20 M5 SCALPING v1.02, MEXA SCALP Trade EA v1.02.

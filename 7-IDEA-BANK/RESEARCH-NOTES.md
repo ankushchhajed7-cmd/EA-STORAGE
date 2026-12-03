@@ -101,6 +101,7 @@ Source: https://www.mql5.com/en/blogs/post/780470 (14 Nov 2026)
 - ICT "Power of Three" / Judas swing — D. Karakanchev, https://www.mql5.com/en/blogs/post/778873 (31 Oct 2026): XAUUSD H1, 2008–2026, 4,844 din. London ne Asia high toda aur NY gira: 48.9%; Asia low toda aur NY chadha: 50.0%; Judas swing: 50.0%. Matlab akele pattern me **sikke jaisa 50/50** — koi edge nahi (filter test nahi kiye).
 - Asia range London breakout — S. Pinjori, https://www.mql5.com/en/blogs/post/777540 (13 Oct 2026): XAUUSD Jan 2023 – Sep 2026, 1% risk: PF 1.38, DD 17.3%, 715 trade, ~49% jeet; 0.5% risk: PF 1.32, DD 11.2%. Chhota edge, DD bada — GOLD KILLER (grid) ke liye seedha kaam ka nahi; sirf ye seekh ki **London khulne ke baad tez ek-taraf chaal aam hai** (B18 ke saath).
 - Structural break tests (SADF / Chow / CUSUM, López de Prado ch. 17) — MQL5 article 23158 (P. M. Njoroge, Jul 2026): sirf Python code, synthetic data, koi backtest nahi; MQL5 port agle part me. Aage dekhna.
+- Turtle Soup / Turtle Soup Plus One — Raschke & Connors, *Street Smarts* (1995); https://oxfordstrat.com/?p=5614 · https://oxfordstrat.com/?p=5513 · https://technical.traders.com/tradersonline/display.asp?art=2414: 20-din ka naya low/high toot kar wapas (false breakout), purana extreme 3–4 din pehle. Oxford (42 futures, 1980–2011) ne isse **D rating** di, number sirf chart image me; Traders.com: "mechanical system nahi", jeet kam, DD bada (bina aankde). B6 (PDH/PDL sweep) me ye baat pehle se — alag idea nahi banaya.
 
 ## 16. Glattfelder / Dupuis / Olsen — Directional Change aur overshoot ke niyam
 Sources: https://arxiv.org/pdf/0809.1040 (Quantitative Finance 11(4), 2011) · https://arxiv.org/pdf/2406.07354 (Glattfelder & Olsen, "The Theory of Intrinsic Time: A Primer", Jun 2024)
@@ -127,8 +128,29 @@ Sources: https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applicati
 - Yang-Zhang: raat / open gap + RS ka mel (k = (α−1)/(α + (n+1)/(n−1)), α = 1.34) — drift aur gap dono se azaad.
 - Andrée: YZ volatility khaane ke daam (mahine ka data) me stress RSI se pehle pakadta dikha (5 case study, event timeline se milaan, out-of-sample nahi).
 
+## 19. John Sweeney — Maximum Adverse Excursion (MAE / MFE)
+Sources: https://www.wiley-vch.de/en/areas-interest/finance-economics-law/maximum-adverse-excursion-978-0-471-14152-5 (Wiley, Jan 1997, 176 pp) · https://store.traders.com/-v05-c04-usingma-pdf.html (S&C lekh) · https://nexusfi.com/wiki/trading-wiki/Maximum-Adverse-Excursion · https://www.luxalgo.com/library/concept/mae-mfe-distributions.md
+- MAE = trade ke dauraan sabse zyada ulti chaal; MFE = sabse zyada sahi chaal. Pehla lekh S&C Oct 1985; book ke adhyay me Martingales aur Runs effects bhi.
+- Mool baat: jeetne aur haarne wali trades MAE me jaldi alag ho jaati hain — jeetne wali kam ulta jaati hain. Jahan ye farak dikhe, wahan stop.
+- NexusFi (community niyam, book se verify nahi): chauda stop rakh ke 200+ trade, jeetne walon ke MAE ka 95th percentile + 1–2 tick = stop. 30 trade = curve-fit.
+- Chetavni: volatility / regime (jaise FOMC hafta) badle to MAE badalta hai — alag naapo; candle data me candle ke andar ka raasta andaaza; instrument ke hisaab se alag.
+
+## 20. Tom DeMark — TD Sequential (Setup 9 / Countdown 13)
+Sources: https://oxfordstrat.com/indicators/td-sequential-2/ (original, DeMark 1994) · https://oxfordstrat.com/indicators/td-sequential-3/ (adjusted, Perl 2008)
+- Setup (BUY): kam se kam 9 lagatar close < 4 candle pehle ka close; beech me barabar / ulta close = ginti phir se (SELL ulta).
+- Countdown (original): close < 2 candle pehle ka low, lagatar zaroori nahi, 13 tak. Adjusted: ≤, aur 13vi candle ka low ≤ 8vi ka close.
+- Oxford backtest: 42 futures, 1980 – 31 May 2013, MATLAB, 1% fixed fractional, ATR(20)×6 stop, time exit 1–40 candle. Number sirf chart image me (text me nahi); CFTC 4.41 hypothetical disclaimer.
+- Perfection aur TDST level in pages par nahi — Perl ki book me hain (padha nahi).
+
+## 21. Peter Martin — Ulcer Index + Martin ratio
+Sources: https://en.wikipedia.org/wiki/Ulcer_index · https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/ulcer-index
+- R_i = peak se % giraavat har samay-bindu par; UI = √(ΣR_i² ÷ n). Peter Martin & Byron McCann (1987), book *The Investor's Guide to Fidelity Funds* (1989).
+- Martin ratio / Ulcer Performance Index = (return − risk-free) ÷ UI. Sirf neeche ki chaal ko risk maanta hai (Sharpe upar ki chaal ko bhi risk ginta hai).
+- Gehraai (square) aur lambai (har bindu) dono ginta hai — max DD sirf ek pal.
+
 ## Run log
 - 2 Dec 2026 23:13 IST — disha (e) risk / sizing + (d) naya indicator + (a) paper: B12 Variance Ratio, B13 CHOP, B14 Grossman-Zhou floor sizing. Lab repo (SAMU-BACKTEST-LAB) is scheduled task ko nahi mila — test nahi ho sakta jab tak repo add na ho.
 - 3 Dec 2026 05:13 IST — disha (b) jaane-maane developers / books + (d) price-action pattern: B15 Hurst term structure (Ernest Chan), B16 NR7 / inside bar sikudan (Toby Crabel), B17 volatility se lot + negative skew target aadha (Robert Carver). Test run nahi (sirf 17:13 me).
 - 3 Dec 2026 11:13 IST — disha (c) MQL5 articles / gold developers + (a) research (HMM / structural break): B18 ADR gauge (Nakayama), B19 Hidden Semi-Markov regime (Gbadebo / Chen), B20 mom250 regime + hysteresis (Polikarpov). Kaam ka nahi: ICT Judas swing (18 saal gold par 50/50), Asia-range London breakout (chhota edge, DD 17%). Test nahi (sirf 17:13 me).
 - 3 Dec 2026 17:13 IST — disha (a) research papers + (e) risk / sizing: B21 Directional Change + overshoot niyam (Glattfelder / Olsen), B22 Alpha Engine inventory-skew (gehri basket me gap 2×/4×, lot ½/¼ + Liquidity L), B23 OHLC volatility (Yang-Zhang / Garman-Klass). **Lab test NAHI hua** — SAMU-BACKTEST-LAB repo phir se is scheduled task ko nahi mila (GitHub: "access not enabled for this session").
+- 3 Dec 2026 23:13 IST — disha (b) jaane-maane developers / books + (e) risk / naap: B24 MAE se basket ki had (John Sweeney), B25 TD Sequential thakaan ginti (Tom DeMark), B26 Ulcer Index + Martin ratio (Peter Martin) Lab scorecard. Kaam ka nahi: Turtle Soup (Raschke / Connors) — Oxford D rating, B6 me pehle se (§15). Test nahi (sirf 17:13 me). **Achhi khabar:** is run me SAMU-BACKTEST-LAB repo clone + pull ho gaya (padhne ka access theek; GK simulator `research/gold-killer/sim.mjs` dikha) — kal 17:13 ka test chal sakta hai.
