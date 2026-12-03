@@ -12,6 +12,7 @@
 | B6 PDH/PDL sweep | sweep ke baad wapas andar = achha LIMIT zone | ⭐ |
 | B15 Hurst H · B16 NR7 | H > 0.55 ya H1 NR7 → LIMIT par chetavni (trend / breakout aa sakta hai) | ⭐ |
 | B17 Vol lot | har Analysis ke saath "sujhaya lot" (roz ka risk ÷ ATR) | ⭐⭐ |
+| B18 ADR% · B19 HMM haalat · B20 Saal ka trend | ADR% 90%+ par LIMIT achha; HMM "Range" me hi LIMIT; mom250 ke ulta LIMIT par chetavni | ⭐–⭐⭐ |
 | B7 Meta-labeling | paper record se seekhe "ye signal lo / chhodo" | ⭐ |
 
 **Test kaise:** Signal AI ka paper record (AI sahmat + Smart Order) — har idea ka filter purane signals par lagao → galat gaye % , avg loss / avg profit, net: filter ke saath vs bina. Walk-forward: pehle aadhe record par niyam, baaki aadhe par jaanch.
@@ -40,6 +41,9 @@
 | B15 Hurst term structure (cycle umar + gate) | ⭐ | baaki |
 | B16 NR7 / inside bar → START ruko | ⭐ | baaki |
 | B17 Volatility se base lot (Carver) | ⭐⭐ | baaki |
+| B18 ADR gauge (ADR% < 40% par START ruko) | ⭐ | baaki |
+| B19 Hidden Semi-Markov regime gate | ⭐ | baaki (B11 ke baad) |
+| B20 mom250 regime + hysteresis (trend saal me ulti side chhoti) | ⭐⭐ | baaki |
 
 **⚠ Rukawat (2 Dec):** SAMU-BACKTEST-LAB repo is scheduled task ke session me add nahi hai → 17:13 wala test nahi chal sakta. Ankush claude.ai chat me dono repo (EA-STORAGE + SAMU-BACKTEST-LAB) add karke task dobara banwaye.
 

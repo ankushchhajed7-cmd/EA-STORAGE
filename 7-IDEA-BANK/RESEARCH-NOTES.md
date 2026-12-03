@@ -77,6 +77,32 @@ Source: https://the7circles.uk/systematic-trading-4-volatility-targeting-and-pos
 - Target ≈ system ka Sharpe (0.25 → 25%); half-Kelly se upar kabhi nahi; **negative-skew strategy ka target aadha**; backtest SR 2+ par bharosa nahi — ¼ se ⅓ ghatao.
 - Bahut kam volatility wale instrument se bacho (bahut zyada unit lene padte hain).
 
+## 12. Yuki Nakayama — gold ka din, sessions aur ADR
+Sources: https://www.mql5.com/en/blogs/post/772224 (4 Jul 2026) · https://www.mql5.com/en/blogs/post/777564 (13 Oct 2026)
+- ADR(20) = 20 din ke High−Low ka average; 2026 me XAUUSD ka ~110–150 point bataya. Aaj ka range ÷ ADR20 = ADR%.
+- Zone: NY se pehle < ~40% = jagah baaki; ~90–130% = din lagbhag kharch; > ~130% = naye news chahiye. Bade news din par 200% tak. 100% na chhat hai na reversal signal.
+- Session (server time, GMT+2/+3): Tokyo ~01/02–09/11, London ~09/10–18 (tez hissa ~09–12), NY 15/15:30 se; US data 15:30 / 17:00; ~20:00 ke baad din lagbhag khatam. Tokyo ke breakout patle.
+- Koi backtest / frequency nahi. Lekhak apna panel bechta hai.
+
+## 13. Hidden Markov / Semi-Markov regime (MQL5 articles)
+Sources: https://www.mql5.com/en/articles/24460 (A. B. Gbadebo, 28 Sep 2026) · https://www.mql5.com/en/articles/16830 (Zhuo Kai Chen, 16 Jan 2025)
+- HSMM: 4 haalat (TrendUp, TrendDown, Range, HighVolChop); features = 20-candle realized vol badlaav, Kaufman ER, return skew; har haalat ki umar negative-binomial (M5 par max 60 candle); Python EM se fit, MQL5 class me chalta hai; palatne ke liye 3 candle + 0.55 bharosa.
+- HSMM ka seedha trade backtest XAUUSD M5, 1 Jan – 24 Aug 2026: net −$672.75 ($10,000 se), PF 0.99, DD 32.26%, 2,336 trade — lekhak ne loss maana; ablation nahi.
+- HMM (2 haalat, 50-candle volatility) MA-cross ke filter ke roop me, XAUUSD H1: train 2020–23, test 2024: PF 1.48 → 1.73, ~70% trade kam; rolling (4 saal train / 1 saal test, 2004 se) PF 1.10, win 32.56%. Lekhak: haalat aur naap aapas me jude hain, simple filter bhi ho sakta hai; overfit khatra.
+- Seekh: ML regime ko **gate** banao, entry nahi; aur pehle simple filter (B9 / B13) se tulna karo.
+
+## 14. Pavel Polikarpov — lamba momentum regime + hysteresis
+Source: https://www.mql5.com/en/blogs/post/780470 (14 Nov 2026)
+- mom250 = close ÷ close[250 din] − 1, din me ek baar. ON jab |mom250| ≥ 0.20, OFF jab < 0.15.
+- XAUUSD H1, real ticks, 2024 – 12 Nov 2026: gate ON net $4,724.76 / PF 3.54 / DD 9.31% / 331 trade; gate OFF net $4,653.40 / PF 2.97 / DD 10.91% / 378 trade. 2020–23 (gate ON): net $503.75, PF 1.48, DD 38.21%.
+- Vendor blog (EA bechta hai); "forecast nahi"; broker / spread se number badlenge.
+
+## 15. Jo kaam ka NAHI nikla (dobara mat dhoondhna)
+- ICT "Power of Three" / Judas swing — D. Karakanchev, https://www.mql5.com/en/blogs/post/778873 (31 Oct 2026): XAUUSD H1, 2008–2026, 4,844 din. London ne Asia high toda aur NY gira: 48.9%; Asia low toda aur NY chadha: 50.0%; Judas swing: 50.0%. Matlab akele pattern me **sikke jaisa 50/50** — koi edge nahi (filter test nahi kiye).
+- Asia range London breakout — S. Pinjori, https://www.mql5.com/en/blogs/post/777540 (13 Oct 2026): XAUUSD Jan 2023 – Sep 2026, 1% risk: PF 1.38, DD 17.3%, 715 trade, ~49% jeet; 0.5% risk: PF 1.32, DD 11.2%. Chhota edge, DD bada — GOLD KILLER (grid) ke liye seedha kaam ka nahi; sirf ye seekh ki **London khulne ke baad tez ek-taraf chaal aam hai** (B18 ke saath).
+- Structural break tests (SADF / Chow / CUSUM, López de Prado ch. 17) — MQL5 article 23158 (P. M. Njoroge, Jul 2026): sirf Python code, synthetic data, koi backtest nahi; MQL5 port agle part me. Aage dekhna.
+
 ## Run log
 - 2 Dec 2026 23:13 IST — disha (e) risk / sizing + (d) naya indicator + (a) paper: B12 Variance Ratio, B13 CHOP, B14 Grossman-Zhou floor sizing. Lab repo (SAMU-BACKTEST-LAB) is scheduled task ko nahi mila — test nahi ho sakta jab tak repo add na ho.
 - 3 Dec 2026 05:13 IST — disha (b) jaane-maane developers / books + (d) price-action pattern: B15 Hurst term structure (Ernest Chan), B16 NR7 / inside bar sikudan (Toby Crabel), B17 volatility se lot + negative skew target aadha (Robert Carver). Test run nahi (sirf 17:13 me).
+- 3 Dec 2026 11:13 IST — disha (c) MQL5 articles / gold developers + (a) research (HMM / structural break): B18 ADR gauge (Nakayama), B19 Hidden Semi-Markov regime (Gbadebo / Chen), B20 mom250 regime + hysteresis (Polikarpov). Kaam ka nahi: ICT Judas swing (18 saal gold par 50/50), Asia-range London breakout (chhota edge, DD 17%). Test nahi (sirf 17:13 me).
