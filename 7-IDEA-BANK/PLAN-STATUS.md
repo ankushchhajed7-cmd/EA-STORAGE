@@ -18,6 +18,7 @@
 | B24 MAE · B25 TD count · B26 UI | jeetne walon ke 95% MAE se SL; TD setup 3–8 par LIMIT chetavni, 9 par achha; paper record ka Ulcer / Martin ratio | ⭐–⭐⭐ |
 | B27 Ehlers mode · B28 FVG · B29 EVT | LIMIT sirf cycle mode me; "gap bharega" wala LIMIT mat lo (study: edge nahi), bada FVG ke ulta chetavni; aaj ki 99% chaal (EVT) se SL / lot | ⭐–⭐⭐ |
 | B32 Pehla ghanta · B33 Williams line | "session ka pehla ghanta +$X (1.4× avg)" — gold London par bade pehle ghante ke baad halka palat, news din me chetavni; "WVB line paar ✅" → us disha ke ulta LIMIT par chetavni | ⭐ |
+| B34 Weekly Factor · B35 IB | "WF: sikudan / trend" — trend (5 din body bada) ke ulta LIMIT par chetavni; "IB close upar aadhe" → ulta LIMIT par chetavni, SL IB P90 extension ke bahar | ⭐ |
 | B30 News khidki · B31 Equity switch | "⚠ 45 min me FOMC" — news khidki me LIMIT mat lo / lot ½; paper record par replay test → loss daur me aate hon to MA20 ke neeche "thanda daur — lot ½" | ⭐⭐ |
 
 **Test kaise:** Signal AI ka paper record (AI sahmat + Smart Order) — har idea ka filter purane signals par lagao → galat gaye % , avg loss / avg profit, net: filter ke saath vs bina. Walk-forward: pehle aadhe record par niyam, baaki aadhe par jaanch.
@@ -54,7 +55,7 @@
 | B23 Yang-Zhang / OHLC volatility (ATR ki jagah) | ⭐ | baaki |
 | B24 MAE se basket ki had (TP-wali 95% baskets kahan tak gayi) | ⭐⭐ | baaki — naapna aasaan |
 | B25 TD Sequential: L8+ sirf Setup 9 ke baad | ⭐ | baaki |
-| B26 Ulcer Index + Martin ratio (Lab scorecard) | process | Lab tulna me jodna |
+| B26 Ulcer Index + Martin ratio + CED 90% (Lab scorecard) | process | Lab tulna me jodna |
 | B27 Ehlers Trend / Cycle mode (START sirf cycle mode me) | ⭐ | baaki (B13 CHOP se tulna) |
 | B28 Bada FVG (≥ 0.5 ATR) ulti disha me → us side freeze | ⭐ | baaki |
 | B29 EVT (GPD) se max level / L16 ka asli chance | ⭐⭐ | baaki — B24 MAE ke saath |
@@ -62,6 +63,8 @@
 | B31 Equity-curve switch (pehle replay test; mausami loss ho tabhi MA20 se paper mode / lot ½) | ⭐⭐ | baaki — cycle list se aasaan |
 | B32 Pehle 30 / 60 min ka move → momentum ya palat (START se pehle naapo) | ⭐ | baaki |
 | B33 Williams volatility breakout line paar → ulti side freeze | ⭐ | baaki |
+| B34 Unger Weekly Factor / Day Drop (sikudan → START ruko; trend → ulti side L5+ freeze) | ⭐ | baaki |
+| B35 Initial Balance: close IB ke kis aadhe me → us side ki basket ka gap / freeze | ⭐ | baaki (B32 ke saath ek script) |
 
 **⚠ Rukawat (4 Dec 17:13) — naya:** Lab repo mil gaya aur test script bhi ban gaya (`research/gold-killer/shield.mjs`: v1.13 baseline vs B22a / B22b, B24 MAE table, B26 Ulcer / Martin, walk-forward 60 / 40). **Par M1 data file (`XAUUSDm_M1.csv.gz`, Exness 101 din) Lab repo me nahi hai** — wo INVESTOR-ID repo me hai, jo is task ko nahi milta. Ilaaj (koi ek): (1) file Lab repo me `research/gold-killer/data/XAUUSDm_M1.csv.gz` par daal do, ya (2) scheduled task me INVESTOR-ID repo bhi jodo. Agle 17:13 run me file mili to turant chalega.
 
@@ -78,6 +81,7 @@
 ## Message log
 | Date | Message |
 |---|---|
+| 4 Dec 2026 23:13 IST | Din ka saar: 4 Dec ko 9 naye idea (B27–B35), kul 43; Lab test nahi chala (shield.mjs taiyaar, gold M1 data Lab repo me nahi); Plan 1 me Lab-saabit ⭐⭐⭐ = 0 |
 | 4 Dec 2026 17:13 IST | Test fail: Lab script taiyaar (shield.mjs, Lab v0.9.10) par M1 data file Lab repo me nahi (INVESTOR-ID me) — Ankush ko bataya + 2 ilaaj |
 | 3 Dec 2026 23:13 IST | Din ka saar: 3 Dec ko 12 naye idea (B15–B26), kul 34; Lab test nahi hua (17:13 repo nahi mila), 23:13 par Lab repo mil gaya; Plan 1 me Lab-saabit ⭐⭐⭐ = 0 |
 | 3 Dec 2026 17:13 IST | Test fail: SAMU-BACKTEST-LAB repo scheduled task ko nahi mila (dobara). Ankush ko bataya + theek karne ka tareeka |

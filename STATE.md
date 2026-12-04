@@ -1,12 +1,13 @@
 # STATE — EA-STORAGE
 
 ## Abhi ka version
-**v1.1.11** (4 Dec 2026) — Idea Bank run 17:13 IST: B32 intraday momentum / palat, B33 Williams volatility breakout line; Lab test script bana par data file nahi.
+**v1.1.12** (4 Dec 2026) — Idea Bank run 23:13 IST: B34 Unger Weekly Factor, B35 Initial Balance side; B26 me CED; din ka saar.
 
 ## Kya hai
 Ankush ke saare forex / gold EA ka record + backup. Trade ya deploy yahan se nahi hota (deploy pehle jaisa `Samusignal/vps-ea` → VPS Helper).
 
 ## Version history
+- **v1.1.12 (4 Dec 2026, 23:13 IST run)** — IDEAS B34 Unger Weekly / Daily Factor + Day Drop (5 din body ÷ range = sikudan / trend, sirf OHLC; MQL5 code pehle se, number kamzor), B35 Initial Balance close-position (NQ: close upar aadhe → High pehle 77%, neeche → Low 74%; extension P90) → GK basket side gap / freeze; B26 me CED 90% (Goldberg-Mahmoud) Lab scorecard; RESEARCH-NOTES §30–32, §15 me gold realized-vol macro forecast (quarterly, kaam ka nahi) + GVZ (paper nahi mila) + run log; PLAN-STATUS Plan 1 me 2 row, Plan 2 me 1 row, din ka saar message log. Test nahi (sirf 17:13).
 - **v1.1.11 (4 Dec 2026, 17:13 IST run)** — IDEAS B32 intraday momentum ya palat (Gao et al. JFE 2018 + China metals papers: futures me momentum; Fukushima XAUUSD London 2,158 din: 49.1%, bade pehle ghante ke baad 46.6% = halka palat), B33 Larry Williams volatility breakout line (open ± k × kal ka range — disha wali trend-din ghanti); RESEARCH-NOTES §27–29 (§29 Polikarpov: 2026 me gold ka din range ~4×, 7 saal ka 80.6% move 4 mahino me), §15 Raschke Scribd (padh nahi paaye) + run log; PLAN-STATUS Plan 1 me 2 row + B22 status, Plan 2 me 1 row, rukawat + message log. **Lab test:** SAMU-BACKTEST-LAB v0.9.10 me `research/gold-killer/shield.mjs` (v1.13 baseline vs B22a / B22b + B24 MAE + B26 Ulcer + walk-forward) — chala NAHI: `XAUUSDm_M1.csv.gz` Lab repo me nahi (INVESTOR-ID me).
 - **v1.1.10 (4 Dec 2026, 11:13 IST run)** — IDEAS B30 macro news "jump khidki" (Sobti 2025 IRFA: gold intraday jump ~34% US macro news se, FOMC sabse bada; MT5 Calendar API + tester ke liye CSV) → news ±30 min START mana + naye level band; B31 equity-curve switch sirf jab replay test "mausami" loss dikhaye (Harty Monte Carlo: mausami EA 95% DD −53%, random EA par sirf profit kam); RESEARCH-NOTES §25–26, §15 me Asghar gold-news promo blog (kaam ka nahi) + run log; PLAN-STATUS Plan 1 me 2 row, Plan 2 me 1 row.
 - **v1.1.9 (4 Dec 2026, 05:13 IST run)** — IDEAS B27 Ehlers Trend / Cycle mode (Hilbert phase — START sirf cycle mode me), B28 bada FVG / displacement = ek-taraf chaal ki ghanti (Forex Tester 264k-gap study: FVG fill par edge nahi), B29 EVT / GPD se gold ki moti poonch → max level / L16 ka asli chance (Chen-Giles, Chinhamu); RESEARCH-NOTES §22–24, §15 me FVG fill entry + FXNX blog (kaam ka nahi) + run log; PLAN-STATUS Plan 1 me 3 row, Plan 2 me 1 row.

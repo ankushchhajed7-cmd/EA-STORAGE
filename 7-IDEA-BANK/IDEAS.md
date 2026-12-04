@@ -232,6 +232,7 @@ Pehla target: **SAMU GOLD KILLER** ko aur behtar banana (abhi sabse safal EA). U
 - Signal AI me: paper record ka UI + Martin ratio — "galat %" ke saath ek number jo bataye loss kitna gehra / lamba raha.
 - Dhyan: process / naap hai, khud edge nahi. Equity kitni baar naapi (din / ghanta) se number badalta hai — sab test me ek jaisa rakho. Risk-free hum 0 maan sakte hain.
 - Test: Lab ke `sim.mjs` result me UI + Martin jodna (baseline v1.13 ke saath) — tabhi baaki idea ke ⭐⭐⭐ ka faisla saaf.
+- Jod (4 Dec 23:13): **CED (Conditional Expected Drawdown)** — Goldberg & Mahmoud (RESEARCH-NOTES §32): ek tay khidki (jaise 20 din) ke **max DD** ka bura 10% ka average. Lab me cycle list ko bootstrap (1,000 raaste) karke max DD ka vitran → "CED 90%" bhi scorecard me; ek akela backtest ka max DD kismat ho sakta hai, CED poori poonch dikhata hai (B29 EVT ke saath).
 - Score: process (B8 jaisa) · Status: Lab scorecard me jodna
 
 **B27 · Ehlers "Trend mode / Cycle mode" (Hilbert transform ka phase) — market lehar me hai ya seedha chal raha**
@@ -298,6 +299,26 @@ Pehla target: **SAMU GOLD KILLER** ko aur behtar banana (abhi sabse safal EA). U
 - Dhyan: koi naapa hua aankda nahi mila (sirf niyam); Williams ne khud likha ki baad ke saalon me pehle jaisa kaam nahi kiya. Gold 24 ghante → "open" kaunsa (broker 00:00 / IST 03:30) tay karna. 2026 me gold ka din ka range ~4× (RESEARCH-NOTES §29) → k data se chunna, walk-forward zaroori.
 - Test: Lab — har din line paar hone ka samay; line-paar din vs baaki din me GK max level; phir "line paar → ulti side freeze" vs v1.13: max DD, net, max level.
 - Score: ⭐ · Status: test baaki
+
+**B34 · Unger "Weekly Factor" / "Daily Factor" — 5 din (ya 1 din) ki body ÷ range = sikudan / anirnay ka naap (sirf OHLC)**
+- Kahan se: Andrea Unger (World Cup Trading Championship vijeta), "The Weekly Factor Pattern", *Technical Analysis of Stocks & Commodities* Aug 2023 (Traders' Tips Sep 2023, MetaQuotes / TradingView / NinjaTrader code); Unger Academy "Daily Factor" video (25 Jul 2023); Unger "Day Drop" (Benzinga, Nov 2023). Details: RESEARCH-NOTES §30. RSI / ADX se alag — sirf Open / High / Low / Close ki banawat (Ankush ki C2 maang).
+- Kya: **Weekly Factor** = |5 din pehle ka Open − kal ka Close| < f × (5 din ka sabse ooncha High − sabse neecha Low). Sach = 5 din me ghoome bahut par pahunche kahin nahi (sikudan / anirnay) → aage **phailaav** ka chance. f: 0.4–1.0 (MetaQuotes default 50%). **Daily Factor** = kal ki body ÷ kal ka range (chhoti body = anirnay). **Day Drop** = kal ka close apne range ke neeche ke 20% me (Unger ise long ke liye filter lete hain).
+- B16 (NR7) se farak: NR7 sirf range chhota dekhta hai; Weekly Factor range bada ho sakta hai par body chhoti — "upar-neeche khoob, net kuch nahi" = **range market ka pakka roop**, jo grid ke liye achha hai, aur phir breakout ka khatra.
+- GOLD KILLER me (Lab se chunna, do ulti sambhavna): (a) Weekly Factor sach (sikudan) → aaj breakout din ho sakta hai → START ke pehle 2 ghante ruko ya gap 1.3× (A2 / B2); (b) Weekly Factor jhooth (5 din ki body bada = trend chal raha) → trend ke ulti side ki basket me L5+ freeze (A3). Day Drop / "Day Rise" (close range ke upar 20% me) → agle din ulti side par chhota lot.
+- Signal AI me: Analysis par "WF: sikudan (5 din body 18% of range)" → LIMIT (range) trade theek, par breakout chetavni; "WF: trend (body 72%)" → trend ke ulta LIMIT par chetavni.
+- Dhyan: kisi page par **net / DD ke number nahi** — sirf crude oil 15m par Daily Factor se ~3,000 → ~1,800 trade, avg trade ~$4–5 → ~$50 (Unger Academy video, bina DD). Breakout system ke liye bana hai, grid ke liye nahi — asar ulta bhi ho sakta hai. Gold 24 ghante → din ka open (broker 00:00) tay karna. f data se chunna → walk-forward zaroori.
+- Test: Lab — har din Weekly Factor (f 0.3 / 0.5 / 0.7) + Day Drop; un dino me GK ka max level / SAFE EXIT / net vs baaki din; phir (a) aur (b) dono niyam vs v1.13: max DD, net, max level; 60 / 40 walk-forward.
+- Score: ⭐ (jaane-maane developer ka niyam, gold par number nahi) · Status: test baaki
+
+**B35 · Initial Balance (session ka pehla ghanta) — IB ke andar close kahan hua → kaunsi side pehle tootegi + kitni door jaayegi**
+- Kahan se: Market Profile (J. Peter Steidlmayer, CBOT 1980s; James Dalton, *Mind Over Markets*); 2 TradingView statistical script (NQ futures): "Initial Balance Statistical Mapping" (2013–2025, 3,000+ session) aur "NQ IB Odds" (1,814 session, Jun 2019 – Oct 2026). Details: RESEARCH-NOTES §31. Indicator nahi — **high / low structure** (Ankush ki C2 maang).
+- Kya: IB = session ka pehla ghanta ka High / Low. NQ par: pehle ghante ka close IB ke **upar aadhe** me → IB High pehle tooti **77%** (Low 20%, koi nahi 3%); **neeche aadhe** me → IB Low pehle **74%**. Neeche ka breakout har size class me upar se zyada door gaya. Extension percentile: P90 upar +1.00%, neeche −1.37%. Feb 2025 ke baad extension ~10–15% chhota.
+- B32 se farak: B32 pehle ghante ka **net move** (momentum / palat); B35 IB ke **andar close ki jagah** + IB ka size (pichhle 20 din ke session range se chhota / beech / bada) → **kaunsi side** aur **kitni door** (P75 / P90).
+- GOLD KILLER me: START 09:00 IST (Asia) / 22:30 IST se pehle ka 1 ghanta = IB. Close IB ke upar aadhe me → upar tootne ka chance zyada → **SELL basket** (upar jaane par doobti) ke gehre level ka gap IB P90 extension tak chauda / L5+ freeze; neeche aadhe me → BUY side ulta. Chhota IB (pichhle 20 ke 0.58× se kam) → bada extension sambhav → START ruko.
+- Signal AI me: Analysis par "IB: close upar aadhe (High pehle tootne ka itihaas ~77% — NQ)" → ulta LIMIT par chetavni; P90 extension ke bahar SL.
+- Dhyan: saare number **NQ (Nasdaq) futures RTH** ke — gold 24 ghante, session ka "open" saaf nahi; dono script vendor ke, method poora nahi dikhta (ek protected). Win % jaisa 77% akela kaafi nahi — GK me asli sawal "basket kitni gehri hui". London / NY / Asia teeno IB alag naapne.
+- Test: Lab — XAUUSD M1 par har START se pehle ka IB: (1) gold ke liye apni table (close upar / neeche aadha → kaunsi side pehle, extension P50 / P90); (2) IB side-freeze ON vs v1.13: max DD, net, max level; 60 / 40 walk-forward.
+- Score: ⭐ (NQ par bada sample, gold par nahi) · Status: test baaki — B32 ke saath ek hi script me naapna aasaan
 
 ## C. Ankush ke apne ideas (baaki)
 - C1 · GOLD KILLER "Strategy 2" — ~$1,000 DD ke baad recovery mode (25 Nov, final nahi).
