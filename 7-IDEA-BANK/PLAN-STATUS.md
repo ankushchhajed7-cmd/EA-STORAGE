@@ -51,11 +51,11 @@
 | B19 Hidden Semi-Markov regime gate | ⭐ | baaki (B11 ke baad) |
 | B20 mom250 regime + hysteresis (trend saal me ulti side chhoti) | ⭐⭐ | baaki |
 | B21 Directional Change + overshoot (max level ka andaaza) | ⭐ | baaki (XAUUSD par DC/OS table) |
-| B22 Alpha Engine: L7+ gap 2×, L11+ gap 4× + lot ½ | ⭐⭐ | **Lab script taiyaar** (`shield.mjs`, Lab v0.9.10) — data file nahi, chala nahi |
+| B22 Alpha Engine: L7+ gap 2×, L11+ gap 4× + lot ½ | ⭐⭐ | **Tested (Lab v0.9.12):** B22a DD −5.4% par net −6.9% → ⭐⭐⭐ nahi; B22b fail |
 | B23 Yang-Zhang / OHLC volatility (ATR ki jagah) | ⭐ | baaki |
-| B24 MAE se basket ki had (TP-wali 95% baskets kahan tak gayi) | ⭐⭐ | baaki — naapna aasaan |
+| B24 MAE se basket ki had (TP-wali 95% baskets kahan tak gayi) | ⭐⭐ | naap hua: TP-wali P95 L8, P05 −$391 (niyam test baaki) |
 | B25 TD Sequential: L8+ sirf Setup 9 ke baad | ⭐ | baaki |
-| B26 Ulcer Index + Martin ratio + CED 90% (Lab scorecard) | process | Lab tulna me jodna |
+| B26 Ulcer Index + Martin ratio + CED 90% (Lab scorecard) | process | UI + Martin ab Lab me chal rahe (CED baaki) |
 | B27 Ehlers Trend / Cycle mode (START sirf cycle mode me) | ⭐ | baaki (B13 CHOP se tulna) |
 | B28 Bada FVG (≥ 0.5 ATR) ulti disha me → us side freeze | ⭐ | baaki |
 | B29 EVT (GPD) se max level / L16 ka asli chance | ⭐⭐ | baaki — B24 MAE ke saath |
@@ -66,7 +66,9 @@
 | B34 Unger Weekly Factor / Day Drop (sikudan → START ruko; trend → ulti side L5+ freeze) | ⭐ | baaki |
 | B35 Initial Balance: close IB ke kis aadhe me → us side ki basket ka gap / freeze | ⭐ | baaki (B32 ke saath ek script) |
 
-**⚠ Rukawat (4 Dec 17:13) — naya:** Lab repo mil gaya aur test script bhi ban gaya (`research/gold-killer/shield.mjs`: v1.13 baseline vs B22a / B22b, B24 MAE table, B26 Ulcer / Martin, walk-forward 60 / 40). **Par M1 data file (`XAUUSDm_M1.csv.gz`, Exness 101 din) Lab repo me nahi hai** — wo INVESTOR-ID repo me hai, jo is task ko nahi milta. Ilaaj (koi ek): (1) file Lab repo me `research/gold-killer/data/XAUUSDm_M1.csv.gz` par daal do, ya (2) scheduled task me INVESTOR-ID repo bhi jodo. Agle 17:13 run me file mili to turant chalega.
+**✅ Pehla Lab test hua (4 Dec 23:30, Ankush ki ijazat se):** INVESTOR-ID repo padha gaya, gold M1 data Lab me copy (`research/gold-killer/data/`), `shield.mjs` chala. v1.13 baseline (101 din, $10k): net **$5,659**, max DD **$3,772 (34.2%)**, max level 8, Ulcer 2.58. B22a: net $5,266 / DD $3,567 → ⭐⭐⭐ nahi (net kam). B22b fail. Note: deep bounce OFF akele net $7,071 / DD $3,397 par max L19 aur WF-2 DD 33.8% (baseline 27.7%) — sirf note, saboot nahi. Report: Lab `research/gold-killer/SHIELD.md`. **Ab har 17:13 run Lab me hi data se chalega.**
+
+**~~Rukawat (4 Dec 17:13)~~ (hal ho gayi):** Lab repo mil gaya aur test script bhi ban gaya (`research/gold-killer/shield.mjs`: v1.13 baseline vs B22a / B22b, B24 MAE table, B26 Ulcer / Martin, walk-forward 60 / 40). **Par M1 data file (`XAUUSDm_M1.csv.gz`, Exness 101 din) Lab repo me nahi hai** — wo INVESTOR-ID repo me hai, jo is task ko nahi milta. Ilaaj (koi ek): (1) file Lab repo me `research/gold-killer/data/XAUUSDm_M1.csv.gz` par daal do, ya (2) scheduled task me INVESTOR-ID repo bhi jodo. Agle 17:13 run me file mili to turant chalega.
 
 **✅ Update (3 Dec 23:13):** is run me SAMU-BACKTEST-LAB repo clone + pull ho gaya (padhne ka access mila). Kal (4 Dec) 17:13 ko pehla Lab test: v1.13 baseline vs B22, saath me B24 MAE table + B26 UI.
 
@@ -81,6 +83,7 @@
 ## Message log
 | Date | Message |
 |---|---|
+| 4 Dec 2026 23:35 IST | Ankush: "INVESTOR-ID repo jod sakte ho" → data Lab me, pehla test: B22a DD −5.4% / net −6.9% (⭐⭐⭐ nahi), B22b fail; Plan 1 Lab-saabit ⭐⭐⭐ = 0 |
 | 4 Dec 2026 23:13 IST | Din ka saar: 4 Dec ko 9 naye idea (B27–B35), kul 43; Lab test nahi chala (shield.mjs taiyaar, gold M1 data Lab repo me nahi); Plan 1 me Lab-saabit ⭐⭐⭐ = 0 |
 | 4 Dec 2026 17:13 IST | Test fail: Lab script taiyaar (shield.mjs, Lab v0.9.10) par M1 data file Lab repo me nahi (INVESTOR-ID me) — Ankush ko bataya + 2 ilaaj |
 | 3 Dec 2026 23:13 IST | Din ka saar: 3 Dec ko 12 naye idea (B15–B26), kul 34; Lab test nahi hua (17:13 repo nahi mila), 23:13 par Lab repo mil gaya; Plan 1 me Lab-saabit ⭐⭐⭐ = 0 |

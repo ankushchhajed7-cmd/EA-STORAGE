@@ -196,7 +196,8 @@ Pehla target: **SAMU GOLD KILLER** ko aur behtar banana (abhi sabse safal EA). U
 - Signal AI me: L (liquidity) har Analysis par — L kam = ek-taraf market → LIMIT par chetavni.
 - Dhyan: (1) Paper ke number (8 saal, 23 pair, 21.34%, DD 0.71%) humne article ke zariye padhe, khud paper nahi; leverage ke bina. (2) Article ka EA (EURUSD, 6 mahine, real tick): +10.68%, PF 2.21, DD 10.10%, 318 trade — par swap −620 aur aakhir me khuli 24 position ka zabardasti band −823; lekhak khud kehta hai "ek pair, ek samay — edge saabit nahi", aur poori position ka exit nahi = sabse bada khatra. (3) Random walk par 200 me 200 baar "realised" profit, par khuli position milake sirf 123/200 positive — **matlab realised profit dhoka deta hai, floating loss gino** (GK ke liye bhi wahi seekh). (4) Lot chhota karne se recovery dheemi — net profit dekhna zaroori.
 - Test: Lab — v1.13 vs "L7+ gap 2× / L11+ gap 4× lot ½": max DD, net, sabse gehra level, kitne cycle SAFE EXIT; phir L gate alag.
-- Score: ⭐⭐ (research + ek MQL5 backtest, gold par nahi) · Status: **Lab script taiyaar** (SAMU-BACKTEST-LAB `research/gold-killer/shield.mjs`, v0.9.10: v1.13 baseline + B22a / B22b + walk-forward) — **4 Dec ko chala nahi: M1 data file Lab repo me nahi**
+- **Lab nateeja (4 Dec 2026, Lab v0.9.12, `research/gold-killer/SHIELD.md`; Exness M1 101 din, $10k):** v1.13 net $5,659 / max DD $3,772 (34.2%). **B22a** (L7+ gap 2×, deep ON): net $5,266 (−6.9%) / DD $3,567 (−5.4%); WF-2 (baad ke 40%) DD $2,781 → $691 par net $2,092 → $1,952 (−6.7%). **B22b** (deep OFF, L11+ gap 4× lot ½): net $4,659 / DD $2,552, max level 22; apni tulna (deep OFF $7,071 / $3,397) se net −34% → fail.
+- Score: ⭐⭐ (Lab me DD thoda kam par **net kam** → niyam ke hisaab se ⭐⭐⭐ nahi) · Status: tested — B22a ka WF-2 DD bahut kam hua, isliye "gap 2× ki jagah 1.5×" jaisa halka roop agla test ho sakta hai
 
 **B23 · High-Low se volatility (Parkinson / Garman-Klass / Rogers-Satchell / Yang-Zhang)**
 - Kahan se: Parkinson (1980), Garman-Klass (1980), Rogers-Satchell (1991), Yang-Zhang (2000); MIT OCW 18.642 (P. Kempthorne, 2024) case study; B. Andrée (World Bank), arXiv 2603.02898 (2026). Details: RESEARCH-NOTES §18.
@@ -214,7 +215,8 @@ Pehla target: **SAMU GOLD KILLER** ko aur behtar banana (abhi sabse safal EA). U
 - Signal AI me: paper record ke har trade ka MAE (entry se kitna ulta gaya) — jeetne walon ka 95% MAE = sujhaya SL; LIMIT trade ka SL andaaze se nahi, data se.
 - Dhyan: (1) 200+ basket chahiye (30 par curve-fit); 101 din me baskets kaafi hain par sirf ek samay. (2) Volatility badle to MAE badalta hai — news / tez din alag naapo (B18 / B23 ke saath). (3) M1 candle ke andar raasta pata nahi → MAE thoda galat (tick data behtar). (4) 95% wali had bhi past se fit — walk-forward me jaancho.
 - Test: Lab — v1.13 ki baskets ka MAE table (TP vs SAFE EXIT); phir "MAE-had par basket band" vs v1.13: max DD, net, kitni TP-wali baskets galti se kati.
-- Score: ⭐⭐ (book / jaana-maana method, gold grid par naapa nahi) · Status: test baaki — **naapna aasaan (sim.mjs me basket ka level pehle se hai)**
+- **Lab naap (4 Dec 2026, v1.13, 308 basket):** TP-wali 275 basket — level P50 4, P95 8, max 8; sabse bura floating P50 −$20, P05 −$391. Loss wali 33 — level P95 7, P05 −$162. (Max 8 kyunki deep bounce L8 par grid rokta hai.)
+- Score: ⭐⭐ (naap hua — ye khud filter nahi; "L9+ = TP-wali basket kabhi nahi gayi" ka niyam abhi test nahi) · Status: naap ho gaya, niyam ka test baaki
 
 **B25 · TD Sequential "thakaan ginti" (Tom DeMark) — gehre level sirf jab trend thaka ho**
 - Kahan se: Tom DeMark, *The New Science of Technical Analysis* (1994); Jason Perl, *DeMark Indicators* (2008); Oxford Capital Strategy pages (rules + 42 futures backtest 1980–2013). Details: RESEARCH-NOTES §20. Sirf close / high / low ki ginti — RSI / ADX se bilkul alag (Ankush ki C2 maang).
