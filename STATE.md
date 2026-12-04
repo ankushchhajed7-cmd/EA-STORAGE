@@ -1,12 +1,13 @@
 # STATE — EA-STORAGE
 
 ## Abhi ka version
-**v1.1.10** (4 Dec 2026) — Idea Bank run 11:13 IST: B30 macro news jump khidki (FOMC / NFP / CPI), B31 equity-curve switch + replay test.
+**v1.1.11** (4 Dec 2026) — Idea Bank run 17:13 IST: B32 intraday momentum / palat, B33 Williams volatility breakout line; Lab test script bana par data file nahi.
 
 ## Kya hai
 Ankush ke saare forex / gold EA ka record + backup. Trade ya deploy yahan se nahi hota (deploy pehle jaisa `Samusignal/vps-ea` → VPS Helper).
 
 ## Version history
+- **v1.1.11 (4 Dec 2026, 17:13 IST run)** — IDEAS B32 intraday momentum ya palat (Gao et al. JFE 2018 + China metals papers: futures me momentum; Fukushima XAUUSD London 2,158 din: 49.1%, bade pehle ghante ke baad 46.6% = halka palat), B33 Larry Williams volatility breakout line (open ± k × kal ka range — disha wali trend-din ghanti); RESEARCH-NOTES §27–29 (§29 Polikarpov: 2026 me gold ka din range ~4×, 7 saal ka 80.6% move 4 mahino me), §15 Raschke Scribd (padh nahi paaye) + run log; PLAN-STATUS Plan 1 me 2 row + B22 status, Plan 2 me 1 row, rukawat + message log. **Lab test:** SAMU-BACKTEST-LAB v0.9.10 me `research/gold-killer/shield.mjs` (v1.13 baseline vs B22a / B22b + B24 MAE + B26 Ulcer + walk-forward) — chala NAHI: `XAUUSDm_M1.csv.gz` Lab repo me nahi (INVESTOR-ID me).
 - **v1.1.10 (4 Dec 2026, 11:13 IST run)** — IDEAS B30 macro news "jump khidki" (Sobti 2025 IRFA: gold intraday jump ~34% US macro news se, FOMC sabse bada; MT5 Calendar API + tester ke liye CSV) → news ±30 min START mana + naye level band; B31 equity-curve switch sirf jab replay test "mausami" loss dikhaye (Harty Monte Carlo: mausami EA 95% DD −53%, random EA par sirf profit kam); RESEARCH-NOTES §25–26, §15 me Asghar gold-news promo blog (kaam ka nahi) + run log; PLAN-STATUS Plan 1 me 2 row, Plan 2 me 1 row.
 - **v1.1.9 (4 Dec 2026, 05:13 IST run)** — IDEAS B27 Ehlers Trend / Cycle mode (Hilbert phase — START sirf cycle mode me), B28 bada FVG / displacement = ek-taraf chaal ki ghanti (Forex Tester 264k-gap study: FVG fill par edge nahi), B29 EVT / GPD se gold ki moti poonch → max level / L16 ka asli chance (Chen-Giles, Chinhamu); RESEARCH-NOTES §22–24, §15 me FVG fill entry + FXNX blog (kaam ka nahi) + run log; PLAN-STATUS Plan 1 me 3 row, Plan 2 me 1 row.
 - **v1.1.8 (3 Dec 2026, 23:13 IST run)** — IDEAS B24 MAE se basket ki had (John Sweeney: TP-wali baskets kitni gehri gayi → max level / stop data se), B25 TD Sequential Setup 9 / Countdown 13 (L8+ sirf thakaan ke baad), B26 Ulcer Index + Martin ratio (Lab scorecard: DD ki gehraai + lambai); RESEARCH-NOTES §19–21, §15 me Turtle Soup (kaam ka nahi) + run log; PLAN-STATUS 3+1 row, din ka saar message log. SAMU-BACKTEST-LAB repo is run me clone ho gaya.
@@ -30,7 +31,7 @@ Ankush ke saare forex / gold EA ka record + backup. Trade ya deploy yahan se nah
 - Purane / hataye gaye versions bhi rakhe (jaise PERSONAL FX v9.1–v9.3) — record ke liye.
 
 ## Pending
-- SAMU-BACKTEST-LAB repo 3 Dec 23:13 run me mil gaya (read) — 4 Dec 17:13 ko pehla Lab test (B22 + B24 MAE table + B26 UI).
+- Lab test ka script taiyaar (SAMU-BACKTEST-LAB `research/gold-killer/shield.mjs`) — **M1 data file `XAUUSDm_M1.csv.gz` Lab repo me chahiye** (ya INVESTOR-ID repo scheduled task me jodo); tab B22 + B24 MAE + B26 UI ka pehla number.
 - 7-IDEA-BANK: Lab me GOLD KILLER v1.13 baseline + har idea ka test (score ⭐⭐⭐ tak le jaana).
 - `4-SIRF-CHAT-ME` ke 17 EA ka .mq5 code dhoondh kar `code/` me daalna (VPS ke MQL5\Experts ya phone se, ya chat se).
 - Branch par atke builds main me merge karne hain ya nahi, tay karna: AMC Last Candle v1.00, GOLD 1 HOUR v1.00, UT Bot Dual v1.00, ARADHAYA SCALPER v2.05, EMA20 M5 SCALPING v1.02, MEXA SCALP Trade EA v1.02.

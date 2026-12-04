@@ -196,7 +196,7 @@ Pehla target: **SAMU GOLD KILLER** ko aur behtar banana (abhi sabse safal EA). U
 - Signal AI me: L (liquidity) har Analysis par — L kam = ek-taraf market → LIMIT par chetavni.
 - Dhyan: (1) Paper ke number (8 saal, 23 pair, 21.34%, DD 0.71%) humne article ke zariye padhe, khud paper nahi; leverage ke bina. (2) Article ka EA (EURUSD, 6 mahine, real tick): +10.68%, PF 2.21, DD 10.10%, 318 trade — par swap −620 aur aakhir me khuli 24 position ka zabardasti band −823; lekhak khud kehta hai "ek pair, ek samay — edge saabit nahi", aur poori position ka exit nahi = sabse bada khatra. (3) Random walk par 200 me 200 baar "realised" profit, par khuli position milake sirf 123/200 positive — **matlab realised profit dhoka deta hai, floating loss gino** (GK ke liye bhi wahi seekh). (4) Lot chhota karne se recovery dheemi — net profit dekhna zaroori.
 - Test: Lab — v1.13 vs "L7+ gap 2× / L11+ gap 4× lot ½": max DD, net, sabse gehra level, kitne cycle SAFE EXIT; phir L gate alag.
-- Score: ⭐⭐ (research + ek MQL5 backtest, gold par nahi) · Status: test baaki — **Plan 1 ke liye sabse seedha idea, agla Lab test isi ka**
+- Score: ⭐⭐ (research + ek MQL5 backtest, gold par nahi) · Status: **Lab script taiyaar** (SAMU-BACKTEST-LAB `research/gold-killer/shield.mjs`, v0.9.10: v1.13 baseline + B22a / B22b + walk-forward) — **4 Dec ko chala nahi: M1 data file Lab repo me nahi**
 
 **B23 · High-Low se volatility (Parkinson / Garman-Klass / Rogers-Satchell / Yang-Zhang)**
 - Kahan se: Parkinson (1980), Garman-Klass (1980), Rogers-Satchell (1991), Yang-Zhang (2000); MIT OCW 18.642 (P. Kempthorne, 2024) case study; B. Andrée (World Bank), arXiv 2603.02898 (2026). Details: RESEARCH-NOTES §18.
@@ -279,6 +279,25 @@ Pehla target: **SAMU GOLD KILLER** ko aur behtar banana (abhi sabse safal EA). U
 - Dhyan: Harty ka data simulated, asli EA nahi; grid / martingale par kisi ne naapa nahi. GK ki jeet % bahut oonchi → har cycle +chhota, kabhi −bada — R ka naap MAE / basket stop (B24) se tay karna. 101 din me cycle kam ho sakte hain (300+ chahiye) → walk-forward zaroori. Ye edge nahi, **risk switch** hai.
 - Test: Lab — v1.13 cycle list → (1) replay test + autocorrelation; (2) MA10 / MA20 switch ON vs OFF: max DD, net, Ulcer (B26), max level; pehle 60% par MA chuno, baaki 40% par jaancho.
 - Score: ⭐⭐ (saaf simulation + test ka tareeka; GK par naapa nahi) · Status: test baaki — Lab me naapna aasaan (cycle list pehle se)
+
+**B32 · Intraday momentum ya palat — session ke pehle 30 / 60 min ki chaal aage chalegi ya ulti? (gold par saboot aapas me ulta)**
+- Kahan se: Gao, Han, Li, Zhou, "Intraday Momentum: The First Half-Hour Return Predicts the Last Half-Hour Return", *J. Financial Economics* 129(2), 2018; Bouri, Ma, Xu, Zhou, "Night trading momentum…: Chinese metal futures" (SHFE gold, M1 2008–2021); **ulta saboot:** R. Fukushima, MQL5 blog 780305 (13 Nov 2026, XAUUSD M5, 2,158 din). Details: RESEARCH-NOTES §27.
+- Kya: session khulte hi pehle 30 / 60 min ka net move → baaki session me **usi disha me chalega (momentum)** ya **palatega (reversal)**. Futures (SPY, China gold) me halka momentum mila, high volatility / news din me zyada. Par spot XAUUSD London par: pehle ghante ki disha 13:00 tak sirf 49.1% din aage gayi, aur **bada pehla ghanta** (≥ 1.16× 20-din avg) ke baad sirf 46.6% — matlab halka **palat**.
+- GOLD KILLER me: GK grid ulti disha ka hai → palat = GK ke liye achha, momentum = basket gehri. Lab me naapo: har START (09:00 / 22:30 IST) se pehle ke 30 / 60 min ka net move (÷ ATR) bucket vs us START ka max level + net. Momentum nikla → bade pehle move par START ruko / jis side ki basket doobegi us side freeze (A3). Palat nikla → bade move ke **baad** hi START achha.
+- Signal AI me: Analysis par "session ka pehla ghanta +$X (1.4× avg)" — LIMIT (ulta) trade ko gold London data ke hisaab se thoda sahara, par news din (Gao: momentum zyada) par chetavni.
+- Dhyan: (1) saboot ulta-pulta — SPY / China futures ≠ XAUUSD spot. (2) Fark sirf 2–5% ka — akela signal nahi, sirf filter. (3) Fukushima blog me spread nahi, significance test nahi, aakhir me apne product ka promo. (4) China paper ke gold-wale number humne poore text me verify nahi kiye.
+- Test: Lab — history.mjs jaisa: har START slot par pichhle 30 / 60 min ka net move (chhota / beech / bada) vs maxLv, net; 60 / 40 walk-forward.
+- Score: ⭐ · Status: test baaki
+
+**B33 · Larry Williams "volatility breakout" line — din ke open se k × kal ka range paar = trend din ki ghanti (disha ke saath)**
+- Kahan se: Larry Williams (1982; *Long-Term Secrets to Short-Term Trading*, 1999); LuxAlgo "Volatility Breakout" concept page. Details: RESEARCH-NOTES §28. Sirf Open / High / Low — RSI / ADX se alag (Ankush ki C2 maang).
+- Kya: upar ki line = aaj ka open + k × kal ka (High − Low), neeche ki = open − k × range; k aam taur par 1 se kam. Din me **jaldi** line paar = trend din ka sanket (Williams isi par breakout trade leta tha).
+- B18 (ADR gauge) se farak: B18 sirf kitna range kharch hua (disha nahi); B33 open se **kis disha me** kitna door, kal ke range ke hisaab se → batata hai **kaunsi side ki basket** khatre me.
+- GOLD KILLER me: price ≥ upar ki line (k = 0.5 / 0.7) → SELL basket (upar chalne par doobne wali) ke L5+ naye level band + us din START mana; neeche ki line paar → BUY side ulta. Lab me dekho: 11 Aug / 4 Nov / 18 Nov jaise din me basket gehri hone se **pehle** line paar thi ya nahi.
+- Signal AI me: Analysis par "WVB: upar ki line paar ✅ (open +$X)" → us disha ke ulta LIMIT par chetavni.
+- Dhyan: koi naapa hua aankda nahi mila (sirf niyam); Williams ne khud likha ki baad ke saalon me pehle jaisa kaam nahi kiya. Gold 24 ghante → "open" kaunsa (broker 00:00 / IST 03:30) tay karna. 2026 me gold ka din ka range ~4× (RESEARCH-NOTES §29) → k data se chunna, walk-forward zaroori.
+- Test: Lab — har din line paar hone ka samay; line-paar din vs baaki din me GK max level; phir "line paar → ulti side freeze" vs v1.13: max DD, net, max level.
+- Score: ⭐ · Status: test baaki
 
 ## C. Ankush ke apne ideas (baaki)
 - C1 · GOLD KILLER "Strategy 2" — ~$1,000 DD ke baad recovery mode (25 Nov, final nahi).
