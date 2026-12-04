@@ -20,6 +20,7 @@
 | B32 Pehla ghanta · B33 Williams line | "session ka pehla ghanta +$X (1.4× avg)" — gold London par bade pehle ghante ke baad halka palat, news din me chetavni; "WVB line paar ✅" → us disha ke ulta LIMIT par chetavni | ⭐ |
 | B34 Weekly Factor · B35 IB | "WF: sikudan / trend" — trend (5 din body bada) ke ulta LIMIT par chetavni; "IB close upar aadhe" → ulta LIMIT par chetavni, SL IB P90 extension ke bahar | ⭐ |
 | B30 News khidki · B31 Equity switch | "⚠ 45 min me FOMC" — news khidki me LIMIT mat lo / lot ½; paper record par replay test → loss daur me aate hon to MA20 ke neeche "thanda daur — lot ½" | ⭐⭐ |
+| B36 Null test · B37 Basket stop % | LIMIT niyam ko shuffle price par bhi chalao — nakli par bhi utni jeet = niyam me dum nahi; har LIMIT ka SL $ = balance ka k% | process / ⭐⭐ |
 
 **Test kaise:** Signal AI ka paper record (AI sahmat + Smart Order) — har idea ka filter purane signals par lagao → galat gaye % , avg loss / avg profit, net: filter ke saath vs bina. Walk-forward: pehle aadhe record par niyam, baaki aadhe par jaanch.
 
@@ -65,6 +66,8 @@
 | B33 Williams volatility breakout line paar → ulti side freeze | ⭐ | baaki |
 | B34 Unger Weekly Factor / Day Drop (sikudan → START ruko; trend → ulti side L5+ freeze) | ⭐ | baaki |
 | B35 Initial Balance: close IB ke kis aadhe me → us side ki basket ka gap / freeze | ⭐ | baaki (B32 ke saath ek script) |
+| B36 Null-model test (GK ko shuffle / nakli gold par — edge hai ya sirf poonch bechna) | process | Lab `shield.mjs` me "null" mode jodna |
+| B37 Worst-basket capital (measuring run) + basket stop = balance ka 3 / 4 / 5% | ⭐⭐ | baaki — B24 MAE ke saath |
 
 **✅ Pehla Lab test hua (4 Dec 23:30, Ankush ki ijazat se):** INVESTOR-ID repo padha gaya, gold M1 data Lab me copy (`research/gold-killer/data/`), `shield.mjs` chala. v1.13 baseline (101 din, $10k): net **$5,659**, max DD **$3,772 (34.2%)**, max level 8, Ulcer 2.58. B22a: net $5,266 / DD $3,567 → ⭐⭐⭐ nahi (net kam). B22b fail. Note: deep bounce OFF akele net $7,071 / DD $3,397 par max L19 aur WF-2 DD 33.8% (baseline 27.7%) — sirf note, saboot nahi. Report: Lab `research/gold-killer/SHIELD.md`. **Ab har 17:13 run Lab me hi data se chalega.**
 
