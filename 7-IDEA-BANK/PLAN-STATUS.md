@@ -17,6 +17,7 @@
 | B21 Overshoot · B22 Liquidity L · B23 YZ vol | overshoot ≥ 1δ hone par hi LIMIT; L kam (ek-taraf) par chetavni; YZ vol 1.5× par lot chhota | ⭐–⭐⭐ |
 | B24 MAE · B25 TD count · B26 UI | jeetne walon ke 95% MAE se SL; TD setup 3–8 par LIMIT chetavni, 9 par achha; paper record ka Ulcer / Martin ratio | ⭐–⭐⭐ |
 | B27 Ehlers mode · B28 FVG · B29 EVT | LIMIT sirf cycle mode me; "gap bharega" wala LIMIT mat lo (study: edge nahi), bada FVG ke ulta chetavni; aaj ki 99% chaal (EVT) se SL / lot | ⭐–⭐⭐ |
+| B30 News khidki · B31 Equity switch | "⚠ 45 min me FOMC" — news khidki me LIMIT mat lo / lot ½; paper record par replay test → loss daur me aate hon to MA20 ke neeche "thanda daur — lot ½" | ⭐⭐ |
 
 **Test kaise:** Signal AI ka paper record (AI sahmat + Smart Order) — har idea ka filter purane signals par lagao → galat gaye % , avg loss / avg profit, net: filter ke saath vs bina. Walk-forward: pehle aadhe record par niyam, baaki aadhe par jaanch.
 
@@ -56,6 +57,8 @@
 | B27 Ehlers Trend / Cycle mode (START sirf cycle mode me) | ⭐ | baaki (B13 CHOP se tulna) |
 | B28 Bada FVG (≥ 0.5 ATR) ulti disha me → us side freeze | ⭐ | baaki |
 | B29 EVT (GPD) se max level / L16 ka asli chance | ⭐⭐ | baaki — B24 MAE ke saath |
+| B30 News khidki (FOMC / NFP / CPI ±30 min: START mana + naye level band) | ⭐⭐ | baaki — calendar CSV chahiye |
+| B31 Equity-curve switch (pehle replay test; mausami loss ho tabhi MA20 se paper mode / lot ½) | ⭐⭐ | baaki — cycle list se aasaan |
 
 **✅ Update (3 Dec 23:13):** is run me SAMU-BACKTEST-LAB repo clone + pull ho gaya (padhne ka access mila). Kal (4 Dec) 17:13 ko pehla Lab test: v1.13 baseline vs B22, saath me B24 MAE table + B26 UI.
 
