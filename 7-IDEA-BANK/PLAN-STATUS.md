@@ -17,6 +17,7 @@
 | B21 Overshoot · B22 Liquidity L · B23 YZ vol | overshoot ≥ 1δ hone par hi LIMIT; L kam (ek-taraf) par chetavni; YZ vol 1.5× par lot chhota | ⭐–⭐⭐ |
 | B24 MAE · B25 TD count · B26 UI | jeetne walon ke 95% MAE se SL; TD setup 3–8 par LIMIT chetavni, 9 par achha; paper record ka Ulcer / Martin ratio | ⭐–⭐⭐ |
 | B27 Ehlers mode · B28 FVG · B29 EVT | LIMIT sirf cycle mode me; "gap bharega" wala LIMIT mat lo (study: edge nahi), bada FVG ke ulta chetavni; aaj ki 99% chaal (EVT) se SL / lot | ⭐–⭐⭐ |
+| B32 Pehla ghanta · B33 Williams line | "session ka pehla ghanta +$X (1.4× avg)" — gold London par bade pehle ghante ke baad halka palat, news din me chetavni; "WVB line paar ✅" → us disha ke ulta LIMIT par chetavni | ⭐ |
 | B30 News khidki · B31 Equity switch | "⚠ 45 min me FOMC" — news khidki me LIMIT mat lo / lot ½; paper record par replay test → loss daur me aate hon to MA20 ke neeche "thanda daur — lot ½" | ⭐⭐ |
 
 **Test kaise:** Signal AI ka paper record (AI sahmat + Smart Order) — har idea ka filter purane signals par lagao → galat gaye % , avg loss / avg profit, net: filter ke saath vs bina. Walk-forward: pehle aadhe record par niyam, baaki aadhe par jaanch.
@@ -49,7 +50,7 @@
 | B19 Hidden Semi-Markov regime gate | ⭐ | baaki (B11 ke baad) |
 | B20 mom250 regime + hysteresis (trend saal me ulti side chhoti) | ⭐⭐ | baaki |
 | B21 Directional Change + overshoot (max level ka andaaza) | ⭐ | baaki (XAUUSD par DC/OS table) |
-| B22 Alpha Engine: L7+ gap 2×, L11+ gap 4× + lot ½ | ⭐⭐ | **agla Lab test (pehla number)** |
+| B22 Alpha Engine: L7+ gap 2×, L11+ gap 4× + lot ½ | ⭐⭐ | **Lab script taiyaar** (`shield.mjs`, Lab v0.9.10) — data file nahi, chala nahi |
 | B23 Yang-Zhang / OHLC volatility (ATR ki jagah) | ⭐ | baaki |
 | B24 MAE se basket ki had (TP-wali 95% baskets kahan tak gayi) | ⭐⭐ | baaki — naapna aasaan |
 | B25 TD Sequential: L8+ sirf Setup 9 ke baad | ⭐ | baaki |
@@ -59,6 +60,10 @@
 | B29 EVT (GPD) se max level / L16 ka asli chance | ⭐⭐ | baaki — B24 MAE ke saath |
 | B30 News khidki (FOMC / NFP / CPI ±30 min: START mana + naye level band) | ⭐⭐ | baaki — calendar CSV chahiye |
 | B31 Equity-curve switch (pehle replay test; mausami loss ho tabhi MA20 se paper mode / lot ½) | ⭐⭐ | baaki — cycle list se aasaan |
+| B32 Pehle 30 / 60 min ka move → momentum ya palat (START se pehle naapo) | ⭐ | baaki |
+| B33 Williams volatility breakout line paar → ulti side freeze | ⭐ | baaki |
+
+**⚠ Rukawat (4 Dec 17:13) — naya:** Lab repo mil gaya aur test script bhi ban gaya (`research/gold-killer/shield.mjs`: v1.13 baseline vs B22a / B22b, B24 MAE table, B26 Ulcer / Martin, walk-forward 60 / 40). **Par M1 data file (`XAUUSDm_M1.csv.gz`, Exness 101 din) Lab repo me nahi hai** — wo INVESTOR-ID repo me hai, jo is task ko nahi milta. Ilaaj (koi ek): (1) file Lab repo me `research/gold-killer/data/XAUUSDm_M1.csv.gz` par daal do, ya (2) scheduled task me INVESTOR-ID repo bhi jodo. Agle 17:13 run me file mili to turant chalega.
 
 **✅ Update (3 Dec 23:13):** is run me SAMU-BACKTEST-LAB repo clone + pull ho gaya (padhne ka access mila). Kal (4 Dec) 17:13 ko pehla Lab test: v1.13 baseline vs B22, saath me B24 MAE table + B26 UI.
 
@@ -73,6 +78,7 @@
 ## Message log
 | Date | Message |
 |---|---|
+| 4 Dec 2026 17:13 IST | Test fail: Lab script taiyaar (shield.mjs, Lab v0.9.10) par M1 data file Lab repo me nahi (INVESTOR-ID me) — Ankush ko bataya + 2 ilaaj |
 | 3 Dec 2026 23:13 IST | Din ka saar: 3 Dec ko 12 naye idea (B15–B26), kul 34; Lab test nahi hua (17:13 repo nahi mila), 23:13 par Lab repo mil gaya; Plan 1 me Lab-saabit ⭐⭐⭐ = 0 |
 | 3 Dec 2026 17:13 IST | Test fail: SAMU-BACKTEST-LAB repo scheduled task ko nahi mila (dobara). Ankush ko bataya + theek karne ka tareeka |
 | 2 Dec 2026 23:25 IST | Ankush: pehli priority SAMUSIGNAL AI ki analysis behtar karna (manual trade), auto EA bhi saath → Plan 2 joda |
