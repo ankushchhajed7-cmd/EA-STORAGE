@@ -22,6 +22,7 @@
 | B30 News khidki · B31 Equity switch | "⚠ 45 min me FOMC" — news khidki me LIMIT mat lo / lot ½; paper record par replay test → loss daur me aate hon to MA20 ke neeche "thanda daur — lot ½" | ⭐⭐ |
 | B38 Gol number · B39 Smooth W/M | LIMIT gol number ($x00 / $x50) par; SL gol number ke thoda paar par chetavni; paar hone ke 1–2 ghante ulta LIMIT par chetavni; "W bana, neckline $X" pakka niyam | ⭐–⭐⭐ |
 | B36 Null test · B37 Basket stop % | LIMIT niyam ko shuffle price par bhi chalao — nakli par bhi utni jeet = niyam me dum nahi; har LIMIT ka SL $ = balance ka k% | process / ⭐⭐ |
+| B40 Triple penance · B41 Bounce-count level | paper record ke μ / σ se "95% bura daur = −$X / Y din", paar hone par "record toota — lot ½"; LIMIT ke paas "level ne N baar bachaya" — 0–1 bounce level par chetavni | ⭐⭐ |
 
 **Test kaise:** Signal AI ka paper record (AI sahmat + Smart Order) — har idea ka filter purane signals par lagao → galat gaye % , avg loss / avg profit, net: filter ke saath vs bina. Walk-forward: pehle aadhe record par niyam, baaki aadhe par jaanch.
 
@@ -68,9 +69,11 @@
 | B34 Unger Weekly Factor / Day Drop (sikudan → START ruko; trend → ulti side L5+ freeze) | ⭐ | baaki |
 | B35 Initial Balance: close IB ke kis aadhe me → us side ki basket ka gap / freeze | ⭐ | baaki (B32 ke saath ek script) |
 | B36 Null-model test (GK ko shuffle / nakli gold par — edge hai ya sirf poonch bechna) | process | Lab `shield.mjs` me "null" mode jodna |
-| B37 Worst-basket capital (measuring run) + basket stop = balance ka 3 / 4 / 5% | ⭐⭐ | baaki — B24 MAE ke saath |
+| B37 Worst-basket capital (measuring run) + basket stop = balance ka 3 / 4 / 5% | ⭐⭐ | **Tested (Lab v0.9.13): FAIL** — stop 4% net −$2,213 / DD $2,706 (3%: −$702 / $1,570; 5%: −$1,378 / $2,158), WF bhi minus; measuring run sabse buri basket −$3,803 |
 | B38 Gol number paar ($x00 / $x50, 0.5–1 ATR) → ulti side 60–120 min freeze; stop / TP gol number se hatke | ⭐⭐ | baaki — sirf price, aasaan |
 | B39 Kernel-smooth W / M / H&S (B5 ka niyam): L8+ sirf W/M par, basket ke khilaaf M → freeze | ⭐ | baaki |
+| B40 Triple penance: GK ke apne μ / σ se 95% DD + "paani ke neeche din" ki had → paar ho to EA paper / lot ½ (strategy switch, basket nahi kaatna) | ⭐⭐ | baaki — din-wise P/L se aasaan |
+| B41 Bounce-count level (2+ bounce wala M15 level): deep bounce sirf uske paas; toota → ulti side freeze 60–120 min | ⭐⭐ | baaki — pehle shuffle control |
 
 **✅ Pehla Lab test hua (4 Dec 23:30, Ankush ki ijazat se):** INVESTOR-ID repo padha gaya, gold M1 data Lab me copy (`research/gold-killer/data/`), `shield.mjs` chala. v1.13 baseline (101 din, $10k): net **$5,659**, max DD **$3,772 (34.2%)**, max level 8, Ulcer 2.58. B22a: net $5,266 / DD $3,567 → ⭐⭐⭐ nahi (net kam). B22b fail. Note: deep bounce OFF akele net $7,071 / DD $3,397 par max L19 aur WF-2 DD 33.8% (baseline 27.7%) — sirf note, saboot nahi. Report: Lab `research/gold-killer/SHIELD.md`. **Ab har 17:13 run Lab me hi data se chalega.**
 
@@ -82,7 +85,11 @@
 
 **⚠ Rukawat (2 Dec):** SAMU-BACKTEST-LAB repo is scheduled task ke session me add nahi hai → 17:13 wala test nahi chal sakta. Ankush claude.ai chat me dono repo (EA-STORAGE + SAMU-BACKTEST-LAB) add karke task dobara banwaye.
 
-**Agla kadam:** Lab me v1.13 ka baseline (101 din) → har idea alag ON karke tulna → table yahan.
+**🧪 Lab test 2 (5 Dec 17:13, Lab v0.9.13): B37 basket stop FAIL.** v1.13 net $5,659 / DD $3,772 (34.2%) → stop 4%: net **−$2,213** / DD $2,706; 3%: −$702 / $1,570; 5%: −$1,378 / $2,158; walk-forward bhi minus. Seekh: GK ka profit gehri basket ke wapas aane se — basket kaatna = edge khatam; raasta gehri basket banne se **pehle** rokna (gate / freeze) ya strategy-level switch (B40). Data: INVESTOR-ID me 19 Nov ke baad naya gold M1 nahi (wahi 101 din).
+
+**Lab-saabit ⭐⭐⭐ (Plan 1): 0** — tested: B22a (net kam), B22b (fail), B37 (fail).
+
+**Agla kadam:** har 17:13 ek untested idea — agla price-only "rokne wala" idea (B38 gol number freeze / B41 level / B13 CHOP gate) v1.13 se tulna.
 
 **"BANA SAKTE HAIN" message:** jab 3+ idea ⭐⭐⭐ ho aur DD kam + profit kam na ho (README ke niyam).
 
