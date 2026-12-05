@@ -23,6 +23,7 @@
 | B38 Gol number · B39 Smooth W/M | LIMIT gol number ($x00 / $x50) par; SL gol number ke thoda paar par chetavni; paar hone ke 1–2 ghante ulta LIMIT par chetavni; "W bana, neckline $X" pakka niyam | ⭐–⭐⭐ |
 | B36 Null test · B37 Basket stop % | LIMIT niyam ko shuffle price par bhi chalao — nakli par bhi utni jeet = niyam me dum nahi; har LIMIT ka SL $ = balance ka k% | process / ⭐⭐ |
 | B40 Triple penance · B41 Bounce-count level | paper record ke μ / σ se "95% bura daur = −$X / Y din", paar hone par "record toota — lot ½"; LIMIT ke paas "level ne N baar bachaya" — 0–1 bounce level par chetavni | ⭐⭐ |
+| B42 Flow entropy · B43 Risk-Kelly | "🔸 entropy kam — badi chaal aa sakti hai" → LIMIT par chetavni / SL door; paper record ke R se "sujhaya risk %" jisme 95% bharose se balance 15% se zyada na gire | ⭐–⭐⭐ |
 
 **Test kaise:** Signal AI ka paper record (AI sahmat + Smart Order) — har idea ka filter purane signals par lagao → galat gaye % , avg loss / avg profit, net: filter ke saath vs bina. Walk-forward: pehle aadhe record par niyam, baaki aadhe par jaanch.
 
@@ -74,6 +75,8 @@
 | B39 Kernel-smooth W / M / H&S (B5 ka niyam): L8+ sirf W/M par, basket ke khilaaf M → freeze | ⭐ | baaki |
 | B40 Triple penance: GK ke apne μ / σ se 95% DD + "paani ke neeche din" ki had → paar ho to EA paper / lot ½ (strategy switch, basket nahi kaatna) | ⭐⭐ | baaki — din-wise P/L se aasaan |
 | B41 Bounce-count level (2+ bounce wala M15 level): deep bounce sirf uske paas; toota → ulti side freeze 60–120 min | ⭐⭐ | baaki — pehle shuffle control |
+| B42 Trade-sequence entropy (M1 sign × tick-volume): kam entropy → START ruko / basket ke khilaaf freeze | ⭐ | baaki — pehle quintile vs agli chaal (shuffle ke saath) |
+| B43 Risk-constrained Kelly: cycle list se base lot k, P(equity < 85%) ≤ 5% | ⭐⭐ | baaki — cycle list se aasaan |
 
 **✅ Pehla Lab test hua (4 Dec 23:30, Ankush ki ijazat se):** INVESTOR-ID repo padha gaya, gold M1 data Lab me copy (`research/gold-killer/data/`), `shield.mjs` chala. v1.13 baseline (101 din, $10k): net **$5,659**, max DD **$3,772 (34.2%)**, max level 8, Ulcer 2.58. B22a: net $5,266 / DD $3,567 → ⭐⭐⭐ nahi (net kam). B22b fail. Note: deep bounce OFF akele net $7,071 / DD $3,397 par max L19 aur WF-2 DD 33.8% (baseline 27.7%) — sirf note, saboot nahi. Report: Lab `research/gold-killer/SHIELD.md`. **Ab har 17:13 run Lab me hi data se chalega.**
 
@@ -96,6 +99,7 @@
 ## Message log
 | Date | Message |
 |---|---|
+| 5 Dec 2026 23:13 IST | Din ka saar: 5 Dec ko 8 naye idea (B36–B43), kul 51; Lab test B37 basket stop FAIL (net minus); Plan 1 me Lab-saabit ⭐⭐⭐ = 0 |
 | 4 Dec 2026 23:35 IST | Ankush: "INVESTOR-ID repo jod sakte ho" → data Lab me, pehla test: B22a DD −5.4% / net −6.9% (⭐⭐⭐ nahi), B22b fail; Plan 1 Lab-saabit ⭐⭐⭐ = 0 |
 | 4 Dec 2026 23:13 IST | Din ka saar: 4 Dec ko 9 naye idea (B27–B35), kul 43; Lab test nahi chala (shield.mjs taiyaar, gold M1 data Lab repo me nahi); Plan 1 me Lab-saabit ⭐⭐⭐ = 0 |
 | 4 Dec 2026 17:13 IST | Test fail: Lab script taiyaar (shield.mjs, Lab v0.9.10) par M1 data file Lab repo me nahi (INVESTOR-ID me) — Ankush ko bataya + 2 ilaaj |
