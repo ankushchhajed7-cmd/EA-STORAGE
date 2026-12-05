@@ -1,12 +1,13 @@
 # STATE — EA-STORAGE
 
 ## Abhi ka version
-**v1.1.15** (5 Dec 2026) — 11:13 research run: B38 gol number palat / cascade (Osler), B39 kernel-smooth W / M detector (Lo-Mamaysky-Wang).
+**v1.1.16** (5 Dec 2026) — 17:13 research + Lab test run: B40 triple penance (Bailey-López de Prado), B41 bounce-count level (Chung-Bellotti); Lab test B37 basket stop → FAIL.
 
 ## Kya hai
 Ankush ke saare forex / gold EA ka record + backup. Trade ya deploy yahan se nahi hota (deploy pehle jaisa `Samusignal/vps-ea` → VPS Helper).
 
 ## Version history
+- **v1.1.16 (5 Dec 2026, 17:13 IST run)** — IDEAS B40 triple penance strategy stop-out (J. Risk 2015: MaxQL = (Zσ)²/4μ, wapas aane me 3× samay; GK ke apne μ / σ se EA switch — basket nahi kaatna), B41 bounce-count support / resistance (Chung-Bellotti arXiv 2021, shuffle control; 2+ bounce level par hi deep bounce, toote to ulti side freeze); RESEARCH-NOTES §37–38 + run log; PLAN-STATUS Plan 1 me 2 row, Plan 2 me 1 row. **Lab test (SAMU-BACKTEST-LAB v0.9.13, PR #35):** B37 basket stop 3 / 4 / 5% → net $5,659 se −$702 … −$2,213, WF bhi minus → FAIL (IDEAS B37 status); measuring run sabse buri basket −$3,803. Gold data INVESTOR-ID se dobara — wahi file (10 Aug → 19 Nov 2026).
 - **v1.1.15 (5 Dec 2026, 11:13 IST run)** — IDEAS B38 gol number ($x00 / $x50): TP order gol number par, stop-loss thoda paar → wahan palat, paar hone par 1–2 ghante tez chaal (Osler NY Fed SR 125 / 150, FX order + minute data) → GK me paar hone par ulti side freeze + stop / TP gol number se hatke; B39 kernel-smooth W / M / H&S detector (Lo-Mamaysky-Wang JF 2000) = B5 ka andaaza-mukt niyam; RESEARCH-NOTES §35–36, §15 me Market Meanness Index (sources ulte, number nahi) + run log; PLAN-STATUS Plan 1 me 2 row, Plan 2 me 1 row. Test nahi (sirf 17:13).
 - **v1.1.14 (5 Dec 2026, 05:13 IST run)** — IDEAS B36 null-model test (Chen-Chen-Jang arXiv 2506.11921: seedhe grid ki expected kamaai 0 → v1.13 ko block-shuffle / random-walk gold par 200 raaste chala ke dekho profit asli edge hai ya poonch bechna; har idea ka doosra jaanch), B37 sabse buri basket se capital (measuring run) + basket stop = balance ka 3 / 4 / 5% (Petruschke: Fairway stop ke saath DD 9.0% vs bina 57.8%); RESEARCH-NOTES §33–34, §15 me swap / time promo blog + Kalman filter (EMA se behtar nahi) + run log; PLAN-STATUS Plan 1 me 2 row, Plan 2 me 1 row. Test nahi (sirf 17:13).
 - **v1.1.13 (4 Dec 2026, 23:35 IST)** — Ankush: "INVESTOR-ID repo jod sakte ho". Gold M1 data Lab me copy (SAMU-BACKTEST-LAB v0.9.12, PR #34) aur `shield.mjs` ka pehla asli test: v1.13 net $5,659 / DD $3,772 (34.2%); B22a net $5,266 / DD $3,567 (WF-2 DD $691, net −6.7%) → ⭐⭐ hi; B22b fail; B24 MAE (TP-wali P95 L8, P05 −$391); B26 UI / Martin chalu. IDEAS B22 / B24, PLAN-STATUS (rukawat hal) update.
