@@ -26,6 +26,7 @@
 | B42 Flow entropy · B43 Risk-Kelly | "🔸 entropy kam — badi chaal aa sakti hai" → LIMIT par chetavni / SL door; paper record ke R se "sujhaya risk %" jisme 95% bharose se balance 15% se zyada na gire | ⭐–⭐⭐ |
 | B44 Half-life · B45 London fix | "⏳ half-life ~X ghante" — LIMIT 2–3× se zyada khula = chetavni, b ≥ 0 par LIMIT mat lo; "⏰ PM fix 10 min me" → LIMIT fix ke baad | ⭐–⭐⭐ |
 | B46 Net-lot skew · B47 Ghante ki chaal | "⚖ net long 0.30 — naya BUY LIMIT door, SELL / TP paas" (σ do guna = skew chaar guna); "🕐 is ghante gold ki aam chaal ~$X (din ka 1.4×)" → SL / LIMIT doori us ghante se | ⭐⭐ |
+| B48 Toota W / M · B49 1M / 3M trend | "⚠ W toot gaya — BUY LIMIT mat lo" (bust line = $X); 1M aur 3M trend ek disha me → ulti disha ka LIMIT chhota lot | ⭐–⭐⭐ |
 
 **Test kaise:** Signal AI ka paper record (AI sahmat + Smart Order) — har idea ka filter purane signals par lagao → galat gaye % , avg loss / avg profit, net: filter ke saath vs bina. Walk-forward: pehle aadhe record par niyam, baaki aadhe par jaanch.
 
@@ -73,7 +74,7 @@
 | B35 Initial Balance: close IB ke kis aadhe me → us side ki basket ka gap / freeze | ⭐ | baaki (B32 ke saath ek script) |
 | B36 Null-model test (GK ko shuffle / nakli gold par — edge hai ya sirf poonch bechna) | process | Lab `shield.mjs` me "null" mode jodna |
 | B37 Worst-basket capital (measuring run) + basket stop = balance ka 3 / 4 / 5% | ⭐⭐ | **Tested (Lab v0.9.13): FAIL** — stop 4% net −$2,213 / DD $2,706 (3%: −$702 / $1,570; 5%: −$1,378 / $2,158), WF bhi minus; measuring run sabse buri basket −$3,803 |
-| B38 Gol number paar ($x00 / $x50, 0.5–1 ATR) → ulti side 60–120 min freeze; stop / TP gol number se hatke | ⭐⭐ | baaki — sirf price, aasaan |
+| B38 Gol number paar ($x00 / $x50, 0.5–1 ATR) → ulti side 60–120 min freeze; stop / TP gol number se hatke | ⭐⭐ | **Tested (Lab v0.9.20): FAIL** — net $5,659 → $5,318, DD $3,772 same; placebo level ka asar bhi utna; 6 saal me 6/6 saal kam |
 | B39 Kernel-smooth W / M / H&S (B5 ka niyam): L8+ sirf W/M par, basket ke khilaaf M → freeze | ⭐ | baaki |
 | B40 Triple penance: GK ke apne μ / σ se 95% DD + "paani ke neeche din" ki had → paar ho to EA paper / lot ½ (strategy switch, basket nahi kaatna) | ⭐⭐ | baaki — din-wise P/L se aasaan |
 | B41 Bounce-count level (2+ bounce wala M15 level): deep bounce sirf uske paas; toota → ulti side freeze 60–120 min | ⭐⭐ | baaki — pehle shuffle control |
@@ -83,6 +84,8 @@
 | B45 London gold fix khidki (15:00 −10 / +15 min, 10:30 ±10 min): START mana + naye level ruko | ⭐⭐ | baaki — pehle minute-of-day volatility naapo (sirf timestamp) |
 | B46 Inventory reservation price (A-S / Guéant): bhaari side agla level κ·abs(q)·σ² door, halki side paas; abs(q) ≥ Q (MAE P95) → bhaari side band | ⭐⭐ | baaki — κ 3 maan, B22a se bhi tulna |
 | B47 Ghante-wise volatility (diurnal f_h, 15-min slot): gap × clamp(f_h, 0.7, 1.5); ATR / YZ / CHOP filter pehle deseasonalize; B30 khidki −10 / +5 min | ⭐⭐ | baaki — sirf timestamp + range, aasaan |
+| B48 Toota W / M (busted, Bulkowski): basket ke khilaaf pakka W / M toote → us side 2 ghante freeze + START mana | ⭐ | baaki — pehle cross study + placebo |
+| B49 Tez trend beema (1M / 3M momentum, Harvey 2019): GK ke saath chhota alag trend leg | ⭐⭐ | baaki — Dukascopy 6 saal par (D1 se aasaan) |
 
 **✅ Pehla Lab test hua (4 Dec 23:30, Ankush ki ijazat se):** INVESTOR-ID repo padha gaya, gold M1 data Lab me copy (`research/gold-killer/data/`), `shield.mjs` chala. v1.13 baseline (101 din, $10k): net **$5,659**, max DD **$3,772 (34.2%)**, max level 8, Ulcer 2.58. B22a: net $5,266 / DD $3,567 → ⭐⭐⭐ nahi (net kam). B22b fail. Note: deep bounce OFF akele net $7,071 / DD $3,397 par max L19 aur WF-2 DD 33.8% (baseline 27.7%) — sirf note, saboot nahi. Report: Lab `research/gold-killer/SHIELD.md`. **Ab har 17:13 run Lab me hi data se chalega.**
 
@@ -96,15 +99,20 @@
 
 **🧪 Lab test 2 (5 Dec 17:13, Lab v0.9.13): B37 basket stop FAIL.** v1.13 net $5,659 / DD $3,772 (34.2%) → stop 4%: net **−$2,213** / DD $2,706; 3%: −$702 / $1,570; 5%: −$1,378 / $2,158; walk-forward bhi minus. Seekh: GK ka profit gehri basket ke wapas aane se — basket kaatna = edge khatam; raasta gehri basket banne se **pehle** rokna (gate / freeze) ya strategy-level switch (B40). Data: INVESTOR-ID me 19 Nov ke baad naya gold M1 nahi (wahi 101 din).
 
-**Lab-saabit ⭐⭐⭐ (Plan 1): 0** — tested: B22a (net kam), B22b (fail), B37 (fail).
+**🧪 Lab test 3 (6 Dec 17:13, Lab v0.9.20): B38 gol number freeze FAIL.** Exness 101 din: v1.13 net $5,659 / DD $3,772 → B38 net $5,318 / DD $3,772. Placebo (gol nahi) level ka asar bhi utna hi bada → farak raaste ki kismat, gol number nahi.
 
-**Agla kadam:** har 17:13 ek untested idea — agla price-only "rokne wala" idea (B38 gol number freeze / B41 level / B13 CHOP gate) v1.13 se tulna.
+**⚠ BADI KHABAR — pehla 6-saal check (Lab ka Dukascopy XAUUSD M1 2021–2026, $10k har saal alag):** GOLD KILLER v1.13 (apna spread): 2021 **−$3,985** · 2022 +$1,039 · 2023 **−$9,419** (1 baar account khatam) · 2024 **−$7,080** · 2025 **−$22,331** (2 baar khatam) · 2026 +$10,900. Kul −$30,876, deep hard ($4k) 19 baar. Spread $0.26 (Exness jaisa) par bhi 4 / 6 saal minus (kul −$8,448). Milaan: same Aug–Nov 2026 khidki Dukascopy $5,880 vs Exness $5,659 → data theek. **Matlab:** 101-din ka plus ek achha daur tha; v1.13 lambe samay me ek-taraf trend saal (2023–25) me haarta hai. Ye live account ke khatre ki baat hai — **23:13 (Raviwaar, hafte ka saar) run me Ankush ko zaroor batana.** Aage se har Shield idea `node shield.mjs --dk` (6 saal) par bhi; sujhav (Ankush decide kare): README "BANA SAKTE HAIN" shart me "6 saal me bhi DD kam + net kam nahi" jodna.
+
+**Lab-saabit ⭐⭐⭐ (Plan 1): 0** — tested: B22a (net kam), B22b (fail), B37 (fail), B38 (fail).
+
+**Agla kadam:** har 17:13 ek untested idea, Exness 101 din + **6 saal Dukascopy** dono par. 6-saal naap ke baad sabse kaam ke: B49 trend beema / B20 mom250 (trend saal ka ilaaj), phir B13 CHOP gate, B41 level.
 
 **"BANA SAKTE HAIN" message:** jab 3+ idea ⭐⭐⭐ ho aur DD kam + profit kam na ho (README ke niyam).
 
 ## Message log
 | Date | Message |
 |---|---|
+| 6 Dec 2026 17:13 IST | Message nahi (niyam: sirf 23:13 / ⭐⭐⭐ / BANA SAKTE HAIN). B38 FAIL + 6-saal GK v1.13 nateeja 23:13 hafte ke saar me jaayega |
 | 5 Dec 2026 23:13 IST | Din ka saar: 5 Dec ko 8 naye idea (B36–B43), kul 51; Lab test B37 basket stop FAIL (net minus); Plan 1 me Lab-saabit ⭐⭐⭐ = 0 |
 | 4 Dec 2026 23:35 IST | Ankush: "INVESTOR-ID repo jod sakte ho" → data Lab me, pehla test: B22a DD −5.4% / net −6.9% (⭐⭐⭐ nahi), B22b fail; Plan 1 Lab-saabit ⭐⭐⭐ = 0 |
 | 4 Dec 2026 23:13 IST | Din ka saar: 4 Dec ko 9 naye idea (B27–B35), kul 43; Lab test nahi chala (shield.mjs taiyaar, gold M1 data Lab repo me nahi); Plan 1 me Lab-saabit ⭐⭐⭐ = 0 |
