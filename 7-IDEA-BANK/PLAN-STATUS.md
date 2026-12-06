@@ -25,6 +25,7 @@
 | B40 Triple penance · B41 Bounce-count level | paper record ke μ / σ se "95% bura daur = −$X / Y din", paar hone par "record toota — lot ½"; LIMIT ke paas "level ne N baar bachaya" — 0–1 bounce level par chetavni | ⭐⭐ |
 | B42 Flow entropy · B43 Risk-Kelly | "🔸 entropy kam — badi chaal aa sakti hai" → LIMIT par chetavni / SL door; paper record ke R se "sujhaya risk %" jisme 95% bharose se balance 15% se zyada na gire | ⭐–⭐⭐ |
 | B44 Half-life · B45 London fix | "⏳ half-life ~X ghante" — LIMIT 2–3× se zyada khula = chetavni, b ≥ 0 par LIMIT mat lo; "⏰ PM fix 10 min me" → LIMIT fix ke baad | ⭐–⭐⭐ |
+| B46 Net-lot skew · B47 Ghante ki chaal | "⚖ net long 0.30 — naya BUY LIMIT door, SELL / TP paas" (σ do guna = skew chaar guna); "🕐 is ghante gold ki aam chaal ~$X (din ka 1.4×)" → SL / LIMIT doori us ghante se | ⭐⭐ |
 
 **Test kaise:** Signal AI ka paper record (AI sahmat + Smart Order) — har idea ka filter purane signals par lagao → galat gaye % , avg loss / avg profit, net: filter ke saath vs bina. Walk-forward: pehle aadhe record par niyam, baaki aadhe par jaanch.
 
@@ -80,6 +81,8 @@
 | B43 Risk-constrained Kelly: cycle list se base lot k, P(equity < 85%) ≤ 5% | ⭐⭐ | baaki — cycle list se aasaan |
 | B44 OU half-life (M15): b ≥ 0 / half-life > P80 → START mana; basket umar > 3× half-life → us side freeze | ⭐ | baaki — pehle half-life vs cycle gehraai (shuffle control) |
 | B45 London gold fix khidki (15:00 −10 / +15 min, 10:30 ±10 min): START mana + naye level ruko | ⭐⭐ | baaki — pehle minute-of-day volatility naapo (sirf timestamp) |
+| B46 Inventory reservation price (A-S / Guéant): bhaari side agla level κ·abs(q)·σ² door, halki side paas; abs(q) ≥ Q (MAE P95) → bhaari side band | ⭐⭐ | baaki — κ 3 maan, B22a se bhi tulna |
+| B47 Ghante-wise volatility (diurnal f_h, 15-min slot): gap × clamp(f_h, 0.7, 1.5); ATR / YZ / CHOP filter pehle deseasonalize; B30 khidki −10 / +5 min | ⭐⭐ | baaki — sirf timestamp + range, aasaan |
 
 **✅ Pehla Lab test hua (4 Dec 23:30, Ankush ki ijazat se):** INVESTOR-ID repo padha gaya, gold M1 data Lab me copy (`research/gold-killer/data/`), `shield.mjs` chala. v1.13 baseline (101 din, $10k): net **$5,659**, max DD **$3,772 (34.2%)**, max level 8, Ulcer 2.58. B22a: net $5,266 / DD $3,567 → ⭐⭐⭐ nahi (net kam). B22b fail. Note: deep bounce OFF akele net $7,071 / DD $3,397 par max L19 aur WF-2 DD 33.8% (baseline 27.7%) — sirf note, saboot nahi. Report: Lab `research/gold-killer/SHIELD.md`. **Ab har 17:13 run Lab me hi data se chalega.**
 
