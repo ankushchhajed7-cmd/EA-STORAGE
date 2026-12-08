@@ -27,6 +27,7 @@
 | B44 Half-life · B45 London fix | "⏳ half-life ~X ghante" — LIMIT 2–3× se zyada khula = chetavni, b ≥ 0 par LIMIT mat lo; "⏰ PM fix 10 min me" → LIMIT fix ke baad | ⭐–⭐⭐ |
 | B46 Net-lot skew · B47 Ghante ki chaal | "⚖ net long 0.30 — naya BUY LIMIT door, SELL / TP paas" (σ do guna = skew chaar guna); "🕐 is ghante gold ki aam chaal ~$X (din ka 1.4×)" → SL / LIMIT doori us ghante se | ⭐⭐ |
 | B48 Toota W / M · B49 1M / 3M trend | "⚠ W toot gaya — BUY LIMIT mat lo" (bust line = $X); 1M aur 3M trend ek disha me → ulti disha ka LIMIT chhota lot | ⭐–⭐⭐ |
+| B50 Jump flag · B51 PBO | "⚡ abhi jump (L = −5) — ~3 ghante jhatke ka khatra: LIMIT mat lo / SL door"; paper record par aazmaaye saare filter ka PBO — "best filter" PBO 0.5 ke paas = kismat, final mat karo | ⭐⭐ / process |
 
 **Test kaise:** Signal AI ka paper record (AI sahmat + Smart Order) — har idea ka filter purane signals par lagao → galat gaye % , avg loss / avg profit, net: filter ke saath vs bina. Walk-forward: pehle aadhe record par niyam, baaki aadhe par jaanch.
 
@@ -86,6 +87,8 @@
 | B47 Ghante-wise volatility (diurnal f_h, 15-min slot): gap × clamp(f_h, 0.7, 1.5); ATR / YZ / CHOP filter pehle deseasonalize; B30 khidki −10 / +5 min | ⭐⭐ | baaki — sirf timestamp + range, aasaan |
 | B48 Toota W / M (busted, Bulkowski): basket ke khilaaf pakka W / M toote → us side 2 ghante freeze + START mana | ⭐ | baaki — pehle cross study + placebo |
 | B49 Tez trend beema (1M / 3M momentum, Harvey 2019): GK ke saath chhota alag trend leg | ⭐⭐ | baaki — Dukascopy 6 saal par (D1 se aasaan) |
+| B50 Lee-Mykland jump flag (M15, K ≈ 150, deseasonalized): basket ke khilaaf jump → us side 3 ghante freeze + START mana (doosra jump → 6 ghante) | ⭐⭐ | baaki — pehle jump ke baad 3 / 6 ghante range vs placebo (clustering hai?) |
+| B51 PBO / CSCV (S = 16, din-wise P/L, Dukascopy 6 saal): har idea ke variant chunne ka overfit naap | process | `shield.mjs --pbo` jodna — maujooda variant par pehle |
 
 **✅ Pehla Lab test hua (4 Dec 23:30, Ankush ki ijazat se):** INVESTOR-ID repo padha gaya, gold M1 data Lab me copy (`research/gold-killer/data/`), `shield.mjs` chala. v1.13 baseline (101 din, $10k): net **$5,659**, max DD **$3,772 (34.2%)**, max level 8, Ulcer 2.58. B22a: net $5,266 / DD $3,567 → ⭐⭐⭐ nahi (net kam). B22b fail. Note: deep bounce OFF akele net $7,071 / DD $3,397 par max L19 aur WF-2 DD 33.8% (baseline 27.7%) — sirf note, saboot nahi. Report: Lab `research/gold-killer/SHIELD.md`. **Ab har 17:13 run Lab me hi data se chalega.**
 
@@ -112,6 +115,7 @@
 ## Message log
 | Date | Message |
 |---|---|
+| 9 Dec 2026 05:13 IST | Run fail ki khabar: 6 Dec 23:13 → 8 Dec 23:13 ke 8 run repo me nahi (usage limit lagta hai), Raviwaar ka hafte ka saar + 6-saal GK v1.13 nateeja nahi gaya tha → ek chhota message + 1 line push. Naye: B50, B51 |
 | 6 Dec 2026 17:13 IST | Message nahi (niyam: sirf 23:13 / ⭐⭐⭐ / BANA SAKTE HAIN). B38 FAIL + 6-saal GK v1.13 nateeja 23:13 hafte ke saar me jaayega |
 | 5 Dec 2026 23:13 IST | Din ka saar: 5 Dec ko 8 naye idea (B36–B43), kul 51; Lab test B37 basket stop FAIL (net minus); Plan 1 me Lab-saabit ⭐⭐⭐ = 0 |
 | 4 Dec 2026 23:35 IST | Ankush: "INVESTOR-ID repo jod sakte ho" → data Lab me, pehla test: B22a DD −5.4% / net −6.9% (⭐⭐⭐ nahi), B22b fail; Plan 1 Lab-saabit ⭐⭐⭐ = 0 |
