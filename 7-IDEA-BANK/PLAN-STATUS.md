@@ -28,7 +28,8 @@
 | B46 Net-lot skew · B47 Ghante ki chaal | "⚖ net long 0.30 — naya BUY LIMIT door, SELL / TP paas" (σ do guna = skew chaar guna); "🕐 is ghante gold ki aam chaal ~$X (din ka 1.4×)" → SL / LIMIT doori us ghante se | ⭐⭐ |
 | B48 Toota W / M · B49 1M / 3M trend | "⚠ W toot gaya — BUY LIMIT mat lo" (bust line = $X); 1M aur 3M trend ek disha me → ulti disha ka LIMIT chhota lot | ⭐–⭐⭐ |
 | B50 Jump flag · B51 PBO | "⚡ abhi jump (L = −5) — ~3 ghante jhatke ka khatra: LIMIT mat lo / SL door"; paper record par aazmaaye saare filter ka PBO — "best filter" PBO 0.5 ke paas = kismat, final mat karo | ⭐⭐ / process |
-| B52 52-hafte High (PTH) · B53 Narm seedhi | "📈 gold 52-hafte high se 1.2% (PTH 0.988) — SELL LIMIT par chetavni"; average-down LIMIT ka lot har baar + barabar (guna nahi), kul lot + breakeven dikhao | ⭐⭐ |
+| B52 52-hafte High (PTH) · B53 Narm seedhi | "📈 gold 52-hafte high se 1.2% (PTH 0.988) — SELL LIMIT par chetavni"; average-down LIMIT ka lot har baar + barabar (guna nahi), kul lot + breakeven dikhao | ⭐⭐ (B53 GK Lab: 6 saal FAIL) |
+| B54 Realized skew · B55 Swing base rate | "📐 aaj ki chaal: skew −1.8 (neeche jhatke)" → BUY LIMIT par chetavni; "🎯 swing Low $X — palat 1 ATR: Y% (base)" → LIMIT tabhi jab Y base se upar | ⭐ |
 
 **Test kaise:** Signal AI ka paper record (AI sahmat + Smart Order) — har idea ka filter purane signals par lagao → galat gaye % , avg loss / avg profit, net: filter ke saath vs bina. Walk-forward: pehle aadhe record par niyam, baaki aadhe par jaanch.
 
@@ -91,7 +92,9 @@
 | B50 Lee-Mykland jump flag (M15, K ≈ 150, deseasonalized): basket ke khilaaf jump → us side 3 ghante freeze + START mana (doosra jump → 6 ghante) | ⭐⭐ | baaki — pehle jump ke baad 3 / 6 ghante range vs placebo (clustering hai?) |
 | B51 PBO / CSCV (S = 16, din-wise P/L, Dukascopy 6 saal): har idea ke variant chunne ka overfit naap | process | `shield.mjs --pbo` jodna — maujooda variant par pehle |
 | B52 52-hafte High nearness (PTH = close ÷ 252-din high ≥ 0.97 → SELL START mana + L5+ freeze; PTL ≤ 1.03 → BUY ulta) | ⭐⭐ | baaki — Dukascopy 6 saal, har saal alag (2023–25 khaas); sirf D1 |
-| B53 Soft martingale: lot seedhi 1.3× ki jagah linear (L16 51× → 7.7×, kul L16 218× → 69×) / L7+ linear; scorecard me equity DD ÷ balance DD | ⭐⭐ | baaki — sirf lot formula; breakeven door hone ka asar dekhna |
+| B53 Soft martingale: lot seedhi 1.3× ki jagah linear (L16 51× → 7.7×, kul L16 218× → 69×) / L7+ linear; scorecard me equity DD ÷ balance DD | ⭐⭐ | **Tested (Lab v0.9.21): FAIL** — Exness 101 din pass (net $5,720 vs $5,659, DD $3,516 vs $3,772, WF pass) par 6 saal kul −$34,439 vs −$30,876 ($0.26: −$19,530 vs −$8,448); L7+ linear = same |
+| B54 Realized skew / kurtosis (M5, din ka): abs(RSK) > P90 → START mana; basket ke khilaaf skew → L5+ freeze; RKU > P90 → gap × 1.5 | ⭐ | baaki — pehle RSK quintile vs agle din ki gehri basket / hard (6 saal, shuffle) |
+| B55 Swing High / Low palat-ya-paar base rate; deep bounce (L8) sirf pakke swing ke 0.3 ATR andar | ⭐ | baaki — **agla 17:13 sujhaav** (sabse bura loss deep bounce + hard se) |
 
 **✅ Pehla Lab test hua (4 Dec 23:30, Ankush ki ijazat se):** INVESTOR-ID repo padha gaya, gold M1 data Lab me copy (`research/gold-killer/data/`), `shield.mjs` chala. v1.13 baseline (101 din, $10k): net **$5,659**, max DD **$3,772 (34.2%)**, max level 8, Ulcer 2.58. B22a: net $5,266 / DD $3,567 → ⭐⭐⭐ nahi (net kam). B22b fail. Note: deep bounce OFF akele net $7,071 / DD $3,397 par max L19 aur WF-2 DD 33.8% (baseline 27.7%) — sirf note, saboot nahi. Report: Lab `research/gold-killer/SHIELD.md`. **Ab har 17:13 run Lab me hi data se chalega.**
 
@@ -109,15 +112,18 @@
 
 **⚠ BADI KHABAR — pehla 6-saal check (Lab ka Dukascopy XAUUSD M1 2021–2026, $10k har saal alag):** GOLD KILLER v1.13 (apna spread): 2021 **−$3,985** · 2022 +$1,039 · 2023 **−$9,419** (1 baar account khatam) · 2024 **−$7,080** · 2025 **−$22,331** (2 baar khatam) · 2026 +$10,900. Kul −$30,876, deep hard ($4k) 19 baar. Spread $0.26 (Exness jaisa) par bhi 4 / 6 saal minus (kul −$8,448). Milaan: same Aug–Nov 2026 khidki Dukascopy $5,880 vs Exness $5,659 → data theek. **Matlab:** 101-din ka plus ek achha daur tha; v1.13 lambe samay me ek-taraf trend saal (2023–25) me haarta hai. Ye live account ke khatre ki baat hai — **23:13 (Raviwaar, hafte ka saar) run me Ankush ko zaroor batana.** Aage se har Shield idea `node shield.mjs --dk` (6 saal) par bhi; sujhav (Ankush decide kare): README "BANA SAKTE HAIN" shart me "6 saal me bhi DD kam + net kam nahi" jodna.
 
-**Lab-saabit ⭐⭐⭐ (Plan 1): 0** — tested: B22a (net kam), B22b (fail), B37 (fail), B38 (fail).
+**🧪 Lab test 4 (9 Dec 17:13, Lab v0.9.21, PR #44): B53 seedhi-line lot FAIL.** Exness 101 din: v1.13 net $5,659 / DD $3,772 → B53a net **$5,720** / DD **$3,516** (WF-1 $3,582 / $3,516, WF-2 $2,138 / $2,589 — dono pass). **Par 6 saal Dukascopy:** kul −$30,876 → **−$34,439** ($0.26 spread: −$8,448 → −$19,530); 2021 / 2022 / 2024 behtar, 2023 / 2025 / 2026 bura → README "baaki kharab nahi hua" shart toot-ti hai → ⭐⭐⭐ nahi. B53b (L7+ linear) = baseline same (GK L8 se aage nahi jaata). **Seekh:** har bure saal ki sabse buri basket ≈ −$4,000 = deep bounce (0.20 × 2) + hard stop; balance DD $19 vs equity DD $3,772 (~200×, B53 paper ka naap). Data: INVESTOR-ID wahi file (10 Aug → 19 Nov 2026), naya nahi.
 
-**Agla kadam:** har 17:13 ek untested idea, Exness 101 din + **6 saal Dukascopy** dono par. 6-saal naap ke baad sabse kaam ke: B49 trend beema / B20 mom250 / **B52 52-hafte High** (trend saal ka ilaaj — teeno ek script me, sirf D1), B53 narm seedhi, phir B13 CHOP gate, B41 level.
+**Lab-saabit ⭐⭐⭐ (Plan 1): 0** — tested: B22a (net kam), B22b (fail), B37 (fail), B38 (fail), B53 (101 din pass, 6 saal fail).
+
+**Agla kadam:** har 17:13 ek untested idea, Exness 101 din + **6 saal Dukascopy** dono par. Test 4 ke baad sabse kaam ke: **deep bounce ka khatra** (B55 deep bounce sirf swing par / deep lot chhota / deep OFF + gate), B49 trend beema / B20 mom250 / **B52 52-hafte High** (trend saal ka ilaaj — sirf Dukascopy, 101 din me 252-din history nahi), phir B13 CHOP gate, B41 level. 23:13 din ke saar me B53 ka 101-din pass / 6-saal fail saaf batana.
 
 **"BANA SAKTE HAIN" message:** jab 3+ idea ⭐⭐⭐ ho aur DD kam + profit kam na ho (README ke niyam).
 
 ## Message log
 | Date | Message |
 |---|---|
+| 9 Dec 2026 17:13 IST | Message nahi (niyam: koi idea ⭐⭐⭐ par nahi pahuncha). Lab test 4: B53 101 din pass par 6 saal FAIL. Naye: B54, B55 (dono ⭐) — 23:13 din ke saar me |
 | 9 Dec 2026 11:13 IST | Message nahi (niyam: sirf 23:13 / ⭐⭐⭐ / BANA SAKTE HAIN). Naye: B52, B53 (dono ⭐⭐) |
 | 9 Dec 2026 05:13 IST | Run fail ki khabar: 6 Dec 23:13 → 8 Dec 23:13 ke 8 run repo me nahi (usage limit lagta hai), Raviwaar ka hafte ka saar + 6-saal GK v1.13 nateeja nahi gaya tha → ek chhota message + 1 line push. Naye: B50, B51 |
 | 6 Dec 2026 17:13 IST | Message nahi (niyam: sirf 23:13 / ⭐⭐⭐ / BANA SAKTE HAIN). B38 FAIL + 6-saal GK v1.13 nateeja 23:13 hafte ke saar me jaayega |
