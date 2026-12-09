@@ -483,7 +483,25 @@ Pehla target: **SAMU GOLD KILLER** ko aur behtar banana (abhi sabse safal EA). U
 - Signal AI me: manual "average down" LIMIT ki seedhi me sujhav: har naya LIMIT lot **+ barabar** (1, 1.4, 1.9 …), guna nahi; Analysis me "is seedhi ka kul lot L5 tak = X, breakeven $Y" dikhao.
 - Dhyan: paper EURUSD ka, ek saal, gold nahi; uska 442% saalana return / Sharpe ko saboot mat maano (ek pair, ek saal, 1:500 leverage). Linear me TP door hone se basket zyada der khuli → raat ka swap + news ka khatra (B30 / B50 saath).
 - Test: Lab — `shield.mjs` me lot-seedhi option: v1.13 vs (a) / (b) / (c): net, max DD, **equity DD ÷ balance DD**, sabse gehra level, basket ki umar, Exness 101 din + Dukascopy 6 saal (har saal), WF. Saath me B51 PBO (variant chunne ka overfit).
-- Score: ⭐⭐ (paper me narm seedhi + DD naap; gold par nahi) · Status: test baaki — sirf lot formula, aasaan
+- Score: ⭐⭐ (paper me narm seedhi + DD naap; gold par nahi) · Status: **Tested (Lab v0.9.21, 9 Dec 17:13): FAIL (⭐⭐⭐ nahi)** — Exness 101 din: (a) linear net $5,659 → $5,720, DD $3,772 → $3,516, WF dono hisse pass; par Dukascopy 6 saal: kul −$30,876 → −$34,439 ($0.26 spread: −$8,448 → −$19,530), 3 saal behtar / 3 bura (2023, 2025, 2026 bura). (b) L7+ linear = baseline same (GK L8 se aage jaata hi nahi). (c) linear + gap 6 saal −$36,071. Seekh: sabse bura loss deep bounce (0.20 × 2) + $4k hard se — seedhi ka aakar nahi. DD dichotomy GK me ~200× (balance DD $19 vs equity DD $3,772). Report: Lab `research/gold-killer/SHIELD.md` Test 4.
+
+**B54 · Realized skewness / kurtosis (5-min return se) — "chaal ek taraf jhatko me aa rahi hai ya barabar?" (Amaya-Christoffersen-Jacobs-Vasquez JFE 2015)**
+- Kahan se: Amaya, Christoffersen, Jacobs, Vasquez, "Does realized skewness predict the cross-section of equity returns?", J. Financial Economics 118(1) 2015; Finta & Ornelas (SMU / Banco Central do Brasil) commodity futures 2008–16. Details: RESEARCH-NOTES §52.
+- Kya: har din ke 5-min return se RSK = √N·Σr³ ÷ RV^1.5 aur RKU = N·Σr⁴ ÷ RV² (RV = Σr²). US stocks 1993–2008: kam RSK wale minus zyada RSK wale agle hafte +19 bps (t 3.70), kurtosis kamzor, volatility kuch nahi batati. **Gold par saboot kamzor:** Finta-Ornelas me gold ka realized skewness → agla mahina t = 1.68 (1% par significant nahi), implied skew t ≈ 1.9–2.2.
+- GOLD KILLER me (disha nahi, khatra naap): RSK(pichhle 1 din, M5) bahut ulta (jaise abs(RSK) > P90 6-saal ka) → chaal chhote barabar ghumaav nahi, ek-taraf jhatke hain → START mana; khuli basket ke khilaaf skew (BUY basket + RSK bahut minus) → us side L5+ freeze. RKU > P90 = "moti poonch" din → gap × 1.5. B50 (ek jump pakadna) se alag: ye poore din ka aakar hai, jump na bhi ho to.
+- Signal AI me: Analysis me "📐 aaj ki chaal ka aakar: skew −1.8 (neeche jhatke)" — neeche jhatke wale din BUY LIMIT par chetavni; RKU zyada par SL door / lot chhota.
+- Dhyan: equity ka cross-section result (kaunsa stock), gold ek hi instrument — time-series me sign ulta bhi ho sakta hai. Pehle sirf naap, filter baad me.
+- Test: Lab — Dukascopy 6 saal: din ka RSK / RKU quintile vs agle din GK ki sabse gehri basket level + hard ginti (BUY / SELL alag); shuffle (din ki tareekh ulat-pulat) control. Phir hi `shield.mjs` me gate.
+- Score: ⭐ (gold par t 1.68 — kamzor) · Status: test baaki — sirf M5 return, aasaan
+
+**B55 · Swing High / Low par "palat ya paar" — base rate pehle naapo (Sokolovsky-Arnaboldi 2020/21: 30+ feature ka ML bhi base rate se sirf 0.01 aage)**
+- Kahan se: Sokolovsky & Arnaboldi, "Machine learning classification of price extrema based on market microstructure and price action features: a case study of S&P500 E-mini futures" (arXiv 2009.09993). Details: RESEARCH-NOTES §53.
+- Kya: tick data me peak-detection se local High / Low (swing) nikale, phir label: wahan se palat (rebound) ya paar (crossing). ES futures 11 contract 2017–19. CatBoost + 24 price-level + 10 order-flow feature: precision 0.19 vs "hamesha palat bolo" baseline 0.18 (7 tick), 0.17 vs 0.16 (15 tick); koi effect size significant nahi. Matlab: swing point par palat ka andaaza lagana bahut mushkil — **base rate hi asli number hai.**
+- GOLD KILLER me: (1) Lab naap — gold M15 swing High / Low (fractal 2-2 ya ZigZag 1 ATR) par price aaye to kitni baar 1 ATR palat vs 1 ATR paar (BUY / SELL, session wise); (2) deep bounce (L8, 0.20 lot) **sirf jab basket ka L8 kisi pakke swing Low / High ke 0.3 ATR andar ho** aur us swing type ka palat-rate base se upar ho — warna deep bounce mat lagao (Test 4 me sabse bura loss deep bounce + hard se aaya). B4 / B5 / B41 ke liye bhi yahi base-rate table.
+- Signal AI me: "🎯 swing Low $X — gold ka is tarah ke swing par palat 1 ATR: Y% (base)" — LIMIT tabhi jab Y base se saaf upar; "structure level par LIMIT" ka bharosa number se.
+- Dhyan: paper ES futures + tick, gold nahi; paper ka trading result sirf chart me, koi shuffle / placebo nahi. Humare test me shuffle zaroori.
+- Test: Lab — Exness 101 din + Dukascopy 6 saal: swing table (palat % / paar %, placebo = random bar par same doori); phir `shield.mjs` me "deep bounce sirf swing par" vs v1.13 vs deep OFF.
+- Score: ⭐ (structure ka imaandar base-rate naap; gold par nahi) · Status: test baaki — agla 17:13 ka sujhaav (deep bounce khatre se juda)
 
 ## C. Ankush ke apne ideas (baaki)
 - C1 · GOLD KILLER "Strategy 2" — ~$1,000 DD ke baad recovery mode (25 Nov, final nahi).
