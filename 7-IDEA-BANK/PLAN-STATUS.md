@@ -30,6 +30,7 @@
 | B50 Jump flag · B51 PBO | "⚡ abhi jump (L = −5) — ~3 ghante jhatke ka khatra: LIMIT mat lo / SL door"; paper record par aazmaaye saare filter ka PBO — "best filter" PBO 0.5 ke paas = kismat, final mat karo | ⭐⭐ / process |
 | B52 52-hafte High (PTH) · B53 Narm seedhi | "📈 gold 52-hafte high se 1.2% (PTH 0.988) — SELL LIMIT par chetavni"; average-down LIMIT ka lot har baar + barabar (guna nahi), kul lot + breakeven dikhao | ⭐⭐ (B53 GK Lab: 6 saal FAIL) |
 | B54 Realized skew · B55 Swing base rate | "📐 aaj ki chaal: skew −1.8 (neeche jhatke)" → BUY LIMIT par chetavni; "🎯 swing Low $X — palat 1 ATR: Y% (base)" → LIMIT tabhi jab Y base se upar | ⭐ |
+| B56 CPO · B57 ε-run | roz ke features se LIMIT doori / SL multiple chuno (record bada hone par); "📉 abhi ka run: neeche 9σ (P93)" → ulti disha ke LIMIT par chetavni | ⭐ |
 
 **Test kaise:** Signal AI ka paper record (AI sahmat + Smart Order) — har idea ka filter purane signals par lagao → galat gaye % , avg loss / avg profit, net: filter ke saath vs bina. Walk-forward: pehle aadhe record par niyam, baaki aadhe par jaanch.
 
@@ -95,6 +96,8 @@
 | B53 Soft martingale: lot seedhi 1.3× ki jagah linear (L16 51× → 7.7×, kul L16 218× → 69×) / L7+ linear; scorecard me equity DD ÷ balance DD | ⭐⭐ | **Tested (Lab v0.9.21): FAIL** — Exness 101 din pass (net $5,720 vs $5,659, DD $3,516 vs $3,772, WF pass) par 6 saal kul −$34,439 vs −$30,876 ($0.26: −$19,530 vs −$8,448); L7+ linear = same |
 | B54 Realized skew / kurtosis (M5, din ka): abs(RSK) > P90 → START mana; basket ke khilaaf skew → L5+ freeze; RKU > P90 → gap × 1.5 | ⭐ | baaki — pehle RSK quintile vs agle din ki gehri basket / hard (6 saal, shuffle) |
 | B55 Swing High / Low palat-ya-paar base rate; deep bounce (L8) sirf pakke swing ke 0.3 ATR andar | ⭐ | baaki — **agla 17:13 sujhaav** (sabse bura loss deep bounce + hard se) |
+| B56 Conditional Parameter Optimization (Chan): roz features (ER / CHOP / ADR / mom250 / PTH / RSK) se setting chuno — gap × {0.8, 1, 1.3}, deep bounce ON / OFF, START ON / ek side / OFF | ⭐ | baaki — din × setting P/L table (6 saal) + B51 PBO ke saath |
+| B57 ε-drawdown run (Sornette, ε = kal ka σ): basket ke khilaaf run > P95 → us side naye level / deep bounce band; START sirf run < P80 | ⭐ | baaki — pehle gold ε-run table (6 saal) + random-samay freeze placebo |
 
 **✅ Pehla Lab test hua (4 Dec 23:30, Ankush ki ijazat se):** INVESTOR-ID repo padha gaya, gold M1 data Lab me copy (`research/gold-killer/data/`), `shield.mjs` chala. v1.13 baseline (101 din, $10k): net **$5,659**, max DD **$3,772 (34.2%)**, max level 8, Ulcer 2.58. B22a: net $5,266 / DD $3,567 → ⭐⭐⭐ nahi (net kam). B22b fail. Note: deep bounce OFF akele net $7,071 / DD $3,397 par max L19 aur WF-2 DD 33.8% (baseline 27.7%) — sirf note, saboot nahi. Report: Lab `research/gold-killer/SHIELD.md`. **Ab har 17:13 run Lab me hi data se chalega.**
 
@@ -123,6 +126,7 @@
 ## Message log
 | Date | Message |
 |---|---|
+| 9 Dec 2026 23:13 IST | Din ka saar: 9 Dec ko 8 naye idea (B50–B57), kul 65; Lab test 4 B53 linear lot — 101 din pass, 6 saal FAIL; Plan 1 me Lab-saabit ⭐⭐⭐ = 0 |
 | 9 Dec 2026 17:13 IST | Message nahi (niyam: koi idea ⭐⭐⭐ par nahi pahuncha). Lab test 4: B53 101 din pass par 6 saal FAIL. Naye: B54, B55 (dono ⭐) — 23:13 din ke saar me |
 | 9 Dec 2026 11:13 IST | Message nahi (niyam: sirf 23:13 / ⭐⭐⭐ / BANA SAKTE HAIN). Naye: B52, B53 (dono ⭐⭐) |
 | 9 Dec 2026 05:13 IST | Run fail ki khabar: 6 Dec 23:13 → 8 Dec 23:13 ke 8 run repo me nahi (usage limit lagta hai), Raviwaar ka hafte ka saar + 6-saal GK v1.13 nateeja nahi gaya tha → ek chhota message + 1 line push. Naye: B50, B51 |
