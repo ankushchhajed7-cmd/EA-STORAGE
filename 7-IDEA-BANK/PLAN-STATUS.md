@@ -32,6 +32,7 @@
 | B54 Realized skew · B55 Swing base rate | "📐 aaj ki chaal: skew −1.8 (neeche jhatke)" → BUY LIMIT par chetavni; "🎯 swing Low $X — palat 1 ATR: Y% (base)" → LIMIT tabhi jab Y base se upar | ⭐ |
 | B56 CPO · B57 ε-run | roz ke features se LIMIT doori / SL multiple chuno (record bada hone par); "📉 abhi ka run: neeche 9σ (P93)" → ulti disha ke LIMIT par chetavni | ⭐ |
 | B58 Explosive gauge · B59 Raftaar mel | "🚀 gold explosive zone (BSADF > cv, N din se)" → SELL LIMIT / top pakadne par chetavni, BUY LIMIT theek; LIMIT 2 level (paas / door) par aadha-aadha lot | ⭐–⭐⭐ |
+| B60 φ samay-paimana · B61 Extreme ka samay | "📏 φ ghanta +1.1 (madhyam trend — chalta)" → ulta LIMIT par chetavni, φ > 2 (palat zone) par LIMIT theek SL door; "🕒 aaj ka Low 09:40 GMT — is ghante tak bana Low din ka Low Y%" → LIMIT tabhi | ⭐–⭐⭐ |
 
 **Test kaise:** Signal AI ka paper record (AI sahmat + Smart Order) — har idea ka filter purane signals par lagao → galat gaye % , avg loss / avg profit, net: filter ke saath vs bina. Walk-forward: pehle aadhe record par niyam, baaki aadhe par jaanch.
 
@@ -101,6 +102,8 @@
 | B57 ε-drawdown run (Sornette, ε = kal ka σ): basket ke khilaaf run > P95 → us side naye level / deep bounce band; START sirf run < P80 | ⭐ | baaki — pehle gold ε-run table (6 saal) + random-samay freeze placebo |
 | B58 BSADF explosive gauge (PSY, D1, wild-bootstrap cv): upar explosive → SELL START mana + SELL L5+ freeze; neeche explosive → BUY ulta (BIS: gold 2025 explosive = GK ka −$22,331 saal) | ⭐⭐ | baaki — 17:13 ke liye B55 ke baad sasta umeedvaar: pehle explosive din vs GK hard / blown din (6 saal), phir freeze + random-din placebo |
 | B59 Alag raftaar ki setting ka mel (Carver): gap × {1, 1.5, 2.25} har ek ⅓ lot, alag basket — sirf tab jab bure 5% din me bhi correlation kam | ⭐ | baaki — 3 sim, din-wise P/L correlation (saare + bure din), phir mel vs v1.13 |
+| B60 φ samay-paimana (Safari-Schmidhuber): φ_hr madhyam zone (~0.7–1.8) basket ke khilaaf → us side L5+ ruko; bahut tez (> ~2, cubic palat) par deep bounce band nahi | ⭐⭐ | baaki — pehle gold ka apna b / c (φ bucket vs agle 1 / 4 ghante, 6 saal, shuffle) |
+| B61 Din ke High / Low ka samay (Acar 1996, arcsine): basket ke khilaaf naya extreme + P(aur aage) oonchi → L8+ ruko; extreme "ban chuka" P oonchi par hi START / deep bounce | ⭐ | baaki — pehle extreme-hour histogram vs arcsine vs shuffle + conditional table (sirf M1 High / Low) |
 
 **✅ Pehla Lab test hua (4 Dec 23:30, Ankush ki ijazat se):** INVESTOR-ID repo padha gaya, gold M1 data Lab me copy (`research/gold-killer/data/`), `shield.mjs` chala. v1.13 baseline (101 din, $10k): net **$5,659**, max DD **$3,772 (34.2%)**, max level 8, Ulcer 2.58. B22a: net $5,266 / DD $3,567 → ⭐⭐⭐ nahi (net kam). B22b fail. Note: deep bounce OFF akele net $7,071 / DD $3,397 par max L19 aur WF-2 DD 33.8% (baseline 27.7%) — sirf note, saboot nahi. Report: Lab `research/gold-killer/SHIELD.md`. **Ab har 17:13 run Lab me hi data se chalega.**
 
@@ -129,6 +132,7 @@
 ## Message log
 | Date | Message |
 |---|---|
+| 10 Dec 2026 11:13 IST | Message nahi (niyam: sirf 23:13 / ⭐⭐⭐ / BANA SAKTE HAIN). Naye: B60 (⭐⭐), B61 (⭐) |
 | 10 Dec 2026 05:13 IST | Message nahi (niyam: sirf 23:13 / ⭐⭐⭐ / BANA SAKTE HAIN). Naye: B58 (⭐⭐), B59 (⭐) |
 | 9 Dec 2026 23:13 IST | Din ka saar: 9 Dec ko 8 naye idea (B50–B57), kul 65; Lab test 4 B53 linear lot — 101 din pass, 6 saal FAIL; Plan 1 me Lab-saabit ⭐⭐⭐ = 0 |
 | 9 Dec 2026 17:13 IST | Message nahi (niyam: koi idea ⭐⭐⭐ par nahi pahuncha). Lab test 4: B53 101 din pass par 6 saal FAIL. Naye: B54, B55 (dono ⭐) — 23:13 din ke saar me |
