@@ -38,6 +38,7 @@
 | B66 Floor / Ceiling · B67 CUSUM nigrani | "🏛 Regime BEAR (ceiling se 1.5σ neeche swing High) → BUY LIMIT trend ke khilaaf: lot aadha / skip"; paper record par CUSUM → "⚠ Signal AI ki galti dar badh rahi (S / had) — sirf A+ setup, lot aadha" | ⭐–⭐⭐ |
 | B68 Rollover spread · B69 Permutation entropy | "🌙 rollover khidki — spread aam ka Y×: LIMIT / SL abhi mat rakho, SL raat ke spread se 2× door"; "🔢 PE P6 — chaal me dhaancha (upar): ulta LIMIT lot ½ / skip", PE ucchi = shor, LIMIT theek | ⭐–⭐⭐ |
 | B70 P&F structure · B71 DD 5% had | "📊 P&F ($2 / REV 3): X column 7 box, double-top breakout $X" → SELL LIMIT par chetavni, LIMIT sirf 3-box palat ke baad; paper record ka SR → "📉 DD 12 din / 3.1R, 5% had 18 din / 4R" — had paar = lot ½ | ⭐–⭐⭐ |
+| B72 Measured move · B73 Vol target | "📏 leg 1 $28, correction 45% → leg 2 ka aam target $X (60%) — target se pehle ulta LIMIT mat lo, paar ho to skip"; "📐 aaj σ median ka 1.8× → sujhaya lot ½" | ⭐–⭐⭐ |
 
 **Test kaise:** Signal AI ka paper record (AI sahmat + Smart Order) — har idea ka filter purane signals par lagao → galat gaye % , avg loss / avg profit, net: filter ke saath vs bina. Walk-forward: pehle aadhe record par niyam, baaki aadhe par jaanch.
 
@@ -119,6 +120,8 @@
 | B69 Permutation entropy (m 4, M5 / M15): PE < P10 + drift basket ke khilaaf → us side L5+ band + START mana | ⭐ | baaki — pehle PE bucket vs agle 4 ghante ki ≥ L8 chaal + shuffle + ER / CHOP correlation |
 | B70 Point & Figure structure (box $2 / 0.5 ATR(H1), REV 3): basket ke khilaaf double-top / bottom breakout + column ≥ L8 doori → us side naye level + deep bounce ruko; START sirf chhote column me | ⭐ | baaki — pehle breakout ke baad 4 ghante ≥ $6.4 chaal % vs placebo (6 saal) |
 | B71 DD lambai / gehrai 5% had (Rej-Seager-Bouchaud: ℓ ≈ 2.14 / SR², d ≈ 1.50 / SR): live equity DD had paar → lot ½ + L5+ band (review, kill nahi) | ⭐⭐ | baaki — shart SR > 0 (v1.13 ka 6-saal SR minus); 2023 / 2025 me had kitna pehle paar hui |
+| B72 Measured move (Bulkowski): basket ke khilaaf leg 2 ka aam target (CPL + 60% × leg 1 / CPH − 43%) paar → us side naye level + deep bounce 2 ghante ruko; target L8 se door ho to START mana | ⭐ | baaki — pehle gold ka apna leg 2 ÷ leg 1 + placebo naap |
+| B73 Vol targeting = tail beema (Harvey JPM 2018 / Cederburg JFE 2020): scalar = min(1, σ_ref ÷ σ_EWMA M5), < 0.5 par START mana; fixed, koi optimize nahi | ⭐⭐ | baaki — paimana max DD / sabse buri basket / Ulcer + net |
 
 **✅ Pehla Lab test hua (4 Dec 23:30, Ankush ki ijazat se):** INVESTOR-ID repo padha gaya, gold M1 data Lab me copy (`research/gold-killer/data/`), `shield.mjs` chala. v1.13 baseline (101 din, $10k): net **$5,659**, max DD **$3,772 (34.2%)**, max level 8, Ulcer 2.58. B22a: net $5,266 / DD $3,567 → ⭐⭐⭐ nahi (net kam). B22b fail. Note: deep bounce OFF akele net $7,071 / DD $3,397 par max L19 aur WF-2 DD 33.8% (baseline 27.7%) — sirf note, saboot nahi. Report: Lab `research/gold-killer/SHIELD.md`. **Ab har 17:13 run Lab me hi data se chalega.**
 
@@ -151,6 +154,7 @@
 ## Message log
 | Date | Message |
 |---|---|
+| 11 Dec 2026 23:13 IST | Din ka saar: 11 Dec ko 8 naye idea (B66–B73), kul 81; Lab test 6 B58 BSADF explosive gate FAIL; Plan 1 me Lab-saabit ⭐⭐⭐ = 0. Is run: B72 (⭐), B73 (⭐⭐); gold–silver lead-lag + AegisGrid blogs = kaam ka nahi |
 | 11 Dec 2026 17:13 IST | Message nahi (niyam: koi idea ⭐⭐⭐ par nahi pahuncha). Lab test 6: B58 BSADF gate FAIL (6 saal −$27,155 vs −$30,876, par $0.26 par −$10,160 vs −$8,448). Naye: B70 (⭐), B71 (⭐⭐); Zone Recovery = kaam ka nahi — 23:13 din ke saar me |
 | 11 Dec 2026 11:13 IST | Message nahi (niyam: sirf 23:13 / ⭐⭐⭐ / BANA SAKTE HAIN). Naye: B68 (⭐⭐), B69 (⭐); §71 30 Jan 2026 stress-din note; Batten 2018 MA = kaam ka nahi |
 | 11 Dec 2026 05:13 IST | Message nahi (niyam: sirf 23:13 / ⭐⭐⭐ / BANA SAKTE HAIN). Naye: B66 (⭐), B67 (⭐⭐); §69 Bulkowski key reversal = kaam ka nahi |
