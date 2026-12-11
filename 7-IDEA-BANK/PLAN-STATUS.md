@@ -36,6 +36,7 @@
 | B62 Dollar saath · B63 Conformal band | "💵 dollar bhi saath (EURUSD +0.35%) — gold ki chaal macro: ulta LIMIT chhota"; "📦 agle 60 min ki 95% range ≤ $X (pichhle 252 din me 94% sahi)" → SL band ke bahar, band chauda = LIMIT mat lo | ⭐–⭐⭐ |
 | B64 Weekend gap · B65 Stop kab madad | Shukravaar shaam "⏸ weekend aa raha — 2026 me median gap $15: khula LIMIT Somvaar tak mat le jao"; Somvaar "🕳 gap = ADR ka Y% → bharne ka chance"; "🛑 gold palat-mode (ρ_4h < 0) — tight SL nuksaan: SL door + lot chhota" | ⭐–⭐⭐ |
 | B66 Floor / Ceiling · B67 CUSUM nigrani | "🏛 Regime BEAR (ceiling se 1.5σ neeche swing High) → BUY LIMIT trend ke khilaaf: lot aadha / skip"; paper record par CUSUM → "⚠ Signal AI ki galti dar badh rahi (S / had) — sirf A+ setup, lot aadha" | ⭐–⭐⭐ |
+| B68 Rollover spread · B69 Permutation entropy | "🌙 rollover khidki — spread aam ka Y×: LIMIT / SL abhi mat rakho, SL raat ke spread se 2× door"; "🔢 PE P6 — chaal me dhaancha (upar): ulta LIMIT lot ½ / skip", PE ucchi = shor, LIMIT theek | ⭐–⭐⭐ |
 
 **Test kaise:** Signal AI ka paper record (AI sahmat + Smart Order) — har idea ka filter purane signals par lagao → galat gaye % , avg loss / avg profit, net: filter ke saath vs bina. Walk-forward: pehle aadhe record par niyam, baaki aadhe par jaanch.
 
@@ -113,6 +114,8 @@
 | B65 Kaminski-Lo "ρ ≥ SR" shart: rolling 1h / 4h ρ ≤ 0 (palat-mode) → stop / cut nahi; ρ ≥ had → us side L5+ band + START mana | ⭐⭐ | baaki — pehle naap: hard stop / L8+ basket se pehle ρ vs aam din (6 saal, shuffle) |
 | B66 Floor / Ceiling regime (Bernut): H1 / H4 swing se ek-shart regime (1.5σ) — bear → BUY L5+ band + BUY START mana, bull ulta; HH-HL (B4) se kam palti | ⭐ | baaki — pehle naap: palti / saal + v1.13 ki buri basket me regime-khilaaf ka hissa vs base rate + shuffle (6 saal + 101 din) |
 | B67 CUSUM edge-ghisa monitor (Njoroge / Baron-Yashchin): "bura cycle" (L6+ ya minus) ki dar par Bernoulli CUSUM, had Lab bootstrap se (saal me ≤ 1 jhootha) → alarm par lot ½ + L5+ band | ⭐⭐ | baaki — pehle v1.13 cycle list par replay: 2023–25 bure daur se kitna pehle alarm, 2022 / 2026 me kitne jhoothe; phir variant vs random lot-½ placebo |
+| B68 Rollover spread guard: spread > ghante ke P90 × 3 wale minute me naya level / START / basket close / deep bounce band; rollover-minute equity DD alag | ⭐⭐ | baaki — pehle Dukascopy 6 saal ghante-wise spread table + v1.13 ke fill / close / hard us khidki me kitne aur unka P/L |
+| B69 Permutation entropy (m 4, M5 / M15): PE < P10 + drift basket ke khilaaf → us side L5+ band + START mana | ⭐ | baaki — pehle PE bucket vs agle 4 ghante ki ≥ L8 chaal + shuffle + ER / CHOP correlation |
 
 **✅ Pehla Lab test hua (4 Dec 23:30, Ankush ki ijazat se):** INVESTOR-ID repo padha gaya, gold M1 data Lab me copy (`research/gold-killer/data/`), `shield.mjs` chala. v1.13 baseline (101 din, $10k): net **$5,659**, max DD **$3,772 (34.2%)**, max level 8, Ulcer 2.58. B22a: net $5,266 / DD $3,567 → ⭐⭐⭐ nahi (net kam). B22b fail. Note: deep bounce OFF akele net $7,071 / DD $3,397 par max L19 aur WF-2 DD 33.8% (baseline 27.7%) — sirf note, saboot nahi. Report: Lab `research/gold-killer/SHIELD.md`. **Ab har 17:13 run Lab me hi data se chalega.**
 
@@ -143,6 +146,7 @@
 ## Message log
 | Date | Message |
 |---|---|
+| 11 Dec 2026 11:13 IST | Message nahi (niyam: sirf 23:13 / ⭐⭐⭐ / BANA SAKTE HAIN). Naye: B68 (⭐⭐), B69 (⭐); §71 30 Jan 2026 stress-din note; Batten 2018 MA = kaam ka nahi |
 | 11 Dec 2026 05:13 IST | Message nahi (niyam: sirf 23:13 / ⭐⭐⭐ / BANA SAKTE HAIN). Naye: B66 (⭐), B67 (⭐⭐); §69 Bulkowski key reversal = kaam ka nahi |
 | 10 Dec 2026 23:13 IST | Din ka saar: 10 Dec ko 8 naye idea (B58–B65), kul 73; Lab test 5 B55 swing-gated deep bounce FAIL; Plan 1 me Lab-saabit ⭐⭐⭐ = 0 |
 | 10 Dec 2026 17:13 IST | Message nahi (niyam: koi idea ⭐⭐⭐ par nahi pahuncha). Lab test 5: B55 swing-gated deep bounce FAIL (6 saal −$43,794 vs −$30,876). Naye: B62 (⭐), B63 (⭐⭐) — 23:13 din ke saar me |
