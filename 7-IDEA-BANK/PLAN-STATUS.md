@@ -135,7 +135,6 @@
 | B79 Noise Area (Zarattini 2024): START session open se 14-din samay-wise seema; seema ke bahar basket ke khilaaf → naye level + deep ruko; START me bahar = START mana | ⭐⭐ | baaki — pehle seema paar ke baad aage chaal % (6 saal) vs andar wala samay |
 | B80 Retracement quantile (Kempen-Maier-Paape: log-normal, Fib par jamaav nahi): basket ke khilaaf chaal ka correction < P50 → us side freeze; START sirf pichhli leg X ≥ P40 | ⭐⭐ | baaki — pehle gold X histogram + Fib vs padosi ratio (6 saal) |
 | B81 0.95-CDaR (Chekhlov-Uryasev-Zabarankin): Lab scorecard me max DD ke saath "sabse bure 5% DD ka ausat"; ⭐⭐⭐ tabhi jab dono kam + net kam nahi; kai EA ka capital split | ⭐ / process | baaki — `cdar95` column, pichhle 7 test dobara padho |
-
 | B82 Trend-scanning t (López de Prado, causal): M15 window 5–40, max |t| > nakli-gold P99 + L ≥ 20 basket ke khilaaf → us side naya level ruko; saare trend filter ki had isi null se | ⭐ | baaki — pehle gold vs nakli gold max |t| distribution + bucket vs agle 4h chaal |
 | B83 Unexpected volume × return (Cespa-Sarno RFS): H1 / H4 tick volume ÷ same-ghanta 21-din ausat; khilaaf chaal uv > P80 = asli → L5+ ruko, uv < P30 = khokhli → normal | ⭐⭐ | baaki — Lab CSV me volume column check; D1 return × uv vs agle din (gold par palat?) + shuffle |
 
