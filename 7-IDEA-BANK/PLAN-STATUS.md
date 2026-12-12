@@ -43,6 +43,7 @@
 | B75 Run ki umar · B76 Pivot uchhal | "🔁 run: upar 9 step ($7.2), gold ka r(9) = Y% (jawaan) → SELL LIMIT abhi mat"; "📍 S1 $X — support par buy ka FX saboot nahi (jeet < 50%)" → pivot-only LIMIT par confidence kam | ⭐ |
 | B77 DevStop · B78 KPO · B79 Noise Area | "📏 DevStop M15: Dev2 $X" → SL Dev2 ke paar, LIMIT tabhi jab chaal Dev1 ke andar; "🌡 KPO +2.6 — peak-out abhi nahi, ulta LIMIT jaldi"; "🌫 Noise Area $X – $Y: andar = LIMIT theek, bahar = trend din, ulta LIMIT skip / lot ½" | ⭐–⭐⭐ |
 | B80 Retracement quantile · B81 CDaR | "📐 correction 47% (gold P35) — Fib 50% par LIMIT ka saboot nahi: LIMIT P60 ($X), SL P90 ke paar"; paper record ka "📉 sabse bure 5% DD ka ausat 3.4R" → sujhaya risk % = had ÷ CDaR | ⭐–⭐⭐ |
+| B82 Trend-scan t · B83 Unexpected volume | "📈 trend-scan M15: 26 bar, t 31 (gold-null P99 28) → asli trend, ulta LIMIT skip" (kitaabi t = 2 kabhi nahi; C3 Trend Score ki had yahin se); "🔊 kal ki girawat 0.6× volume (khokhli) → BUY LIMIT theek / 1.7× → skip ya lot ½" | ⭐–⭐⭐ |
 
 **Test kaise:** Signal AI ka paper record (AI sahmat + Smart Order) — har idea ka filter purane signals par lagao → galat gaye % , avg loss / avg profit, net: filter ke saath vs bina. Walk-forward: pehle aadhe record par niyam, baaki aadhe par jaanch.
 
@@ -135,6 +136,9 @@
 | B80 Retracement quantile (Kempen-Maier-Paape: log-normal, Fib par jamaav nahi): basket ke khilaaf chaal ka correction < P50 → us side freeze; START sirf pichhli leg X ≥ P40 | ⭐⭐ | baaki — pehle gold X histogram + Fib vs padosi ratio (6 saal) |
 | B81 0.95-CDaR (Chekhlov-Uryasev-Zabarankin): Lab scorecard me max DD ke saath "sabse bure 5% DD ka ausat"; ⭐⭐⭐ tabhi jab dono kam + net kam nahi; kai EA ka capital split | ⭐ / process | baaki — `cdar95` column, pichhle 7 test dobara padho |
 
+| B82 Trend-scanning t (López de Prado, causal): M15 window 5–40, max |t| > nakli-gold P99 + L ≥ 20 basket ke khilaaf → us side naya level ruko; saare trend filter ki had isi null se | ⭐ | baaki — pehle gold vs nakli gold max |t| distribution + bucket vs agle 4h chaal |
+| B83 Unexpected volume × return (Cespa-Sarno RFS): H1 / H4 tick volume ÷ same-ghanta 21-din ausat; khilaaf chaal uv > P80 = asli → L5+ ruko, uv < P30 = khokhli → normal | ⭐⭐ | baaki — Lab CSV me volume column check; D1 return × uv vs agle din (gold par palat?) + shuffle |
+
 **✅ Pehla Lab test hua (4 Dec 23:30, Ankush ki ijazat se):** INVESTOR-ID repo padha gaya, gold M1 data Lab me copy (`research/gold-killer/data/`), `shield.mjs` chala. v1.13 baseline (101 din, $10k): net **$5,659**, max DD **$3,772 (34.2%)**, max level 8, Ulcer 2.58. B22a: net $5,266 / DD $3,567 → ⭐⭐⭐ nahi (net kam). B22b fail. Note: deep bounce OFF akele net $7,071 / DD $3,397 par max L19 aur WF-2 DD 33.8% (baseline 27.7%) — sirf note, saboot nahi. Report: Lab `research/gold-killer/SHIELD.md`. **Ab har 17:13 run Lab me hi data se chalega.**
 
 **~~Rukawat (4 Dec 17:13)~~ (hal ho gayi):** Lab repo mil gaya aur test script bhi ban gaya (`research/gold-killer/shield.mjs`: v1.13 baseline vs B22a / B22b, B24 MAE table, B26 Ulcer / Martin, walk-forward 60 / 40). **Par M1 data file (`XAUUSDm_M1.csv.gz`, Exness 101 din) Lab repo me nahi hai** — wo INVESTOR-ID repo me hai, jo is task ko nahi milta. Ilaaj (koi ek): (1) file Lab repo me `research/gold-killer/data/XAUUSDm_M1.csv.gz` par daal do, ya (2) scheduled task me INVESTOR-ID repo bhi jodo. Agle 17:13 run me file mili to turant chalega.
@@ -168,6 +172,7 @@
 ## Message log
 | Date | Message |
 |---|---|
+| 13 Dec 2026 05:13 IST | Message nahi (niyam: sirf 23:13 / ⭐⭐⭐ / BANA SAKTE HAIN). Naye: B82 trend-scanning t (⭐ — nakli-gold se had), B83 unexpected volume × return (⭐⭐); Ichimoku = kaam ka nahi (FX me profitable setting nahi) |
 | 12 Dec 2026 23:13 IST | Din ka saar: 12 Dec ko 8 naye idea (B74–B81), kul 86 (A1–A5 + B1–B81); Lab test 7 B50 jump freeze FAIL; Plan 1 me Lab-saabit ⭐⭐⭐ = 0. Is run: B80 retracement quantile (⭐⭐), B81 CDaR (⭐ / process); harmonic pattern + BOCPD order-flow = kaam ka nahi |
 | 12 Dec 2026 17:13 IST | Message nahi (niyam: koi idea ⭐⭐⭐ par nahi pahuncha). Lab test 7: B50 jump freeze FAIL (6 saal −$30,690 vs −$30,876, $0.26 par −$13,756 vs −$8,448). Naye: B77 Kase DevStop (⭐), B78 Kase KPO (⭐), B79 Noise Area (⭐⭐) — 23:13 din ke saar me |
 | 12 Dec 2026 11:13 IST | Message nahi (niyam: sirf 23:13 / ⭐⭐⭐ / BANA SAKTE HAIN). Naye: B75 run-length trend ki umar, B76 pivot uchhal (dono ⭐); MQL5 grid blogs + push-response paper = kaam ka nahi |
