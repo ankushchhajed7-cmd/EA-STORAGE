@@ -42,6 +42,7 @@
 | B74 Darvas box | "📦 Darvas H1: chhat $X / farsh $Y — gold dabbe ke andar → ulta LIMIT theek; chhat ke upar close ho gaya → SELL LIMIT skip / lot aadha" | ⭐ |
 | B75 Run ki umar · B76 Pivot uchhal | "🔁 run: upar 9 step ($7.2), gold ka r(9) = Y% (jawaan) → SELL LIMIT abhi mat"; "📍 S1 $X — support par buy ka FX saboot nahi (jeet < 50%)" → pivot-only LIMIT par confidence kam | ⭐ |
 | B77 DevStop · B78 KPO · B79 Noise Area | "📏 DevStop M15: Dev2 $X" → SL Dev2 ke paar, LIMIT tabhi jab chaal Dev1 ke andar; "🌡 KPO +2.6 — peak-out abhi nahi, ulta LIMIT jaldi"; "🌫 Noise Area $X – $Y: andar = LIMIT theek, bahar = trend din, ulta LIMIT skip / lot ½" | ⭐–⭐⭐ |
+| B80 Retracement quantile · B81 CDaR | "📐 correction 47% (gold P35) — Fib 50% par LIMIT ka saboot nahi: LIMIT P60 ($X), SL P90 ke paar"; paper record ka "📉 sabse bure 5% DD ka ausat 3.4R" → sujhaya risk % = had ÷ CDaR | ⭐–⭐⭐ |
 
 **Test kaise:** Signal AI ka paper record (AI sahmat + Smart Order) — har idea ka filter purane signals par lagao → galat gaye % , avg loss / avg profit, net: filter ke saath vs bina. Walk-forward: pehle aadhe record par niyam, baaki aadhe par jaanch.
 
@@ -131,6 +132,8 @@
 | B77 Kase DevStop band (M15 TR2 mean + 1 / 2.2 / 3.6 SD): basket ke khilaaf chaal (basket ke extreme se) Dev3 paar → us side naye level + deep bounce ruko jab tak Dev1 ke andar | ⭐ | baaki — pehle Dev3 paar ke baad 4h aage chaal % vs placebo (3.6 × ATR) |
 | B78 Kase Peak Oscillator (M15, n 8–65): basket ke khilaaf KPO > 2 aur peak-out nahi → deep bounce ruko; START sirf abs(KPO) < 1 | ⭐ | baaki — pehle KPO bucket vs agle 4h ≥ $6.4 chaal + shuffle (B55 deep-bounce sabak) |
 | B79 Noise Area (Zarattini 2024): START session open se 14-din samay-wise seema; seema ke bahar basket ke khilaaf → naye level + deep ruko; START me bahar = START mana | ⭐⭐ | baaki — pehle seema paar ke baad aage chaal % (6 saal) vs andar wala samay |
+| B80 Retracement quantile (Kempen-Maier-Paape: log-normal, Fib par jamaav nahi): basket ke khilaaf chaal ka correction < P50 → us side freeze; START sirf pichhli leg X ≥ P40 | ⭐⭐ | baaki — pehle gold X histogram + Fib vs padosi ratio (6 saal) |
+| B81 0.95-CDaR (Chekhlov-Uryasev-Zabarankin): Lab scorecard me max DD ke saath "sabse bure 5% DD ka ausat"; ⭐⭐⭐ tabhi jab dono kam + net kam nahi; kai EA ka capital split | ⭐ / process | baaki — `cdar95` column, pichhle 7 test dobara padho |
 
 **✅ Pehla Lab test hua (4 Dec 23:30, Ankush ki ijazat se):** INVESTOR-ID repo padha gaya, gold M1 data Lab me copy (`research/gold-killer/data/`), `shield.mjs` chala. v1.13 baseline (101 din, $10k): net **$5,659**, max DD **$3,772 (34.2%)**, max level 8, Ulcer 2.58. B22a: net $5,266 / DD $3,567 → ⭐⭐⭐ nahi (net kam). B22b fail. Note: deep bounce OFF akele net $7,071 / DD $3,397 par max L19 aur WF-2 DD 33.8% (baseline 27.7%) — sirf note, saboot nahi. Report: Lab `research/gold-killer/SHIELD.md`. **Ab har 17:13 run Lab me hi data se chalega.**
 
@@ -165,6 +168,7 @@
 ## Message log
 | Date | Message |
 |---|---|
+| 12 Dec 2026 23:13 IST | Din ka saar: 12 Dec ko 8 naye idea (B74–B81), kul 86 (A1–A5 + B1–B81); Lab test 7 B50 jump freeze FAIL; Plan 1 me Lab-saabit ⭐⭐⭐ = 0. Is run: B80 retracement quantile (⭐⭐), B81 CDaR (⭐ / process); harmonic pattern + BOCPD order-flow = kaam ka nahi |
 | 12 Dec 2026 17:13 IST | Message nahi (niyam: koi idea ⭐⭐⭐ par nahi pahuncha). Lab test 7: B50 jump freeze FAIL (6 saal −$30,690 vs −$30,876, $0.26 par −$13,756 vs −$8,448). Naye: B77 Kase DevStop (⭐), B78 Kase KPO (⭐), B79 Noise Area (⭐⭐) — 23:13 din ke saar me |
 | 12 Dec 2026 11:13 IST | Message nahi (niyam: sirf 23:13 / ⭐⭐⭐ / BANA SAKTE HAIN). Naye: B75 run-length trend ki umar, B76 pivot uchhal (dono ⭐); MQL5 grid blogs + push-response paper = kaam ka nahi |
 | 12 Dec 2026 05:13 IST | Message nahi (niyam: sirf 23:13 / ⭐⭐⭐ / BANA SAKTE HAIN). Naya: B74 Darvas box (⭐); B44 me Amaral no-churn band, B43 me Maier-Paape current-DD fraction; gold MF-DFA / Hurst = kaam ka nahi |
