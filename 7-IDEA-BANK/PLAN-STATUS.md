@@ -41,6 +41,7 @@
 | B72 Measured move · B73 Vol target | "📏 leg 1 $28, correction 45% → leg 2 ka aam target $X (60%) — target se pehle ulta LIMIT mat lo, paar ho to skip"; "📐 aaj σ median ka 1.8× → sujhaya lot ½" | ⭐–⭐⭐ |
 | B74 Darvas box | "📦 Darvas H1: chhat $X / farsh $Y — gold dabbe ke andar → ulta LIMIT theek; chhat ke upar close ho gaya → SELL LIMIT skip / lot aadha" | ⭐ |
 | B75 Run ki umar · B76 Pivot uchhal | "🔁 run: upar 9 step ($7.2), gold ka r(9) = Y% (jawaan) → SELL LIMIT abhi mat"; "📍 S1 $X — support par buy ka FX saboot nahi (jeet < 50%)" → pivot-only LIMIT par confidence kam | ⭐ |
+| B77 DevStop · B78 KPO · B79 Noise Area | "📏 DevStop M15: Dev2 $X" → SL Dev2 ke paar, LIMIT tabhi jab chaal Dev1 ke andar; "🌡 KPO +2.6 — peak-out abhi nahi, ulta LIMIT jaldi"; "🌫 Noise Area $X – $Y: andar = LIMIT theek, bahar = trend din, ulta LIMIT skip / lot ½" | ⭐–⭐⭐ |
 
 **Test kaise:** Signal AI ka paper record (AI sahmat + Smart Order) — har idea ka filter purane signals par lagao → galat gaye % , avg loss / avg profit, net: filter ke saath vs bina. Walk-forward: pehle aadhe record par niyam, baaki aadhe par jaanch.
 
@@ -100,7 +101,7 @@
 | B47 Ghante-wise volatility (diurnal f_h, 15-min slot): gap × clamp(f_h, 0.7, 1.5); ATR / YZ / CHOP filter pehle deseasonalize; B30 khidki −10 / +5 min | ⭐⭐ | baaki — sirf timestamp + range, aasaan |
 | B48 Toota W / M (busted, Bulkowski): basket ke khilaaf pakka W / M toote → us side 2 ghante freeze + START mana | ⭐ | baaki — pehle cross study + placebo |
 | B49 Tez trend beema (1M / 3M momentum, Harvey 2019): GK ke saath chhota alag trend leg | ⭐⭐ | baaki — Dukascopy 6 saal par (D1 se aasaan) |
-| B50 Lee-Mykland jump flag (M15, K ≈ 150, deseasonalized): basket ke khilaaf jump → us side 3 ghante freeze + START mana (doosra jump → 6 ghante) | ⭐⭐ | baaki — pehle jump ke baad 3 / 6 ghante range vs placebo (clustering hai?) |
+| B50 Lee-Mykland jump flag (M15, K ≈ 150, deseasonalized): basket ke khilaaf jump → us side 3 ghante freeze + START mana (doosra jump → 6 ghante) | ⭐⭐ | **Tested (Lab v0.9.30): FAIL** — vol jhund ✔ (3h range ~1.4–1.7×) par disha ✘ (aage 42–51%); 6 saal −$30,690 vs −$30,876, $0.26 par −$13,756 vs −$8,448; 101 din $5,567 vs $5,659 (DD same) |
 | B51 PBO / CSCV (S = 16, din-wise P/L, Dukascopy 6 saal): har idea ke variant chunne ka overfit naap | process | `shield.mjs --pbo` jodna — maujooda variant par pehle |
 | B52 52-hafte High nearness (PTH = close ÷ 252-din high ≥ 0.97 → SELL START mana + L5+ freeze; PTL ≤ 1.03 → BUY ulta) | ⭐⭐ | baaki — Dukascopy 6 saal, har saal alag (2023–25 khaas); sirf D1 |
 | B53 Soft martingale: lot seedhi 1.3× ki jagah linear (L16 51× → 7.7×, kul L16 218× → 69×) / L7+ linear; scorecard me equity DD ÷ balance DD | ⭐⭐ | **Tested (Lab v0.9.21): FAIL** — Exness 101 din pass (net $5,720 vs $5,659, DD $3,516 vs $3,772, WF pass) par 6 saal kul −$34,439 vs −$30,876 ($0.26: −$19,530 vs −$8,448); L7+ linear = same |
@@ -127,6 +128,9 @@
 | B74 Darvas box gate (Bulkowski): H1 dabba (3 lower high = chhat, 3 higher low = farsh); basket ke khilaaf close bahar → us side naye level + deep bounce ruko; dabbe ke bahar naye high / low par START mana | ⭐ | baaki — pehle 6 saal H1 base rate vs placebo (B70 / B66 ke saath "structure gate" parivaar) |
 | B75 Run-length trend ki umar (Sieczka-Hołyst): GK gap ($0.80) step par basket ke khilaaf chalu run ki lambai k; gold ka r(k) jawaan zone me → us side naya level + deep bounce ruko | ⭐ | baaki — pehle 6 saal run histogram + r(k) vs shuffle placebo |
 | B76 Pivot S1 / R1 paar (Frykmer-Johnsson): basket ke khilaaf M5 close paar → 1–2 ghante freeze | ⭐ | baaki — priority neeche (B38 gol number freeze FAIL); "level paar" family ke saath ek naap |
+| B77 Kase DevStop band (M15 TR2 mean + 1 / 2.2 / 3.6 SD): basket ke khilaaf chaal (basket ke extreme se) Dev3 paar → us side naye level + deep bounce ruko jab tak Dev1 ke andar | ⭐ | baaki — pehle Dev3 paar ke baad 4h aage chaal % vs placebo (3.6 × ATR) |
+| B78 Kase Peak Oscillator (M15, n 8–65): basket ke khilaaf KPO > 2 aur peak-out nahi → deep bounce ruko; START sirf abs(KPO) < 1 | ⭐ | baaki — pehle KPO bucket vs agle 4h ≥ $6.4 chaal + shuffle (B55 deep-bounce sabak) |
+| B79 Noise Area (Zarattini 2024): START session open se 14-din samay-wise seema; seema ke bahar basket ke khilaaf → naye level + deep ruko; START me bahar = START mana | ⭐⭐ | baaki — pehle seema paar ke baad aage chaal % (6 saal) vs andar wala samay |
 
 **✅ Pehla Lab test hua (4 Dec 23:30, Ankush ki ijazat se):** INVESTOR-ID repo padha gaya, gold M1 data Lab me copy (`research/gold-killer/data/`), `shield.mjs` chala. v1.13 baseline (101 din, $10k): net **$5,659**, max DD **$3,772 (34.2%)**, max level 8, Ulcer 2.58. B22a: net $5,266 / DD $3,567 → ⭐⭐⭐ nahi (net kam). B22b fail. Note: deep bounce OFF akele net $7,071 / DD $3,397 par max L19 aur WF-2 DD 33.8% (baseline 27.7%) — sirf note, saboot nahi. Report: Lab `research/gold-killer/SHIELD.md`. **Ab har 17:13 run Lab me hi data se chalega.**
 
@@ -150,15 +154,18 @@
 
 **🧪 Lab test 6 (11 Dec 17:13, Lab v0.9.25, PR #50): B58 BSADF explosive gate FAIL.** Niyam (test se pehle): ln D1 close, rolling 120 din, cv95 (MC) 0.646, zone = 2 din lagaatar → zone me trend ki ulti side nayi basket nahi. Exness 101 din: v1.13 $5,659 / DD $3,772 → B58a $5,653 / $3,772 (sirf 3 zone din). **6 saal Dukascopy:** kul −$30,876 → **−$27,155** (2024 −$7,080 → −$3,228; placebo −$31,783 = zone me asli jaankari) **par** $0.26 spread par −$8,448 → **−$10,160** (2026 blown +1) → README shart nahi. B58b (dono side band): $0.26 par −$8,423 (barabar) par blown 1 → 2, 101 din net −3.6%. **Seekh:** v1.13 ke 16 hard / blown me sirf 2 zone din me; 2025 ke 9 hard me 5 BUY (Apr / May / Oct / Nov ki tez girawat, kai 200–600 min me hard) → khatra **ghanton ki tez chaal**, D1 bubble nahi.
 
-**Lab-saabit ⭐⭐⭐ (Plan 1): 0** — tested: B22a (net kam), B22b (fail), B37 (fail), B38 (fail), B53 (101 din pass, 6 saal fail), B55 (fail), B58 (fail).
+**🧪 Lab test 7 (12 Dec 17:13, Lab v0.9.30, PR #52): B50 Lee-Mykland jump freeze FAIL.** Niyam (test se pehle): M15, deseasonalize 20 din, bipower K 150, |L| > 5.14 → khilaaf side 180 min freeze (doosra jump 360). Exness 101 din (31 jump): $5,567 vs $5,659, DD same $3,772. **6 saal (1,591 jump):** apna spread −$30,690 vs −$30,876 (2025 −$16,141 vs −$22,331, par 2021 −$8,474 vs −$3,985 + blown 1); **$0.26: −$13,756 vs −$8,448**; placebo ($0.26) −$10,248. Naap: jump ke baad volatility badhti (3h range median ~1.4–1.7×) par disha nahi (aage 42–51%) → khilaaf side rokna = recovery chhodna. Data: Exness md5 same (10 Aug → 19 Nov 2026, naya nahi).
 
-**Agla kadam:** har 17:13 ek untested idea, Exness 101 din + **6 saal Dukascopy** (dono spread) dono par. Test 6 ke baad: D1 gate (B58) hard stop ko nahi pakadta → ab **ghante-scale gate**: B50 jump flag (agla 17:13 sujhaav — basket ke khilaaf jump par us side 3 ghante freeze), B63 conformal START gate, B47 / B60; aur deep bounce lot chhota (0.10 / 0.15) ko pehle se tay variant bana ke (101 din + 6 saal + WF).
+**Lab-saabit ⭐⭐⭐ (Plan 1): 0** — tested: B22a (net kam), B22b (fail), B37 (fail), B38 (fail), B53 (101 din pass, 6 saal fail), B55 (fail), B58 (fail), B50 (fail).
+
+**Agla kadam:** har 17:13 ek untested idea, Exness 101 din + **6 saal Dukascopy** (dono spread) dono par. Test 7 sabak: "khilaaf side freeze" wale gate (B38, B55, B58, B50) baar-baar fail — GK ka loss jhatke ki **gehraai × lot** se, disha se nahi → ab **size / volatility** wale idea: B73 vol target (agla 17:13 sujhaav — lot × min(1, σ_ref ÷ σ_EWMA), fixed, koi optimize nahi), B47 ghante-wise gap, deep bounce lot chhota (0.10 / 0.15) pehle se tay; B63 conformal START gate baad me.
 
 **"BANA SAKTE HAIN" message:** jab 3+ idea ⭐⭐⭐ ho aur DD kam + profit kam na ho (README ke niyam).
 
 ## Message log
 | Date | Message |
 |---|---|
+| 12 Dec 2026 17:13 IST | Message nahi (niyam: koi idea ⭐⭐⭐ par nahi pahuncha). Lab test 7: B50 jump freeze FAIL (6 saal −$30,690 vs −$30,876, $0.26 par −$13,756 vs −$8,448). Naye: B77 Kase DevStop (⭐), B78 Kase KPO (⭐), B79 Noise Area (⭐⭐) — 23:13 din ke saar me |
 | 12 Dec 2026 11:13 IST | Message nahi (niyam: sirf 23:13 / ⭐⭐⭐ / BANA SAKTE HAIN). Naye: B75 run-length trend ki umar, B76 pivot uchhal (dono ⭐); MQL5 grid blogs + push-response paper = kaam ka nahi |
 | 12 Dec 2026 05:13 IST | Message nahi (niyam: sirf 23:13 / ⭐⭐⭐ / BANA SAKTE HAIN). Naya: B74 Darvas box (⭐); B44 me Amaral no-churn band, B43 me Maier-Paape current-DD fraction; gold MF-DFA / Hurst = kaam ka nahi |
 | 11 Dec 2026 23:13 IST | Din ka saar: 11 Dec ko 8 naye idea (B66–B73), kul 81; Lab test 6 B58 BSADF explosive gate FAIL; Plan 1 me Lab-saabit ⭐⭐⭐ = 0. Is run: B72 (⭐), B73 (⭐⭐); gold–silver lead-lag + AegisGrid blogs = kaam ka nahi |
