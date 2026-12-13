@@ -46,6 +46,7 @@
 | B82 Trend-scan t · B83 Unexpected volume | "📈 trend-scan M15: 26 bar, t 31 (gold-null P99 28) → asli trend, ulta LIMIT skip" (kitaabi t = 2 kabhi nahi; C3 Trend Score ki had yahin se); "🔊 kal ki girawat 0.6× volume (khokhli) → BUY LIMIT theek / 1.7× → skip ya lot ½" | ⭐–⭐⭐ |
 | B84 Tick depth · B85 Breakout 2018 ke baad | Koi niyam MT5 tester me jaancha to report me "real-tick %" (bina iske kaccha); "📦 Donchian 32h breakout — gold par 2018 ke baad breakout ke peeche chaal ka saboot nahi (cost ke baad ≈ 0)" → breakout par market entry ko confidence bonus nahi | ⭐⭐ |
 | B86 GVZ · B87 Options expiry | "🌡 GVZ 24 (1-saal P96) — bada jhatka aapekshit: SL door + lot ½"; "📅 aaj gold options expiry — strike $X ke paas pin ho sakta: LIMIT strike ke aas-paas; raat ka jhatka dopahar tak wapas" | ⭐ |
+| B88 Session bahaav · B89 Calendar ghisna | "🕐 Asia session — gold ka 6-saal bahaav upar (t X): SELL LIMIT ka SL door / lot ½, BUY LIMIT theek" (paper record me session + bahaav ke saath / khilaaf); koi "September me gold upar" jaisi line nahi — seasonal tag sirf jab record ke dono aadhe me same | ⭐ |
 
 **Test kaise:** Signal AI ka paper record (AI sahmat + Smart Order) — har idea ka filter purane signals par lagao → galat gaye % , avg loss / avg profit, net: filter ke saath vs bina. Walk-forward: pehle aadhe record par niyam, baaki aadhe par jaanch.
 
@@ -143,6 +144,8 @@
 | B85 Gold breakout edge 2018 ke baad gaya (Nakayama MQL5 776265: M15 32–960 bar har window Feb 2018 ke baad minus; ginti EA se mili to +0.415 → +0.007R): breakout-freeze gate ki priority neeche; Lab simulator ↔ MQL5 v1.13 parity checklist | ⭐⭐ | baaki — breakout ke baad aage chalne ka base rate vs placebo + SHIELD.md parity section |
 | B86 GVZ implied vol (Luo-Qin-Ye FRL 2016 / Wei FRL 2020): GVZ_kal ÷ 252-din median > P95 → us din sirf START mana (lot nahi chhedna) | ⭐ | baaki — pehle GVZ data (FRED GVZCLS) Lab me + top-5% din par v1.13 hard / net vs B73b σ |
 | B87 Options expiry din (Golez-Jackwerth JFE 2012 pinning; Baltussen et al. charm drift): gold OG expiry din range / pin hai to START normal, raat ka jhatka hai to expiry se pehle ki raat START mana | ⭐ | baaki — pehle expiry din + pichhli raat ka range / strike doori / palat % vs same-weekday placebo (6 saal) |
+| B88 Session bahaav (Donati-Jung CBS 2019: purab ke ghante +18.6% / baaki −10.0% saalana; Blose et al. JEF 2018 raat plus / din minus): session drift 6 saal me ≥ 5/6 same sign + |t| ≥ 2 ho to bahaav ke khilaaf basket ke L5+ us session me freeze | ⭐ | baaki — pehle session drift / t / saal-wise sign table + shuffle placebo (sasta, sirf M1) |
+| B89 Calendar effect ghisna (Baur autumn Sep t 2.64 → 2010 ke baad t −1.94, Chow p 0.027): har samay / calendar gate (B45 / B47 / B61 / B64 / B87 / B88) se pehle do-aadhe + saal-wise ≥ 5/6 + Exness 2026 jaanch; mahine ka gate kabhi nahi | ⭐ / process | Lab process me — agle calendar test se |
 
 **✅ Pehla Lab test hua (4 Dec 23:30, Ankush ki ijazat se):** INVESTOR-ID repo padha gaya, gold M1 data Lab me copy (`research/gold-killer/data/`), `shield.mjs` chala. v1.13 baseline (101 din, $10k): net **$5,659**, max DD **$3,772 (34.2%)**, max level 8, Ulcer 2.58. B22a: net $5,266 / DD $3,567 → ⭐⭐⭐ nahi (net kam). B22b fail. Note: deep bounce OFF akele net $7,071 / DD $3,397 par max L19 aur WF-2 DD 33.8% (baseline 27.7%) — sirf note, saboot nahi. Report: Lab `research/gold-killer/SHIELD.md`. **Ab har 17:13 run Lab me hi data se chalega.**
 
@@ -179,6 +182,7 @@
 ## Message log
 | Date | Message |
 |---|---|
+| 13 Dec 2026 23:13 IST | Din + hafte ka saar bheja (Raviwaar). Aaj 8 naye idea (B82–B89), kul 94 (A1–A5 + B1–B89). Hafta (9–13 Dec; 7–8 Dec ke run nahi chale): 40 naye idea (B50–B89), 5 Lab test (B53, B55, B58, B50, B73) sab FAIL; Plan 1 me Lab-saabit ⭐⭐⭐ = 0. Is run: B88 session bahaav (⭐), B89 calendar ghisna (⭐ / process); Corwin-Schultz spread andaaza + weekday effect = kaam ka nahi |
 | 13 Dec 2026 17:13 IST | Message nahi (niyam: sirf 23:13 / ⭐⭐⭐ / BANA SAKTE HAIN). Naye: B86 GVZ implied vol (⭐), B87 options expiry din (⭐). Lab test 8: B73 vol targeting FAIL (log σ: 101 din DD −35% par net −29%; 6 saal −$34,943 vs −$30,876). Plan 1 ⭐⭐⭐: 0. |
 | 13 Dec 2026 11:13 IST | Message nahi (niyam: sirf 23:13 / ⭐⭐⭐ / BANA SAKTE HAIN). Naye: B84 MT5 tick depth + spread stress (⭐⭐ / process), B85 gold breakout edge 2018 ke baad gaya + Lab simulator parity (⭐⭐); kaam ka nahi: information-driven bars, Heikin-Ashi, piercing / dark cloud, Forecast-to-Fill, LSTM 172% |
 | 13 Dec 2026 05:13 IST | Message nahi (niyam: sirf 23:13 / ⭐⭐⭐ / BANA SAKTE HAIN). Naye: B82 trend-scanning t (⭐ — nakli-gold se had), B83 unexpected volume × return (⭐⭐); Ichimoku = kaam ka nahi (FX me profitable setting nahi) |
