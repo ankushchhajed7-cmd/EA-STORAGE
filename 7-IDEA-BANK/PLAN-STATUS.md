@@ -44,6 +44,7 @@
 | B77 DevStop · B78 KPO · B79 Noise Area | "📏 DevStop M15: Dev2 $X" → SL Dev2 ke paar, LIMIT tabhi jab chaal Dev1 ke andar; "🌡 KPO +2.6 — peak-out abhi nahi, ulta LIMIT jaldi"; "🌫 Noise Area $X – $Y: andar = LIMIT theek, bahar = trend din, ulta LIMIT skip / lot ½" | ⭐–⭐⭐ |
 | B80 Retracement quantile · B81 CDaR | "📐 correction 47% (gold P35) — Fib 50% par LIMIT ka saboot nahi: LIMIT P60 ($X), SL P90 ke paar"; paper record ka "📉 sabse bure 5% DD ka ausat 3.4R" → sujhaya risk % = had ÷ CDaR | ⭐–⭐⭐ |
 | B82 Trend-scan t · B83 Unexpected volume | "📈 trend-scan M15: 26 bar, t 31 (gold-null P99 28) → asli trend, ulta LIMIT skip" (kitaabi t = 2 kabhi nahi; C3 Trend Score ki had yahin se); "🔊 kal ki girawat 0.6× volume (khokhli) → BUY LIMIT theek / 1.7× → skip ya lot ½" | ⭐–⭐⭐ |
+| B84 Tick depth · B85 Breakout 2018 ke baad | Koi niyam MT5 tester me jaancha to report me "real-tick %" (bina iske kaccha); "📦 Donchian 32h breakout — gold par 2018 ke baad breakout ke peeche chaal ka saboot nahi (cost ke baad ≈ 0)" → breakout par market entry ko confidence bonus nahi | ⭐⭐ |
 
 **Test kaise:** Signal AI ka paper record (AI sahmat + Smart Order) — har idea ka filter purane signals par lagao → galat gaye % , avg loss / avg profit, net: filter ke saath vs bina. Walk-forward: pehle aadhe record par niyam, baaki aadhe par jaanch.
 
@@ -137,6 +138,8 @@
 | B81 0.95-CDaR (Chekhlov-Uryasev-Zabarankin): Lab scorecard me max DD ke saath "sabse bure 5% DD ka ausat"; ⭐⭐⭐ tabhi jab dono kam + net kam nahi; kai EA ka capital split | ⭐ / process | baaki — `cdar95` column, pichhle 7 test dobara padho |
 | B82 Trend-scanning t (López de Prado, causal): M15 window 5–40, max |t| > nakli-gold P99 + L ≥ 20 basket ke khilaaf → us side naya level ruko; saare trend filter ki had isi null se | ⭐ | baaki — pehle gold vs nakli gold max |t| distribution + bucket vs agle 4h chaal |
 | B83 Unexpected volume × return (Cespa-Sarno RFS): H1 / H4 tick volume ÷ same-ghanta 21-din ausat; khilaaf chaal uv > P80 = asli → L5+ ruko, uv < P30 = khokhli → normal | ⭐⭐ | baaki — Lab CSV me volume column check; D1 return × uv vs agle din (gold par palat?) + shuffle |
+| B84 Tick depth + spread stress (Ayaz MQL5 24562: gold History Quality 100% par ~72.7% minute generated, real tick me 99.53% bar me minute ke andar spread badla): v1.14 MT5 test se pehle no-trade journal ≥ 95% real; Lab me fill par spread ×1.5 + rollover ×10 | ⭐⭐ / process | baaki — `--spread-stress` flag, 101 din + 6 saal |
+| B85 Gold breakout edge 2018 ke baad gaya (Nakayama MQL5 776265: M15 32–960 bar har window Feb 2018 ke baad minus; ginti EA se mili to +0.415 → +0.007R): breakout-freeze gate ki priority neeche; Lab simulator ↔ MQL5 v1.13 parity checklist | ⭐⭐ | baaki — breakout ke baad aage chalne ka base rate vs placebo + SHIELD.md parity section |
 
 **✅ Pehla Lab test hua (4 Dec 23:30, Ankush ki ijazat se):** INVESTOR-ID repo padha gaya, gold M1 data Lab me copy (`research/gold-killer/data/`), `shield.mjs` chala. v1.13 baseline (101 din, $10k): net **$5,659**, max DD **$3,772 (34.2%)**, max level 8, Ulcer 2.58. B22a: net $5,266 / DD $3,567 → ⭐⭐⭐ nahi (net kam). B22b fail. Note: deep bounce OFF akele net $7,071 / DD $3,397 par max L19 aur WF-2 DD 33.8% (baseline 27.7%) — sirf note, saboot nahi. Report: Lab `research/gold-killer/SHIELD.md`. **Ab har 17:13 run Lab me hi data se chalega.**
 
@@ -171,6 +174,7 @@
 ## Message log
 | Date | Message |
 |---|---|
+| 13 Dec 2026 11:13 IST | Message nahi (niyam: sirf 23:13 / ⭐⭐⭐ / BANA SAKTE HAIN). Naye: B84 MT5 tick depth + spread stress (⭐⭐ / process), B85 gold breakout edge 2018 ke baad gaya + Lab simulator parity (⭐⭐); kaam ka nahi: information-driven bars, Heikin-Ashi, piercing / dark cloud, Forecast-to-Fill, LSTM 172% |
 | 13 Dec 2026 05:13 IST | Message nahi (niyam: sirf 23:13 / ⭐⭐⭐ / BANA SAKTE HAIN). Naye: B82 trend-scanning t (⭐ — nakli-gold se had), B83 unexpected volume × return (⭐⭐); Ichimoku = kaam ka nahi (FX me profitable setting nahi) |
 | 12 Dec 2026 23:13 IST | Din ka saar: 12 Dec ko 8 naye idea (B74–B81), kul 86 (A1–A5 + B1–B81); Lab test 7 B50 jump freeze FAIL; Plan 1 me Lab-saabit ⭐⭐⭐ = 0. Is run: B80 retracement quantile (⭐⭐), B81 CDaR (⭐ / process); harmonic pattern + BOCPD order-flow = kaam ka nahi |
 | 12 Dec 2026 17:13 IST | Message nahi (niyam: koi idea ⭐⭐⭐ par nahi pahuncha). Lab test 7: B50 jump freeze FAIL (6 saal −$30,690 vs −$30,876, $0.26 par −$13,756 vs −$8,448). Naye: B77 Kase DevStop (⭐), B78 Kase KPO (⭐), B79 Noise Area (⭐⭐) — 23:13 din ke saar me |
