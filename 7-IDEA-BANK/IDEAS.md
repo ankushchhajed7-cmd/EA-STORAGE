@@ -987,6 +987,24 @@ Pehla target: **SAMU GOLD KILLER** ko aur behtar banana (abhi sabse safal EA). U
 - Test: Signal AI paper record — tag (c) jod kar purane trades par dobara gino (agar timestamp + lot hai): nuksaan ke baad wale trade ka galat-% / avg R vs baaki; WF = pehla aadha / doosra aadha. Lab nahi (manual behaviour).
 - Score: ⭐⭐ (teen alag dataset me pakka behaviour pattern; Ankush ke record par naap nahi) · Status: test baaki — paper record me tag
 
+**B108 · Chaal ki "raftaar badhna" (acceleration / Gamma, Ardila-Forro-Sornette) — basket ke khilaaf chaal TEZ ho rahi hai ya THAK rahi hai? Daam ka doosra farak (second difference), RSI / ADX se alag**
+- Kahan se: Ardila-Alvarez, Forró & Sornette, "The Acceleration Effect and Gamma Factor in Asset Pricing" (Swiss Finance Institute RP 15-30, Aug 2015; Physica A 569, 2021, 125367); CXO Advisory saar (30 Oct 2015). Details: RESEARCH-NOTES §116.
+- Kya: acceleration = lagaatar return ka pehla farak (CXO saar: pichhle 6 mahine ka return − usse pehle ke 6 mahine). US stocks May 1963 – Dec 2013, value-weighted decile long / short, mahina-wise: acceleration ~12% vs momentum ~7% saalana gross excess (CXO); 3 me se 2 case me momentum se behtar. Profit "kuch der ke, na tikne wale" tez (upar ya neeche) daam se. Chetavni: 2015 version me Gamma factor momentum ko poora samjhaata, par 2021 (Physica A) version me standard test me ulta — Gamma momentum ko kam samjhaata. Dheemi padti chaal (deceleration) ka alag nateeja padhe text me nahi.
+- GOLD KILLER me: basket ke beech (Lab test 10 ka "agla kadam" — L5–L8 par basket ke khilaaf chaal ka naap): A = r(pichhle k ghante) − r(usse pehle k ghante), k = 2 / 4 / 8 (H1, $ me nahi — ATR / σ se normalized). (a) A basket ke khilaaf aur nakli-gold P90 se bada = chaal tez ho rahi → L5+ naya level freeze (jab tak A sign na badle); (b) A ulta (chaal thak rahi) = deep level ki ijazat (B25 TD thakaan / B78 KPO peak-out ka ganit-saathi). START gate nahi (test 10: shuruaat me nishaan nahi).
+- Signal AI me: LIMIT ke khilaaf chaal ka "🚀 chaal tez ho rahi (A +2.1σ)" / "🐢 chaal thak rahi" tag; paper record me dono group ka galat-% + avg R, 50–100 trade ke baad.
+- Dhyan: saboot US stocks MAHINE ke paimane ka hai, gold intraday ka nahi; B60 (minute me palat, ghante+ me trend) ke hisaab se k chunna; B50 / B73 sabak — volatility jhund ko disha samajhne ki galti na ho (A ko σ se normalize).
+- Test: pehle naap (sasta) — 6 saal Dukascopy v1.13 ke har basket ke L5 samay A(k) vs us basket ka anjaam (TP / hard stop), count-matched random control (B104) + saal-wise sthirta ≥ 5/6 (B89); mod mile tabhi Lab gate (Exness 101 din + 6 saal, dono spread, placebo).
+- Score: ⭐ (stock-month saboot, gold par naap nahi) · Status: test baaki — pehle L5-samay naap
+
+**B109 · "Market patla hai?" — Realized illiquidity (realized Amihud = minute ki |chaal| ka jod ÷ volume) — kam volume me bada daam badlaav = grid ke level jaldi bharte**
+- Kahan se: Lacava, Ranaldo & Santucci de Magistris, "Realized Illiquidity" (Management Science, DOI 10.1287/mnsc.2023.02505); Lacava & Santucci de Magistris, "Illiquidity at Risk" (arXiv 2609.00943, Sep 2026). Details: RESEARCH-NOTES §117.
+- Kya: RI = Σ|r_1min| ÷ din ka volume (pehle / aakhri 15 min chhod ke). 25 US stocks Jan 2012 – Jan 2024: daily Amihud se kam shor (DJI variance 0.051 vs 0.202), Kyle's lambda se corr 0.590 vs 0.305; Monte Carlo RMSE 0.029 vs 0.78. Illiquidity jhund me aati (clustering) aur girawat ke baad zyada bigadti. Abstract: RI chhoti-avadhi ka return predict karti (expected aur unexpected hisse ka asar alag sign — table ke sign verify nahi). "Illiquidity at Risk" (S&P 2005–2021): illiquidity ki poonch ke andaaze me jump zaroori, bina-jump model extreme par fail.
+- GOLD KILLER me: gold M1 se RI_h = Σ|r_1m| ÷ Σ tick volume (har ghanta), ghante-wise mausam hata ke (B47 — mausam pakka tha) aur rollover khidki hata ke (B68). RI_h ka wo hissa jo RV se nahi samjhaaya jaata (RV par regress ka residual) > P95 = "patla market" → L5+ naya level freeze + START mana. Matlab: har tick par bada daam = level ek-ek kar ke jaldi bharte, basket bina wapas aaye gehri.
+- Signal AI me: "💧 market patla (RI P96) — LIMIT jaldi bhar sakta, slippage zyada" chetavni; paper record me RI tag.
+- Dhyan: gold CFD me asli volume nahi, sirf tick volume (B83: profile mel r 0.96–0.99, level ka nahi); saboot US stocks ka; RI aksar sirf volatility ka doosra roop ho sakta (B50 sabak — isliye RV residual + placebo zaroori).
+- Test: pehle naap — 6 saal M1 par RI_h residual vs agle 4 ghante ka |chaal| aur v1.13 baskets ka L5+ anjaam (count-matched random control, saal-wise sthirta); RV se alag jaankari mile tabhi Lab gate.
+- Score: ⭐ (US stocks; gold tick volume par naap nahi) · Status: test baaki — pehle naap
+
 ## C. Ankush ke apne ideas (baaki)
 - C1 · GOLD KILLER "Strategy 2" — ~$1,000 DD ke baad recovery mode (25 Nov, final nahi).
 - C2 · RSI / ADX se alag naye indicators (2 Dec): high-low pattern, M / W → B4, B5.
