@@ -64,6 +64,7 @@
 | B117 IBS (candle kahan band) | "🕯 H4 IBS 0.93 (high par band) — SELL LIMIT ka intezaar / lot ½ jab tak IBS 0.5 ke neeche na aaye" (IBS bucket tag paper record me); confidence bonus nahi jab tak gold ka naap na ho (equity me asar 2015 ke baad ghisa, open-entry par gayab) | ⭐ |
 | B118 Stop card · B119 OU λ/σ² | "🛑 SL lage to balance ka X% — is hafte 2 baar laga" (paper record me sabse bura trade ÷ balance, jeet % ke saath hamesha); "📉 λ/σ² kam (P20) — mean reversion kamzor: LIMIT ka TP pehle aane ka model chance Y%" → lot ½ / skip | ⭐ |
 | B120 Engulfing saboot · B121 Monkey test | Engulfing / hammer par confidence bonus **band** — sirf tag "🕯 bullish engulfing H4 (LIMIT ke paas)" paper record me (DJIA / currency futures me value nahi, FX spot me ek paper haan); paper record ke har LIMIT ko same weekday + ghanta agle 1–4 hafte me khiska ke "monkey" control — Signal AI ka net / galat-% random timing ke kis percentile par | ⭐ / ⭐ process |
+| B122 Williams swing · B123 DTW analog | "🏔 H4 pichhla intermediate low $X (pakka) — BUY LIMIT iske paas ✅ / tootne par trend badla" (LIMIT kis swing ke paas — tag); "🔍 pichhle 25 milte H4 aakar: 17 me (68%) agle 3 din upar" — pehle sirf dikhana + paper record tag, confidence me tabhi jab record me faayda | ⭐ / ⭐ |
 
 **Test kaise:** Signal AI ka paper record (AI sahmat + Smart Order) — har idea ka filter purane signals par lagao → galat gaye % , avg loss / avg profit, net: filter ke saath vs bina. Walk-forward: pehle aadhe record par niyam, baaki aadhe par jaanch.
 
@@ -195,6 +196,8 @@
 | B119 OU drawdown-stop daud (λ/σ² chance-gauge + basket trailing-DD stop) | ⭐ | baaki — pehle λ/σ² decile → basket nateeja naap |
 | B120 Engulfing / candle-palat saboot (Marshall JBF 2006: DJIA 1992–2002 value nahi; Röthig-Chiarella: currency futures 1978–2013 engulfing 10-din plus share 0.43–0.55; Alanazi EJF 2020: 24 FX pair H4 OOS significant, cost bada) | ⭐ | baaki — pehle 6-saal H4 khilaaf-engulfing vs matched random bar naap |
 | B121 GK monkey test (START samay same weekday / ghanta par random khiska ke wahi grid → v1.13 START niyam ka percentile; Wetphrairot MQL5 781535, Davey) | ⭐ / process | baaki — sasta, 17:13 ummeedwar |
+| B122 Williams swing seedhi (short / intermediate / long-term high-low; basket ke khilaaf intermediate swing pakka hone tak L5+ freeze; Maroa MQL5: gold H1 2025 +$8,950, D1 2024–25 +$9,123 — summary-only, DD / control nahi) | ⭐ | baaki — pehle hard vs TP basket ke L5 par swing-pakka naap (lag ke saath) |
+| B123 DTW analog aakar (Tsinaslanidis-Guijarro 2021: NYSE 91.03% setting plus cost se pehle, fee ke baad ~49%; milte aakar ka khilaaf-% → L5+ gate) | ⭐ | baaki — pehle milte-aakar khilaaf-% decile → basket nateeja naap |
 
 **✅ Pehla Lab test hua (4 Dec 23:30, Ankush ki ijazat se):** INVESTOR-ID repo padha gaya, gold M1 data Lab me copy (`research/gold-killer/data/`), `shield.mjs` chala. v1.13 baseline (101 din, $10k): net **$5,659**, max DD **$3,772 (34.2%)**, max level 8, Ulcer 2.58. B22a: net $5,266 / DD $3,567 → ⭐⭐⭐ nahi (net kam). B22b fail. Note: deep bounce OFF akele net $7,071 / DD $3,397 par max L19 aur WF-2 DD 33.8% (baseline 27.7%) — sirf note, saboot nahi. Report: Lab `research/gold-killer/SHIELD.md`. **Ab har 17:13 run Lab me hi data se chalega.**
 
@@ -247,6 +250,7 @@
 ## Message log
 | Date | Message |
 |---|---|
+| 19 Dec 2026 05:13 IST | Message nahi (niyam: 05:13 run sirf save; koi idea ⭐⭐⭐ par nahi). Naye: B122 Williams swing seedhi (⭐), B123 DTW analog aakar (⭐). Plan 1 Lab-saabit ⭐⭐⭐: 0. |
 | 18 Dec 2026 23:13 IST | Din ka saar bheja (SendUserMessage + push). Aaj 7 naye idea: B115 TDA landscape, B116 squeeze ≠ disha, B117 IBS, B118 stop card, B119 OU drawdown-stop, B120 engulfing saboot (⭐), B121 GK monkey test (⭐ / process); B101 me Bajgrowicz-Scaillet FDR + persistence jod. Lab test 12 (A1 Profit Bank) FAIL. Kul 126 (A1–A5 + B1–B121). Plan 1 Lab-saabit ⭐⭐⭐: 0 — BANA SAKTE HAIN nahi. |
 | 18 Dec 2026 17:13 IST | Message nahi (niyam: koi idea ⭐⭐⭐ par nahi pahuncha). Lab test 12: A1 Profit Bank / Unwind FAIL (L6 s0.5: Exness net $4,934 vs $5,659, DD same $3,772; 6 saal −$34,153 vs −$30,876; FREE control saal-DD $6,936 vs $11,286 par Exness net −92%). Naye: B118 stop ki keemat ka card (⭐ / process), B119 OU drawdown-stop daud (⭐) — 23:13 din ke saar me. Plan 1 Lab-saabit ⭐⭐⭐: 0 |
 | 18 Dec 2026 11:13 IST | Message nahi (niyam: 11:13 run sirf save; koi idea ⭐⭐⭐ par nahi). Naya: B117 IBS (⭐). Jod: A1, B6, B44, B71. Plan 1 Lab-saabit ⭐⭐⭐: 0. |
