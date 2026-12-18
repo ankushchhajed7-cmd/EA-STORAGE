@@ -63,6 +63,7 @@
 | B115 TDA landscape · B116 Squeeze ≠ disha | "🕸 market ka aakar tanaav me (TDA norm P96, 60 din se chadh raha) — ulta LIMIT lot ½" (TDA decile tag paper record me); squeeze-breakout ko disha ka confidence bonus **nahi** (7.2M test me 0 significant) — sirf "🌀 squeeze (BW P7): badi chaal aa sakti, LIMIT door / lot ½" risk tag; band ke bahar close ke baad LIMIT ka record alag naapo |
 | B117 IBS (candle kahan band) | "🕯 H4 IBS 0.93 (high par band) — SELL LIMIT ka intezaar / lot ½ jab tak IBS 0.5 ke neeche na aaye" (IBS bucket tag paper record me); confidence bonus nahi jab tak gold ka naap na ho (equity me asar 2015 ke baad ghisa, open-entry par gayab) | ⭐ |
 | B118 Stop card · B119 OU λ/σ² | "🛑 SL lage to balance ka X% — is hafte 2 baar laga" (paper record me sabse bura trade ÷ balance, jeet % ke saath hamesha); "📉 λ/σ² kam (P20) — mean reversion kamzor: LIMIT ka TP pehle aane ka model chance Y%" → lot ½ / skip | ⭐ |
+| B120 Engulfing saboot · B121 Monkey test | Engulfing / hammer par confidence bonus **band** — sirf tag "🕯 bullish engulfing H4 (LIMIT ke paas)" paper record me (DJIA / currency futures me value nahi, FX spot me ek paper haan); paper record ke har LIMIT ko same weekday + ghanta agle 1–4 hafte me khiska ke "monkey" control — Signal AI ka net / galat-% random timing ke kis percentile par | ⭐ / ⭐ process |
 
 **Test kaise:** Signal AI ka paper record (AI sahmat + Smart Order) — har idea ka filter purane signals par lagao → galat gaye % , avg loss / avg profit, net: filter ke saath vs bina. Walk-forward: pehle aadhe record par niyam, baaki aadhe par jaanch.
 
@@ -192,6 +193,8 @@
 | B117 IBS = (C − L) ÷ (H − L) (Kinlay / Pagonidis: equity me IBS < 0.2 ke baad agla din +0.35% vs > 0.8 ke baad −0.13%, 2015–16 me minus; Pandey-Joshi arXiv 2306.12434: close-se-close Sharpe 2.91 par open-se-open ≈ −0.25 … +0.36): GK me basket ki side ke khilaaf extreme H4 / D1 IBS (2 candle) → L5+ freeze / START mana — disha pehle gold par naapni (ulta bhi ho sakta) | ⭐ | naap baaki — pehle 6-saal IBS decile → aage ka return (next-bar open) |
 | B118 Stop ki keemat ka card (hard ÷ balance, hard ginti saal-wise) | ⭐ | process — agle Lab test se scorecard me (v1.13: hard $4,000 = 40% balance, 6 saal 19 hard) |
 | B119 OU drawdown-stop daud (λ/σ² chance-gauge + basket trailing-DD stop) | ⭐ | baaki — pehle λ/σ² decile → basket nateeja naap |
+| B120 Engulfing / candle-palat saboot (Marshall JBF 2006: DJIA 1992–2002 value nahi; Röthig-Chiarella: currency futures 1978–2013 engulfing 10-din plus share 0.43–0.55; Alanazi EJF 2020: 24 FX pair H4 OOS significant, cost bada) | ⭐ | baaki — pehle 6-saal H4 khilaaf-engulfing vs matched random bar naap |
+| B121 GK monkey test (START samay same weekday / ghanta par random khiska ke wahi grid → v1.13 START niyam ka percentile; Wetphrairot MQL5 781535, Davey) | ⭐ / process | baaki — sasta, 17:13 ummeedwar |
 
 **✅ Pehla Lab test hua (4 Dec 23:30, Ankush ki ijazat se):** INVESTOR-ID repo padha gaya, gold M1 data Lab me copy (`research/gold-killer/data/`), `shield.mjs` chala. v1.13 baseline (101 din, $10k): net **$5,659**, max DD **$3,772 (34.2%)**, max level 8, Ulcer 2.58. B22a: net $5,266 / DD $3,567 → ⭐⭐⭐ nahi (net kam). B22b fail. Note: deep bounce OFF akele net $7,071 / DD $3,397 par max L19 aur WF-2 DD 33.8% (baseline 27.7%) — sirf note, saboot nahi. Report: Lab `research/gold-killer/SHIELD.md`. **Ab har 17:13 run Lab me hi data se chalega.**
 
@@ -229,6 +232,8 @@
 
 **Lab-saabit ⭐⭐⭐ (Plan 1): 0** — tested: B22a (net kam), B22b (fail), B37 (fail), B38 (fail), B53 (101 din pass, 6 saal fail), B55 (fail), B58 (fail), B50 (fail), B73 (fail), B47 (fail), B20-k20 (fail), B108 (fail), A1 (fail).
 
+**Agla kadam (18 Dec 23:13 sujhaav):** 12 test sab "basket ke beech" ke the; abhi tak naapa nahi ki v1.13 ka START niyam khud random START se behtar hai ya nahi → **B121 monkey test** (sasta: START list ko same weekday / ghanta ±1–4 hafte khiska ke wahi grid, 1,000 run, asli net / max DD / hard ginti ka percentile). Nateeja tay karega START-side gates (B116 / B117 / B120) par mehnat ho ya sirf risk-side (B119 / B113). B119 / B113 naap bhi ummeedwar.
+
 **Agla kadam (18 Dec 17:13 update):** Test 12 — A1 bank-kaat se kuch nahi badla; FREE control ne dikhaya "purani trade seedhe kaato" saal-DD aadha karta par kamai ~0. Agla sasta naap: **B119 λ/σ² decile → basket nateeja** (sirf naap, koi gate nahi) ya **B113 level-wise p_k** (kaunsa level / deep bounce edge deta) — inke baad ek pehle-se-tay "FREE ka beech wala roop" (from 8 / keep 5) random control ke saath.
 
 **Agla kadam (17 Dec update):** Test 11 — L5+ freeze (basket ke beech) ka asar bhi random freeze jaisa, max DD (Exness $3,772 / 6-saal saal-DD) nahi ghata. GK ka sabse bura basket L8 + deep bounce se. Agla sasta naap: **B113 level-wise p_k + haashiya P/L** (kaunsa level / deep bounce 6 saal me edge deta, kaunsa sirf poonch) → phir ek pehle-se-tay lot / deep niyam + random control; B112 acceptance ka naap uske baad.
@@ -242,6 +247,7 @@
 ## Message log
 | Date | Message |
 |---|---|
+| 18 Dec 2026 23:13 IST | Din ka saar bheja (SendUserMessage + push). Aaj 7 naye idea: B115 TDA landscape, B116 squeeze ≠ disha, B117 IBS, B118 stop card, B119 OU drawdown-stop, B120 engulfing saboot (⭐), B121 GK monkey test (⭐ / process); B101 me Bajgrowicz-Scaillet FDR + persistence jod. Lab test 12 (A1 Profit Bank) FAIL. Kul 126 (A1–A5 + B1–B121). Plan 1 Lab-saabit ⭐⭐⭐: 0 — BANA SAKTE HAIN nahi. |
 | 18 Dec 2026 17:13 IST | Message nahi (niyam: koi idea ⭐⭐⭐ par nahi pahuncha). Lab test 12: A1 Profit Bank / Unwind FAIL (L6 s0.5: Exness net $4,934 vs $5,659, DD same $3,772; 6 saal −$34,153 vs −$30,876; FREE control saal-DD $6,936 vs $11,286 par Exness net −92%). Naye: B118 stop ki keemat ka card (⭐ / process), B119 OU drawdown-stop daud (⭐) — 23:13 din ke saar me. Plan 1 Lab-saabit ⭐⭐⭐: 0 |
 | 18 Dec 2026 11:13 IST | Message nahi (niyam: 11:13 run sirf save; koi idea ⭐⭐⭐ par nahi). Naya: B117 IBS (⭐). Jod: A1, B6, B44, B71. Plan 1 Lab-saabit ⭐⭐⭐: 0. |
 | 18 Dec 2026 05:13 IST | Message nahi (niyam: 05:13 run sirf save; koi idea ⭐⭐⭐ par nahi). Naye: B115 TDA persistence landscape (⭐), B116 squeeze ≠ disha (⭐⭐ disha / ⭐ gate). Plan 1 Lab-saabit ⭐⭐⭐: 0. |
