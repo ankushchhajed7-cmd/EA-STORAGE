@@ -62,6 +62,7 @@
 | B114 PSR / MinTRL · B49 barbell | "📏 is filter ka record abhi X trade — bharose ke liye ~Y chahiye (skew / kurtosis ke saath MinTRL)" — tab tak naya filter "kachcha"; 20-din aur 250-din D1 trend dono ek disha → ulti disha ka LIMIT chhota (125-din nahi) | ⭐⭐ / ⭐⭐ |
 | B115 TDA landscape · B116 Squeeze ≠ disha | "🕸 market ka aakar tanaav me (TDA norm P96, 60 din se chadh raha) — ulta LIMIT lot ½" (TDA decile tag paper record me); squeeze-breakout ko disha ka confidence bonus **nahi** (7.2M test me 0 significant) — sirf "🌀 squeeze (BW P7): badi chaal aa sakti, LIMIT door / lot ½" risk tag; band ke bahar close ke baad LIMIT ka record alag naapo |
 | B117 IBS (candle kahan band) | "🕯 H4 IBS 0.93 (high par band) — SELL LIMIT ka intezaar / lot ½ jab tak IBS 0.5 ke neeche na aaye" (IBS bucket tag paper record me); confidence bonus nahi jab tak gold ka naap na ho (equity me asar 2015 ke baad ghisa, open-entry par gayab) | ⭐ |
+| B118 Stop card · B119 OU λ/σ² | "🛑 SL lage to balance ka X% — is hafte 2 baar laga" (paper record me sabse bura trade ÷ balance, jeet % ke saath hamesha); "📉 λ/σ² kam (P20) — mean reversion kamzor: LIMIT ka TP pehle aane ka model chance Y%" → lot ½ / skip | ⭐ |
 
 **Test kaise:** Signal AI ka paper record (AI sahmat + Smart Order) — har idea ka filter purane signals par lagao → galat gaye % , avg loss / avg profit, net: filter ke saath vs bina. Walk-forward: pehle aadhe record par niyam, baaki aadhe par jaanch.
 
@@ -74,7 +75,7 @@
 | A2 Level ke saath gap | ⭐⭐ | baaki |
 | B2 ATR(D1) gap | ⭐⭐ | baaki |
 | B1 σ/μ gate + cycle umar + kill % | ⭐⭐ | baaki |
-| A1 Profit Bank / Unwind | ⭐⭐ | baaki — 18 Dec: bahar ke 3 promo blog (Blinov CTS / VCTS, Fazylova AutoCl, Tuna equity DD 29.3× band-trade DD) me measured faayda nahi; Lab me abhi untested → agla 17:13 ummeedwar (sirf equity DD / gehra level / 6-saal saal-DD se jaancho) |
+| A1 Profit Bank / Unwind | ⭐⭐ | **Tested (Lab v0.9.48, test 12): FAIL** — L6 s0.5 (chunaav 2021–23): Exness net $4,934 vs $5,659, DD same $3,772; 6 saal −$34,153 vs −$30,876 ($0.26 −$7,551 vs −$8,448), saal-DD same. FREE control (bank nahi, post-hoc): saal-DD $6,936 vs $11,286, hard 19 → 1, par Exness net $470 (−92%) |
 | A3 Side freeze | ⭐⭐ | baaki |
 | A4 Breakeven TP (L6+) | ⭐⭐ | baaki |
 | B4 Structure (HH-HL / LH-LL) | ⭐ | niyam likhna |
@@ -189,6 +190,8 @@
 | B115 TDA persistence landscape (Gidea-Katz Physica A 2018: 4 US index return point-cloud, H1 landscape L1 norm dotcom / Lehman se ~250 din pehle chadha; crypto 2020: lekhak khud "akela kaafi nahi", bina-crash peak bhi): gold + XAG + EURUSD + US500 H4 point-cloud ka norm > nakli-gold P95 + basket ke khilaaf drift → L5+ freeze / START mana; pehle hard-stop baskets se pehle norm decile vs random din | ⭐ | naap baaki |
 | B116 Squeeze ≠ disha (EdgeTools 19.8M Bollinger config: squeeze breakout 0 / 7.2M Bonferroni survivor, band penetration long +1.22 pp gross; Oxfordstrat 42 futures: squeeze filter trend model ko behtar nahi karta): GK me bandwidth < gold P10 par START mana / gap × 1.5 (aandhi gate, disha nahi); pehle bandwidth decile → agle 24 / 72 bar ki range + hard-stop basket shuruaat naap | ⭐⭐ disha / ⭐ gate | naap baaki |
 | B117 IBS = (C − L) ÷ (H − L) (Kinlay / Pagonidis: equity me IBS < 0.2 ke baad agla din +0.35% vs > 0.8 ke baad −0.13%, 2015–16 me minus; Pandey-Joshi arXiv 2306.12434: close-se-close Sharpe 2.91 par open-se-open ≈ −0.25 … +0.36): GK me basket ki side ke khilaaf extreme H4 / D1 IBS (2 candle) → L5+ freeze / START mana — disha pehle gold par naapni (ulta bhi ho sakta) | ⭐ | naap baaki — pehle 6-saal IBS decile → aage ka return (next-bar open) |
+| B118 Stop ki keemat ka card (hard ÷ balance, hard ginti saal-wise) | ⭐ | process — agle Lab test se scorecard me (v1.13: hard $4,000 = 40% balance, 6 saal 19 hard) |
+| B119 OU drawdown-stop daud (λ/σ² chance-gauge + basket trailing-DD stop) | ⭐ | baaki — pehle λ/σ² decile → basket nateeja naap |
 
 **✅ Pehla Lab test hua (4 Dec 23:30, Ankush ki ijazat se):** INVESTOR-ID repo padha gaya, gold M1 data Lab me copy (`research/gold-killer/data/`), `shield.mjs` chala. v1.13 baseline (101 din, $10k): net **$5,659**, max DD **$3,772 (34.2%)**, max level 8, Ulcer 2.58. B22a: net $5,266 / DD $3,567 → ⭐⭐⭐ nahi (net kam). B22b fail. Note: deep bounce OFF akele net $7,071 / DD $3,397 par max L19 aur WF-2 DD 33.8% (baseline 27.7%) — sirf note, saboot nahi. Report: Lab `research/gold-killer/SHIELD.md`. **Ab har 17:13 run Lab me hi data se chalega.**
 
@@ -222,7 +225,11 @@
 
 **🧪 Lab test 11 (17 Dec 17:13, Lab v0.9.42, PR #66): basket ke BEECH ka niyam — B108 acceleration L5+ freeze FAIL.** Niyam (test se pehle): s_k = ATR(M15) × √(k/15), A = khilaaf chaal (pichhle k bar) − usse pehle ke k bar ki khilaaf chaal; level ≥ 5 + khilaaf chaal + A ≥ th → us side naya level / deep bounce nahi; menu k {30, 60, 240} × th {1, 2}, chunaav sirf 2021–23 → **k240 th1**. (1) Naap: L5 par hard basket ki chaal tez nahi (2021–23 A240 ≥ 1: 14% hard vs 37% baaki). (2) Exness 101 din: v1.13 $5,659 / DD $3,772 → $5,781 / DD **$3,772** (WF-2 DD $2,445 vs $2,781); count-matched random freeze $5,870–6,008. (3) 6 saal: −$30,876 → −$23,052 ($0.26: −$8,448 → −$5,691), hard 19 → 17, blown 3 → 1, **par** sabse bura saal-DD $11,889 vs $11,286 (2021 −$3,985 → −$7,578); random −$25.5k–28.2k (farak $2.5–5k < $10k had); placebo (thakti chaal) −$26,242. Data: Exness 10 Aug → 19 Nov 2026 (17 Dec dobara li, same file).
 
-**Lab-saabit ⭐⭐⭐ (Plan 1): 0** — tested: B22a (net kam), B22b (fail), B37 (fail), B38 (fail), B53 (101 din pass, 6 saal fail), B55 (fail), B58 (fail), B50 (fail), B73 (fail), B47 (fail), B20-k20 (fail), B108 (fail).
+**🧪 Lab test 12 (18 Dec 17:13, Lab v0.9.48, PR #73): A1 Profit Bank / Unwind FAIL.** Niyam (test se pehle): doosri side ki profit basket ka share × pl gehri side ke bank me; L ≥ from par gehri side ki sabse kharab normal trade (naye 3 chhod ke) bank se kaato, ladder same; menu L4 / L6 × share 0.5 / 1.0, chunaav sirf 2021–23 → **L6 s0.5** (charon IS me bure). Exness 101 din $4,934 vs $5,659, DD same $3,772, WF-2 $1,744 vs $2,092. 6 saal −$34,153 vs −$30,876; $0.26 −$7,551 vs −$8,448; saal-DD ~$11.3k same, hard 18 vs 19. **FREE control** (bank ki shart nahi, post-hoc): saal-DD $6,936 vs $11,286, hard 19 → 1, blown 3 → 0, par Exness net $470 (−92%) — DD ↔ kamai ka len-den, edge nahi. Seekh: GK ka bojh gehri basket ke naye bade lot me, purani chhoti trade kaatne se nahi ghatta.
+
+**Lab-saabit ⭐⭐⭐ (Plan 1): 0** — tested: B22a (net kam), B22b (fail), B37 (fail), B38 (fail), B53 (101 din pass, 6 saal fail), B55 (fail), B58 (fail), B50 (fail), B73 (fail), B47 (fail), B20-k20 (fail), B108 (fail), A1 (fail).
+
+**Agla kadam (18 Dec 17:13 update):** Test 12 — A1 bank-kaat se kuch nahi badla; FREE control ne dikhaya "purani trade seedhe kaato" saal-DD aadha karta par kamai ~0. Agla sasta naap: **B119 λ/σ² decile → basket nateeja** (sirf naap, koi gate nahi) ya **B113 level-wise p_k** (kaunsa level / deep bounce edge deta) — inke baad ek pehle-se-tay "FREE ka beech wala roop" (from 8 / keep 5) random control ke saath.
 
 **Agla kadam (17 Dec update):** Test 11 — L5+ freeze (basket ke beech) ka asar bhi random freeze jaisa, max DD (Exness $3,772 / 6-saal saal-DD) nahi ghata. GK ka sabse bura basket L8 + deep bounce se. Agla sasta naap: **B113 level-wise p_k + haashiya P/L** (kaunsa level / deep bounce 6 saal me edge deta, kaunsa sirf poonch) → phir ek pehle-se-tay lot / deep niyam + random control; B112 acceptance ka naap uske baad.
 
@@ -235,6 +242,7 @@
 ## Message log
 | Date | Message |
 |---|---|
+| 18 Dec 2026 17:13 IST | Message nahi (niyam: koi idea ⭐⭐⭐ par nahi pahuncha). Lab test 12: A1 Profit Bank / Unwind FAIL (L6 s0.5: Exness net $4,934 vs $5,659, DD same $3,772; 6 saal −$34,153 vs −$30,876; FREE control saal-DD $6,936 vs $11,286 par Exness net −92%). Naye: B118 stop ki keemat ka card (⭐ / process), B119 OU drawdown-stop daud (⭐) — 23:13 din ke saar me. Plan 1 Lab-saabit ⭐⭐⭐: 0 |
 | 18 Dec 2026 11:13 IST | Message nahi (niyam: 11:13 run sirf save; koi idea ⭐⭐⭐ par nahi). Naya: B117 IBS (⭐). Jod: A1, B6, B44, B71. Plan 1 Lab-saabit ⭐⭐⭐: 0. |
 | 18 Dec 2026 05:13 IST | Message nahi (niyam: 05:13 run sirf save; koi idea ⭐⭐⭐ par nahi). Naye: B115 TDA persistence landscape (⭐), B116 squeeze ≠ disha (⭐⭐ disha / ⭐ gate). Plan 1 Lab-saabit ⭐⭐⭐: 0. |
 | 17 Dec 2026 23:13 IST | Din ka saar bheja (SendUserMessage + push). Aaj 7 naye idea: B108 acceleration, B109 realized illiquidity, B110 LOF gate, B111 khinchaav LIMIT, B112 sweep acceptance, B113 averaging-in ganit, B114 PSR / DSR / MinTRL (⭐⭐ / process); B49 me MR + trend barbell jod. Lab test 11 (B108 L5+ freeze) FAIL. Plan 1 Lab-saabit ⭐⭐⭐: 0 — BANA SAKTE HAIN nahi. |
