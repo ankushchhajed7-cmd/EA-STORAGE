@@ -1147,6 +1147,38 @@ Pehla target: **SAMU GOLD KILLER** ko aur behtar banana (abhi sabse safal EA). U
 - Test: Lab — pehle naap (milte-aakar ka "khilaaf %" decile → basket nateeja, sirf past data), phir gate + random control + walk-forward.
 - Score: ⭐ (gold par test nahi; stocks me cost ke baad aadha) · Status: baaki
 
+**B124 · MIDAS / anchored VWAP — swing High / Low se "volume-bhaari ausat" ki rekha (Paul Levine; Coles-Hawkins) — RSI / ADX se alag structure indicator**
+- Kahan se: Paul H. Levine ka MIDAS (1990s lekh); Andrew Coles & David Hawkins, *Technical Analysis of Stocks & Commodities* Jul 2009 (3-hisse series) + kitaab *MIDAS Technical Analysis* (Bloomberg Press); Ekstrom MQL5 blog 777790 (15 Oct 2026, promo). Details: RESEARCH-NOTES §137.
+- Kya: kisi swing Low (ya High) ke bar j ko "anchor" maano; har aage ke bar i par rekha = (Σ bhaav×volume, j se i tak) ÷ (Σ volume, j se i tak) — yaani us swing ke baad se aaye saare kharidaar / bechne waalon ka ausat bhaav. Uptrend me swing Low wali rekha support, downtrend me swing High wali resistance; close se rekha ke paar = us swing se shuru hua trend kamzor / khatam. Topfinder / Bottomfinder = volume-guna se trend ka "khatam hone ka bindu" — ye hissa andaaza hai.
+- Number: **koi test nahi** — teeno source me sirf chart misaal (Ekstrom ke 100% / 81.4% "complete" chart, lekhak khud "andaaza" kehta). Saboot ⭐ se upar nahi.
+- Humare liye kyun: sirf High / Low + tick volume se — Ankush ki "RSI / ADX se alag" maang; B4 / B66 / B122 swing ki seedhi ka "kitna door gaya" wala naap deta (swing ke baad ka ausat bhaav).
+- GOLD KILLER me: basket START se pehle ka aakhri ulta swing (SELL basket ke liye swing Low) se AVWAP (tick volume). Bhaav **basket ke khilaaf** AVWAP se door aur H1 close kabhi AVWAP par wapas nahi aaya = "us swing ke kharidaar sab profit me, trend saaf" → L5+ freeze; H1 close AVWAP ke paar wapas = freeze khatam. Deep bounce (L8+) sirf AVWAP ke ±0.25 ATR me.
+- Signal AI me: "📐 H4 swing Low $X se AVWAP $Y — BUY LIMIT iske paas (rekha ke upar trend zinda)" — sirf tag + paper record; confidence bonus tabhi jab record me faayda dikhe.
+- Dhyan: (a) forex / CFD me tick volume asli volume nahi (B83: profile corr r 0.96–0.99 — kaam chalega); (b) anchor ka chunaav = look-ahead ka khatra — swing tabhi jab pakka (B122 ki 3-bar shart ke baad); (c) MIDAS curve chal-chal ke badalti, ek hi pehle-se-tay anchor niyam.
+- Test: Lab — pehle naap: L5 par "bhaav AVWAP se kitne ATR door" decile → basket hard / TP; phir freeze + **matched random-anchor control** (wahi doori ka random bar anchor) + walk-forward 60/40.
+- Score: ⭐ (koi quantitative test nahi) · Status: baaki
+
+**B125 · "Naya sabse gehra DD kab aata hai?" — DD ka record ginti: purane saalon ka max DD aage toot-ta hai (Sakamoto MQL5 784280 / 783042)**
+- Kahan se: Kenichiro Sakamoto (FXEA365, apne EA ka promo), MQL5 blog 784280 (12 Dec 2026) + 783042 (4 Dec 2026). Details: RESEARCH-NOTES §138.
+- Kya: har backtest ka har poora saal — us saal ka closed-balance peak-se-trough DD; kya ye pichhle har saal se gehra hai ("naya record")? Saath me saal ka return ÷ saal ka DD.
+- Number: 8 EA, 60 poore saal, 52 "baad wale" saal → **6 / 52 me naya record** (saal 3, 4 aur 7 me bhi). GOLD KING v6 (gold M1 2019–2026): pehle 6 saal max 2.0% → 2025 me 7.5%; median saal-DD sirf 1.7% (return ÷ DD 36.20×) par poore test ka **equity DD 91.3%**. 9 / 60 saal me return < saal-DD.
+- Humare liye kyun: GK ka capital plan "6 saal ka sabse bura" maan ke bana hai (B37 / B118). Saboot: saal 7 me bhi record toot-ta hai, aur closed-balance number grid ka asli khatra 50×+ chhota dikha sakta (GK me equity ÷ balance DD ~200×, B71 note).
+- GOLD KILLER me: Lab scorecard me nayi pankti — Dukascopy 6 saal: har saal **equity** DD + "kis saal naya record" + record ka jump (naya ÷ purana). Capital / hard stop plan = itihaas ka max × (record jump ka sabse bada guna), "6 saal ka max hi had hai" maan ke nahi. Live DD purane max ke 80% paar → chetavni (B40 / B71 ke saath).
+- Signal AI me: paper record me mahine-wise sabse bura DD + "naya record kab" — record toote to lot ½ jab tak 2 mahine record na sudhre.
+- Dhyan: chhota sample (6–9 saal / EA), alag symbol / timeframe, 2 EA ek hi USDJPY H1 (independent nahi), closed-balance DD (equity nahi), seller ka promo → sirf "process" idea, edge nahi.
+- Test: Lab — 6 saal saal-wise equity DD table (v1.13 + har variant), sirf ginti; koi gate nahi.
+- Score: ⭐ / process · Status: agle Lab test se scorecard me
+
+**B126 · "Pichhli equity ka moving-average farsh" — Consistent Performance Strategy (Chen-Tian, Journal of Investment Strategies 2019): risk = k × (equity − MA(equity))**
+- Kahan se: Xianzhe Chen & Weidong Tian, "A consistent investment strategy", *Journal of Investment Strategies* 8(3), 2019, pp. 23–48, DOI 10.21314/JOIS.2019.111. Details: RESEARCH-NOTES §139.
+- Kya: equity kabhi apni pichhli equity ke moving average (farsh) se neeche na jaaye — risk wala hissa = k × gaddi (equity − farsh). CPPI / Grossman-Zhou (B14) me farsh = peak ka hissa (tez kasta, phir lamba atakta); yahan farsh MA ke saath dheere chadhta / utarta → DD ke baad bhi risk dheere wapas aata.
+- Number (summary se, unverified): S&P 500 daily 1983–2016 calibrate; nakli (normal) data me Sharpe 0.64 → 1.74 (parameter a 0.005 → 0.05); walk-forward 19 window me 17 me DD index se kam (number sirf chart me); tez bull market (1983–99) me peeche; cost nahi.
+- GOLD KILLER me: naya basket START ka lot guna = clip(k × (equity − EMA_N(din-wise equity)) ÷ base gaddi, 0.5, 1.0) — sirf neeche (B73 seekh: scalar kabhi 1 se upar nahi). Chalti basket ke level / lot nahi badalte (B53 / B104: sizing edge nahi banata).
+- Signal AI me: paper / asli record ki equity EMA-20 din se neeche → LIMIT lot ½ jab tak wapas upar.
+- Dhyan: (a) S&P long-only, normal-return ganit, gold grid nahi; (b) B31 equity-curve switch jaisa — "loss mausami hain?" pehle naapo, warna lot chhota hone par hi recovery chhoot-ti; (c) N / k ek baar pehle-se-tay.
+- Test: Lab — din-wise equity se START lot scalar: N 20 / 60, k pehle 60% se; matched-net DD (B98) + 6 saal saal-wise DD + walk-forward 40%; control = wahi ginti ke random din lot ½.
+- Score: ⭐ (peer-reviewed par S&P / nakli data, gold grid par nahi) · Status: baaki
+
 ## C. Ankush ke apne ideas (baaki)
 - C1 · GOLD KILLER "Strategy 2" — ~$1,000 DD ke baad recovery mode (25 Nov, final nahi).
 - C2 · RSI / ADX se alag naye indicators (2 Dec): high-low pattern, M / W → B4, B5.
