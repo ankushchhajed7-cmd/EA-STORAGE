@@ -67,6 +67,7 @@
 | B122 Williams swing · B123 DTW analog | "🏔 H4 pichhla intermediate low $X (pakka) — BUY LIMIT iske paas ✅ / tootne par trend badla" (LIMIT kis swing ke paas — tag); "🔍 pichhle 25 milte H4 aakar: 17 me (68%) agle 3 din upar" — pehle sirf dikhana + paper record tag, confidence me tabhi jab record me faayda | ⭐ / ⭐ |
 | B124 AVWAP · B125 DD record · B126 Equity farsh | "📐 H4 swing Low $X se AVWAP $Y — BUY LIMIT iske paas" (tag, paper record); paper record ka mahine-wise sabse bura DD + "naya record" → lot ½ jab tak 2 mahine na sudhre; record equity EMA-20 din se neeche → LIMIT lot ½ |
 | B127 Trend² vol · B128 Ek EMA · B129 Dip ka hisaab | "🌪 kal tak tez trend (φ² P90) — aaj range bada ho sakta: LIMIT door / SL chauda"; Trend Score (C3) ka pehla roop sirf ek EMA (vol-normalized) — doosra indicator 100 paper trade ke baad aur tabhi jab galat-LIMIT % ghate; average-down LIMIT ka Martin / net ÷ DD alag naapo, kam ho to band | ⭐–⭐⭐ |
+| B130 DC regime · B131 Pathaar chunaav | "🔀 DC haalat abnormal (TMV P97, θ = $X) — LIMIT lot ½ / skip" (DC tag paper record me; Chen: regime exit se DD thoda kam par kamai bhi kam); filter threshold chunte waqt padosi threshold ka ausat bhi — sirf ek threshold par faayda = "kachcha" | ⭐ / ⭐ process |
 
 **Test kaise:** Signal AI ka paper record (AI sahmat + Smart Order) — har idea ka filter purane signals par lagao → galat gaye % , avg loss / avg profit, net: filter ke saath vs bina. Walk-forward: pehle aadhe record par niyam, baaki aadhe par jaanch.
 
@@ -206,6 +207,8 @@
 | B127 Trend-strength² vol forecast (Safari-Schmidhuber arXiv 2606.20145: φ² ka f +0.34, OOS R² 0.1127 vs 0.1067; kal ka φ² P90 = START gap × 1.5 / mana) | ⭐⭐ | baaki — pehle φ² decile → GK basket naap + random-din control |
 | B128 Ek-EMA baseline (Valeyre arXiv 2504.10914: ek EMA kaafi, MACD tokri ~1.18 vs 1.24) | ⭐ / process | har trend-gate test me "ek EMA (span 72)" baseline |
 | B129 Dip kharidna = return + risk, Sharpe nahi (Estrada IESE 2026: BTD SR 0.113 vs 0.121, 1-saal rebalance 0.096) | ⭐ / process | scorecard: Martin + net ÷ saal-DD; deep 0.20 / 0.10 / OFF tulna |
+| B130 DC regime tracking (Jun Chen Essex PhD 2019: S&P θ 0.03 max DD −5% vs contrarian −8%, par final wealth 83–102% vs 134%; Adegboye FX DC classifier) | ⭐ | baaki — pehle naap: DC abnormal din vs v1.13 hard / blown basket + placebo; phir START mana / L5+ freeze + count-matched random |
+| B131 Padosi-smoothed "pathaar" chunaav + random-parameter bootstrap (Mroziewicz-Ślepaczuk arXiv 2602.10785) | ⭐ / process | Lab chunaav niyam: 3×3 menu par cell + 8 padosi ka ausat; 200 random setting ka percentile; v1.13 ka pathaar map |
 
 **✅ Pehla Lab test hua (4 Dec 23:30, Ankush ki ijazat se):** INVESTOR-ID repo padha gaya, gold M1 data Lab me copy (`research/gold-killer/data/`), `shield.mjs` chala. v1.13 baseline (101 din, $10k): net **$5,659**, max DD **$3,772 (34.2%)**, max level 8, Ulcer 2.58. B22a: net $5,266 / DD $3,567 → ⭐⭐⭐ nahi (net kam). B22b fail. Note: deep bounce OFF akele net $7,071 / DD $3,397 par max L19 aur WF-2 DD 33.8% (baseline 27.7%) — sirf note, saboot nahi. Report: Lab `research/gold-killer/SHIELD.md`. **Ab har 17:13 run Lab me hi data se chalega.**
 
@@ -245,6 +248,8 @@
 
 **Lab-saabit ⭐⭐⭐ (Plan 1): 0** — tested: B22a (net kam), B22b (fail), B37 (fail), B38 (fail), B53 (101 din pass, 6 saal fail), B55 (fail), B58 (fail), B50 (fail), B73 (fail), B47 (fail), B20-k20 (fail), B108 (fail), A1 (fail), B126 (fail — random se behtar, DD same).
 
+**Agla kadam (19 Dec 23:13 sujhaav):** 13 test me se koi ⭐⭐⭐ nahi; har "DD ghatao" niyam kamai bhi kha gaya (B130 me Chen ka DC nateeja bhi yahi). Do saste process-naap pehle: (1) **B121 monkey test** — v1.13 ka START niyam random START se behtar hai ya nahi; (2) **B131 pathaar map** — v1.13 ke gap / 1.3× / TP / deep L8 ke aas-paas 3×3 grid par 6 saal saal-DD + net: v1.13 choti par hai ya pathaar par. Faisla 17:13 run ka.
+
 **Agla kadam (18 Dec 23:13 sujhaav):** 12 test sab "basket ke beech" ke the; abhi tak naapa nahi ki v1.13 ka START niyam khud random START se behtar hai ya nahi → **B121 monkey test** (sasta: START list ko same weekday / ghanta ±1–4 hafte khiska ke wahi grid, 1,000 run, asli net / max DD / hard ginti ka percentile). Nateeja tay karega START-side gates (B116 / B117 / B120) par mehnat ho ya sirf risk-side (B119 / B113). B119 / B113 naap bhi ummeedwar.
 
 **Agla kadam (18 Dec 17:13 update):** Test 12 — A1 bank-kaat se kuch nahi badla; FREE control ne dikhaya "purani trade seedhe kaato" saal-DD aadha karta par kamai ~0. Agla sasta naap: **B119 λ/σ² decile → basket nateeja** (sirf naap, koi gate nahi) ya **B113 level-wise p_k** (kaunsa level / deep bounce edge deta) — inke baad ek pehle-se-tay "FREE ka beech wala roop" (from 8 / keep 5) random control ke saath.
@@ -260,6 +265,7 @@
 ## Message log
 | Date | Message |
 |---|---|
+| 19 Dec 2026 23:13 IST | Din ka saar bheja (SendUserMessage + push). Aaj 10 naye idea: B122 Williams swing, B123 DTW analog, B124 AVWAP, B125 DD record, B126 equity farsh, B127 trend² vol (⭐⭐), B128 ek EMA, B129 dip ka hisaab, B130 DC regime tracking, B131 pathaar chunaav; B39 me Chang-Osler H&S jod. Lab test 13 (B126) FAIL. Kul 136 (A1–A5 + B1–B131). Plan 1 Lab-saabit ⭐⭐⭐: 0 — BANA SAKTE HAIN nahi. |
 | 19 Dec 2026 17:13 IST | Message nahi (niyam: koi idea ⭐⭐⭐ par nahi pahuncha). Lab test 13: B126 equity-MA farsh FAIL (N20 bin: 6 saal −$21,702 vs −$30,876 par saal-DD $11,252 vs $11,286 barabar, $0.26 net −$8,810 vs −$8,448; Exness DD same $3,772; random ½-lot se $10.8–13.6k behtar). Data naya nahi (md5 same). Naye: B127 trend² vol forecast (⭐⭐), B128 ek-EMA baseline (⭐ / process), B129 dip kharidna ka hisaab (⭐ / process). Plan 1 Lab-saabit ⭐⭐⭐: 0. |
 | 19 Dec 2026 11:13 IST | Message nahi (niyam: 11:13 run sirf save; koi idea ⭐⭐⭐ par nahi). Naye: B124 MIDAS / anchored VWAP (⭐), B125 DD record ginti (⭐ / process), B126 equity MA farsh lot scalar (⭐). Plan 1 Lab-saabit ⭐⭐⭐: 0. |
 | 19 Dec 2026 05:13 IST | Message nahi (niyam: 05:13 run sirf save; koi idea ⭐⭐⭐ par nahi). Naye: B122 Williams swing seedhi (⭐), B123 DTW analog aakar (⭐). Plan 1 Lab-saabit ⭐⭐⭐: 0. |
