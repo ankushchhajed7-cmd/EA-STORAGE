@@ -68,6 +68,7 @@
 | B124 AVWAP · B125 DD record · B126 Equity farsh | "📐 H4 swing Low $X se AVWAP $Y — BUY LIMIT iske paas" (tag, paper record); paper record ka mahine-wise sabse bura DD + "naya record" → lot ½ jab tak 2 mahine na sudhre; record equity EMA-20 din se neeche → LIMIT lot ½ |
 | B127 Trend² vol · B128 Ek EMA · B129 Dip ka hisaab | "🌪 kal tak tez trend (φ² P90) — aaj range bada ho sakta: LIMIT door / SL chauda"; Trend Score (C3) ka pehla roop sirf ek EMA (vol-normalized) — doosra indicator 100 paper trade ke baad aur tabhi jab galat-LIMIT % ghate; average-down LIMIT ka Martin / net ÷ DD alag naapo, kam ho to band | ⭐–⭐⭐ |
 | B130 DC regime · B131 Pathaar chunaav | "🔀 DC haalat abnormal (TMV P97, θ = $X) — LIMIT lot ½ / skip" (DC tag paper record me; Chen: regime exit se DD thoda kam par kamai bhi kam); filter threshold chunte waqt padosi threshold ka ausat bhi — sirf ek threshold par faayda = "kachcha" | ⭐ / ⭐ process |
+| B132 Umar card · B133 Window chunaav | Paper record me har LIMIT trade ki umar (fill → close) + "N ghante se zyada khula" ka loss base rate → card "⏳ trade N ghante se khula — exit / SL sochen"; ADR / ATR thresholds 20 + 120 din dono window par, farak bada = "haalat badli" tag | ⭐ / ⭐ process |
 
 **Test kaise:** Signal AI ka paper record (AI sahmat + Smart Order) — har idea ka filter purane signals par lagao → galat gaye % , avg loss / avg profit, net: filter ke saath vs bina. Walk-forward: pehle aadhe record par niyam, baaki aadhe par jaanch.
 
@@ -209,6 +210,8 @@
 | B129 Dip kharidna = return + risk, Sharpe nahi (Estrada IESE 2026: BTD SR 0.113 vs 0.121, 1-saal rebalance 0.096) | ⭐ / process | scorecard: Martin + net ÷ saal-DD; deep 0.20 / 0.10 / OFF tulna |
 | B130 DC regime tracking (Jun Chen Essex PhD 2019: S&P θ 0.03 max DD −5% vs contrarian −8%, par final wealth 83–102% vs 134%; Adegboye FX DC classifier) | ⭐ | baaki — pehle naap: DC abnormal din vs v1.13 hard / blown basket + placebo; phir START mana / L5+ freeze + count-matched random |
 | B131 Padosi-smoothed "pathaar" chunaav + random-parameter bootstrap (Mroziewicz-Ślepaczuk arXiv 2602.10785) | ⭐ / process | Lab chunaav niyam: 3×3 menu par cell + 8 padosi ka ausat; 200 random setting ka percentile; v1.13 ka pathaar map |
+| B132 Basket umar card + samay-stop (Sakamoto MQL5 777742: grid EA ausat 11.5 ghante, sabse lamba 105 din = 219×, DD 42.75%, link saabit nahi; Mechanical Trader S&P MR: 7-din samay stop DD 23.3% vs 5% hard stop ~30%) | ⭐ | baaki — pehle scorecard me basket umar (ausat / P95 / max / max ÷ ausat) + umar decile vs nateeja; phir umar > P95 par freeze vs count-matched random |
+| B133 ATOMS adaptive window (Capponi et al. arXiv 2512.23596: OOS R² 0.049, best fixed +14%, Sharpe 0.33 vs 0.30) | ⭐ / process | Lab: gap / hard-stop / freeze thresholds ka calibration window 3 / 12 / 48 mahine — B131 pathaar map ke saath |
 
 **✅ Pehla Lab test hua (4 Dec 23:30, Ankush ki ijazat se):** INVESTOR-ID repo padha gaya, gold M1 data Lab me copy (`research/gold-killer/data/`), `shield.mjs` chala. v1.13 baseline (101 din, $10k): net **$5,659**, max DD **$3,772 (34.2%)**, max level 8, Ulcer 2.58. B22a: net $5,266 / DD $3,567 → ⭐⭐⭐ nahi (net kam). B22b fail. Note: deep bounce OFF akele net $7,071 / DD $3,397 par max L19 aur WF-2 DD 33.8% (baseline 27.7%) — sirf note, saboot nahi. Report: Lab `research/gold-killer/SHIELD.md`. **Ab har 17:13 run Lab me hi data se chalega.**
 
@@ -265,6 +268,7 @@
 ## Message log
 | Date | Message |
 |---|---|
+| 20 Dec 2026 05:13 IST | Message nahi (niyam: 05:13 run sirf save; koi idea ⭐⭐⭐ par nahi). Naye: B132 basket umar card + samay-stop (⭐), B133 ATOMS adaptive window (⭐ / process). Plan 1 Lab-saabit ⭐⭐⭐: 0. |
 | 19 Dec 2026 23:13 IST | Din ka saar bheja (SendUserMessage + push). Aaj 10 naye idea: B122 Williams swing, B123 DTW analog, B124 AVWAP, B125 DD record, B126 equity farsh, B127 trend² vol (⭐⭐), B128 ek EMA, B129 dip ka hisaab, B130 DC regime tracking, B131 pathaar chunaav; B39 me Chang-Osler H&S jod. Lab test 13 (B126) FAIL. Kul 136 (A1–A5 + B1–B131). Plan 1 Lab-saabit ⭐⭐⭐: 0 — BANA SAKTE HAIN nahi. |
 | 19 Dec 2026 17:13 IST | Message nahi (niyam: koi idea ⭐⭐⭐ par nahi pahuncha). Lab test 13: B126 equity-MA farsh FAIL (N20 bin: 6 saal −$21,702 vs −$30,876 par saal-DD $11,252 vs $11,286 barabar, $0.26 net −$8,810 vs −$8,448; Exness DD same $3,772; random ½-lot se $10.8–13.6k behtar). Data naya nahi (md5 same). Naye: B127 trend² vol forecast (⭐⭐), B128 ek-EMA baseline (⭐ / process), B129 dip kharidna ka hisaab (⭐ / process). Plan 1 Lab-saabit ⭐⭐⭐: 0. |
 | 19 Dec 2026 11:13 IST | Message nahi (niyam: 11:13 run sirf save; koi idea ⭐⭐⭐ par nahi). Naye: B124 MIDAS / anchored VWAP (⭐), B125 DD record ginti (⭐ / process), B126 equity MA farsh lot scalar (⭐). Plan 1 Lab-saabit ⭐⭐⭐: 0. |

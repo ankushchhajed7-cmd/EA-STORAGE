@@ -1234,6 +1234,27 @@ Pehla target: **SAMU GOLD KILLER** ko aur behtar banana (abhi sabse safal EA). U
 - Test: Lab — v1.13 parameter (gap, multiplier 1.3, TP, deep L8) ke aas-paas 3×3 grid, 6 saal saal-DD + net ka "pathaar map"; choti vs pathaar ka 2024–26 nateeja.
 - Score: ⭐ / process · Status: Lab chunaav niyam me jodna (agle test se)
 
+**B132 · "Basket ki umar ka card" — sabse lambi basket ÷ ausat + samay-stop (time exit) ka imaandar naap (Sakamoto MQL5 777742 + The Mechanical Trader "Exit Strategies Part 1")**
+- Kahan se: Kenichiro Sakamoto, MQL5 blog 777742 (15 Oct 2026) — https://www.mql5.com/en/blogs/post/777742; The Mechanical Trader, "Exit Strategies (Part 1)" (©2016) — https://thechartist.com.au/wp-content/uploads/2024/12/549/ExitStrategies(Part1).pdf. Details: RESEARCH-NOTES §146.
+- Kya: MT5 report me **ausat** holding samay chhota dikh sakta hai jabki **sabse lamba** trade mahino khula rahe. Sakamoto ki 11 backtest table: Gold King Breakout Grid ausat 11.5 ghante, sabse lamba 105.2 din (219× ausat), max equity DD 42.75% — table me sabse gehra; jin teen trend EA ka lamba ÷ ausat 2.3–2.6× unka DD 10–29%. Lekhak khud: link saabit nahi (survivor set, alag symbol / samay). Mechanical Trader (S&P 500 1991–2015, 10-din low par long, bina cost): sirf samay exit (10 din) DD 34.5%; floating target + 5% hard stop DD ~30%; floating target + 7-din samay stop DD 23.3% (2008) — hard stop ne DD badhaaya; "sweet spot" lekhak ke apne system par fit.
+- Humare liye kyun: GK ka TP chhota, par khatra = gehri basket **kitni der** khuli (swap, margin, equity DD). Lab scorecard abhi basket ki umar nahi dikhata (shield.mjs me holding / duration metric nahi). B44 (OU half-life se umar ki had) ganit deta hai; ye seedha empirical card + ek sasta time-stop variant.
+- GOLD KILLER me: (1) process — Lab scorecard me har basket ki umar: ausat, P95, max, max ÷ ausat, aur umar decile vs basket nateeja (TP / SAFE / hard); (2) ek pehle-se-tay variant: basket umar > P95 (2021–23 se) → naye level band (freeze), TP same. Count-matched random control (B104): random basket utni hi der par freeze.
+- Signal AI me: paper record me har LIMIT trade ki umar (fill → close) + "N ghante se zyada khula" ka loss base rate; agar wahan loss % bahut zyada, card: "⏳ trade N ghante se khula — exit / SL sochen".
+- Dhyan: Sakamoto seller hai, table survivor set; Mechanical Trader long-only index, bina cost, ek system. Gold grid par koi saboot nahi.
+- Test: Lab — shield.mjs me basket umar stats (sirf naap) → phir P95 freeze vs v1.13 vs random freeze; 6 saal saal-DD + net + Exness walk-forward.
+- Score: ⭐ · Status: naap baaki (17:13 ummeedwar — sasta, pehle sirf scorecard)
+
+**B133 · "Kitna purana data?" — ATOMS adaptive window tournament (Capponi, Huang, Sidaoui, Wang, Zou — Columbia, arXiv 2512.23596)**
+- Kahan se: "The Nonstationarity-Complexity Tradeoff in Return Prediction", version 17 Aug 2026 — https://arxiv.org/pdf/2512.23596 (code github.com/ch3702/ATOMS). Details: RESEARCH-NOTES §147.
+- Kya: badalte market me model ki complexity aur training window **saath** chuno: lamba window = kam shor par purani haalat ka data (staleness); chhota window = taaza par shor. ATOMS: candidate (model × window 4^k mahine, k 0–5) ke jodon ki tulna, validation par pichhle ℓ period ka loss farak; ℓ Goldenshluger–Lepski se — staleness (lambe vs chhote window ka farak − shor) + shor ka sabse kam jod; phir elimination tournament.
+- Number: 17 industry portfolio, OOS Jan 1990 – Nov 2016: OOS R² 0.049 (best fixed-window se 14% zyada); monthly mean-variance Sharpe 0.33 vs 0.30, turnover zyada nahi; Gulf War R² 0.027 vs sabse chhota fixed window 0.009 (lambe window minus); 2001 0.125 vs 0.117; 2008 0.041 vs 0.039 (summary se). Lekhak: theory samay-independence maanti, computation bhaari, recession me kai window barabar.
+- Humare liye kyun: GK aur Lab me kai lookback fixed hain (ATR D1 gap, P95 / P98 thresholds, 2021–23 chunaav khidki, walk-forward 60/40). Gold ka level / vol 2026 me badla (Lab test 8: $ σ = keemat ka level) — purane data ki had aaj galat ho sakti.
+- GOLD KILLER me: (process) Lab — har threshold (gap ATR period, hard-stop $, freeze P95) ko 3 / 12 / 48 mahine window par calibrate; "staleness vs shor" niyam se window chuno; v1.13 ka fixed choice kis window ke barabar. EA me abhi nahi — pehle Lab dikhaye ki adaptive window 6 saal saal-DD ghataata.
+- Signal AI me: ADR / ATR / percentile thresholds do window (20 din + 120 din) par; dono ka farak bada = "haalat badli" tag paper record me.
+- Dhyan: stock portfolio return forecast, gold nahi; kuch table number summary se (unverified); edge nahi, sirf process.
+- Test: Lab — B131 pathaar map ke saath: gap / hard-stop calibration window 3 / 12 / 48 mahine, walk-forward par kaunsa behtar.
+- Score: ⭐ / process · Status: Lab chunaav niyam me (B131 ke saath)
+
 ## C. Ankush ke apne ideas (baaki)
 - C1 · GOLD KILLER "Strategy 2" — ~$1,000 DD ke baad recovery mode (25 Nov, final nahi).
 - C2 · RSI / ADX se alag naye indicators (2 Dec): high-low pattern, M / W → B4, B5.
