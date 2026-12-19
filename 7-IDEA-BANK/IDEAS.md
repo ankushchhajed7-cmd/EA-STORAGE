@@ -1167,7 +1167,8 @@ Pehla target: **SAMU GOLD KILLER** ko aur behtar banana (abhi sabse safal EA). U
 - Signal AI me: paper record me mahine-wise sabse bura DD + "naya record kab" — record toote to lot ½ jab tak 2 mahine record na sudhre.
 - Dhyan: chhota sample (6–9 saal / EA), alag symbol / timeframe, 2 EA ek hi USDJPY H1 (independent nahi), closed-balance DD (equity nahi), seller ka promo → sirf "process" idea, edge nahi.
 - Test: Lab — 6 saal saal-wise equity DD table (v1.13 + har variant), sirf ginti; koi gate nahi.
-- Score: ⭐ / process · Status: agle Lab test se scorecard me
+- **Lab test 13 me pehli baar (19 Dec):** v1.13 saal-DD 8,514 / 5,673 / 11,129 / 10,425 / 11,286 / 7,518 → naya record 2023 (1.31×) aur 2025 (1.01×); $0.26 spread par 2023 me **2.03×** jump. Matlab GK me bhi 6 me 2–3 saal naya record; capital plan = itihaas ka max × 2.
+- Score: ⭐ / process · Status: Lab scorecard me shaamil (Test 13 se)
 
 **B126 · "Pichhli equity ka moving-average farsh" — Consistent Performance Strategy (Chen-Tian, Journal of Investment Strategies 2019): risk = k × (equity − MA(equity))**
 - Kahan se: Xianzhe Chen & Weidong Tian, "A consistent investment strategy", *Journal of Investment Strategies* 8(3), 2019, pp. 23–48, DOI 10.21314/JOIS.2019.111. Details: RESEARCH-NOTES §139.
@@ -1177,7 +1178,38 @@ Pehla target: **SAMU GOLD KILLER** ko aur behtar banana (abhi sabse safal EA). U
 - Signal AI me: paper / asli record ki equity EMA-20 din se neeche → LIMIT lot ½ jab tak wapas upar.
 - Dhyan: (a) S&P long-only, normal-return ganit, gold grid nahi; (b) B31 equity-curve switch jaisa — "loss mausami hain?" pehle naapo, warna lot chhota hone par hi recovery chhoot-ti; (c) N / k ek baar pehle-se-tay.
 - Test: Lab — din-wise equity se START lot scalar: N 20 / 60, k pehle 60% se; matched-net DD (B98) + 6 saal saal-wise DD + walk-forward 40%; control = wahi ginti ke random din lot ½.
-- Score: ⭐ (peer-reviewed par S&P / nakli data, gold grid par nahi) · Status: baaki
+- **Lab test 13 (19 Dec 2026 17:13, Lab v0.9.50, PR #78): FAIL.** Menu N20 / N60 × bin (equity < EMA → lot ½) / cps (clip(gaddi ÷ $1,000, 0.5, 1)), chunaav sirf 2021–23 → N20 bin. 6 saal: apna spread −$21,702 vs v1.13 −$30,876, par sabse bura saal-DD $11,252 vs $11,286 (barabar), $0.26 net −$8,810 vs −$8,448 (thoda bura); Exness 101 din $5,675 vs $5,659, DD same $3,772 (sirf 2 din lot ½). Count-matched random ½-lot din se $10.8–13.6k behtar (apna), hard 19 → 16, blown 3 → 1 → equity me 'bura daur' ki thodi jaankari hai, par sabse buri basket (~−$4,200) nahi rukti.
+- Score: ⭐ (peer-reviewed par S&P / nakli data; Lab me ⭐⭐⭐ shart FAIL) · Status: Tested — FAIL
+
+**B127 · "Trend ke baad volatility badhti hai — dono disha me" — trend-strength se agle din ka variance forecast (Safari & Schmidhuber, arXiv 2606.20145, Nov 2026)**
+- Kahan se: Sara A. Safari & Christof Schmidhuber (ZHAW / Uni Zurich), "Volatility Forecasts with Market Trends", arXiv 2606.20145 (paper par 26 Nov 2026). Details: RESEARCH-NOTES §140.
+- Kya: 8 samay-paimane (2 din → 1 saal, T = 2^k) ka trend-strength φ (normalized pichhle return ka t-stat, ±2.5 cap) → agle din ka r² = a + d·σ²(EWMA 0.94) + e·φ_avg + f·φ²_avg. Linear e ulta (girawat ke baad vol zyada — leverage jaisa), **quadratic f seedha (+0.34): kisi bhi disha ke tez trend ke baad variance badhta.** Sirf ~3 mahine tak ke trend kaam ke.
+- Number (paper ki table): 24 futures (gold samet) 1991–2026 daily; out-of-sample adj R² 0.1127 vs EWMA akela 0.1067 (+0.006, t ≈ 7.5 — lekhak: "chhota par pakka"); 1 din +18%, 2 hafte +20%, 1 mahina +32%; commodities adj R² ~0.08; gold alag se nahi diya.
+- GOLD KILLER me: kal ke D1 φ²_avg (k = 1…6) ka chhota "tufaan ka nishaan" — φ² top-10% (2021–23 se tay) din = agle din bada range ka chance → us din START gap / pehli doori × 1.5 ya START mana (sirf ek pehle-se-tay roop). Dhyan B47 / B73: vol / lot badalne se sabse buri basket nahi badli — isliye sirf START side, count-matched random din control ke saath.
+- Signal AI me: "🌪 kal tak tez trend (φ² P90) — aaj range bada ho sakta: LIMIT door / SL chauda" tag; LIMIT disha nahi badalti (φ disha ka nahi, chaal ke size ka sanket).
+- Dhyan: (a) daily futures, intraday gold nahi; (b) R² faayda chhota (0.006 / din) — lambe horizon par zyada; (c) GK ka nuksaan disha (ek-taraf trend) se, sirf vol forecast disha nahi batata; (d) paper ke baad ka hissa summary-only (kuch number unverified).
+- Test: Lab — pehle naap: D1 φ²_avg decile → agle din GK basket P/L, max level, hard ginti (6 saal); phir ek gate + random-din control + walk-forward.
+- Score: ⭐⭐ (35 saal / 24 market data par saboot, humare GK par nahi) · Status: baaki
+
+**B128 · "Ek hi EMA kaafi hai" — trend indicator chunte waqt cherry-pick se bachao (Valeyre, arXiv 2504.10914)**
+- Kahan se: Sébastien Valeyre (Machina Capital / Valeyre Research), "Breaking the Trend: How to Avoid Cherry-Picked Signals", arXiv 2504.10914 (header Nov 2026; tareekh pakki nahi). Details: RESEARCH-NOTES §141.
+- Kya: trend ko ek samay-paimane wala mean-reverting drift (OU / AR(1), Grebenkov-Serror 2014) maan ke **ek hi EMA** (vol-normalized daily return ki) ka theory se optimal span nikaalna; MACD / kai indicator ki tokri = cherry-pick ka khatra.
+- Number (summary-only, unverified): 73 futures 1990–2023, ARP portfolio gross Sharpe ~1.24 (EMA 120), ~1.25 (100), theory optimum ~72 business din; MACD (20, 120, 0.4×400) ~1.18 — koi faayda nahi; Sharpe SE ±0.18; cost ke bina; λ / β0 poore sample par calibrate ("almost" OOS).
+- Humare liye kyun: B11 Trend Score / C3 me 6–8 indicator (ER, slope, R², VR, CHOP, Hurst…) jodne ka plan hai — har jod = ek aur "chunaav". Is paper ka seekh: **pehle ek sabse saada trend naap (vol-normalized return ka EMA, span pehle se tay ~60–120 din) ka asar naapo; naya indicator tabhi jab wo ek EMA se upar kuch jode** (nested test).
+- GOLD KILLER me: koi naya gate nahi — B11 / B20 / B95 jaise har trend-gate test me "baseline trend naap" = ek EMA (vol-normalized D1 return, span 72) ka wahi gate, taaki pata chale complex score kuch jodta hai ya nahi.
+- Signal AI me: Trend Score (C3) ka pehla version = sirf ek EMA ka sign + taakat (z) — 100 paper trade ke baad hi doosra indicator jodo, aur sirf agar "galat LIMIT %" ghate.
+- Dhyan: daily futures portfolio (ek gold intraday grid nahi); number summary se; cherry-pick ka ilaaj = pehle se tay niyam + PBO (B51), ye usi ka saada roop.
+- Score: ⭐ / process · Status: agle trend-gate test me baseline
+
+**B129 · "Dip kharidna = zyada return + zyada risk, Sharpe nahi badhta" — Estrada, Buy the Dip? Not So Fast (IESE, May 2026)**
+- Kahan se: Javier Estrada (IESE Business School), "Buy the Dip? Not So Fast", May 2026 — https://blog.iese.edu/jestrada/files/2026/06/BTD-USA.pdf. Details: RESEARCH-NOTES §142.
+- Kya: S&P 500 1871–2025 monthly; 60/40 portfolio, har girawat wale mahine (−0% / −3% … −15%) ke baad bond ka 25–100% stock me. Benchmark: same allocation rebalance (BHR) aur 100% stock (B&H).
+- Number (paper ki table): dip ke baad 1 saal return 9.1% vs aam mahine ke baad 11.0% (kam, significant); kisi bhi dip size par kisi bhi horizon me return zyada nahi. 10-saal rebalance: BTD 9.2% / vol 13.6% / max DD −79.7% / SR 0.113 vs BHR 7.9% / 8.8% / −63.1% / SR 0.121; 1-saal rebalance: BTD 7.8% / SR 0.096 vs BHR 7.9% / SR 0.121 (significant). Cao et al. 2025: 196 me 60%+ BTD buy-and-hold se kam risk-adjusted.
+- Humare liye kyun: GK ka deep bounce (L8, 0.20 lot) aur 1.3× seedhi = "dip par aur kharido". Test 5 / 8 / 12 sabak bhi yahi: net badhta dikhe to bhi DD usse zyada badhta. Iska number-saboot: **dip par adhik paisa lagana return aur risk dono badhata, risk-adjusted nahi.**
+- GOLD KILLER me: Lab scorecard me har deep / averaging variant ko net ke saath **Martin ratio (net ÷ Ulcer) aur net ÷ saal-DD** se bhi jaancho; "net badha" akela ⭐⭐⭐ nahi. Seedha ek test: deep bounce lot 0.20 vs 0.10 vs OFF — Martin aur net ÷ DD (Test 5 control: deep 0.10 se 6 saal −$19,171).
+- Signal AI me: average-down LIMIT (doosra / teesra LIMIT) ka record alag — unka Martin / net ÷ DD pehle LIMIT se kam ho to average-down band.
+- Dhyan: monthly US stocks, long-only, lambi holding — gold M1 grid se bahut alag; sirf "process / risk soch" ka saboot, GK edge nahi.
+- Score: ⭐ / process · Status: scorecard niyam (Martin + net ÷ DD) agle Lab test se
 
 ## C. Ankush ke apne ideas (baaki)
 - C1 · GOLD KILLER "Strategy 2" — ~$1,000 DD ke baad recovery mode (25 Nov, final nahi).
